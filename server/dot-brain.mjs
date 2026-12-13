@@ -1,15 +1,11 @@
 import { join, resolve } from 'node:path';
-/* Dot's brain: each question goes to Claude through Claude Code on this computer (`claude -p`), so it runs on the
-   Claude login you use for Claude Code, with no API key.
-
-   That login is yours: it's for you using Seven on your own computer. Before other people use Dot, switch this to an
-   API key; Anthropic doesn't allow a subscription to power an app for other people.
+/* Dot uses built-in guidance by default. Local Claude Code integration is an explicit opt-in for private use.
 
    Claude doesn't change the plan itself. It answers in Dot's voice, and when the question is about the plan it hands
    Seven a plain command ("Move Friday's Greek to Sunday"); askdot.js runs that through its own planner, which makes
    the card you press OK on.
 
-     SEVEN_DOT=off          Dot goes back to the rule-based answers only
+     SEVEN_DOT=local        let the app use this computer's Claude Code authentication
      SEVEN_DOT_MODEL=opus   a different Claude model (default: haiku, the fastest)
      SEVEN_CLAUDE=/path     where the claude program is, if it isn't on PATH */
 
@@ -93,6 +89,10 @@ function prompt({ question, history, plan }) {
   ].filter(Boolean).join('\n\n');
 }
 
+export function localClaudeEnabled() {
+  return process.env.SEVEN_DOT === 'local';
+}
+
 // one answer from Claude Code, with no tools, MCP servers, settings or saved session. The Homework Inbox uses it too
 export function claude(input, system = SYSTEM, schema = SCHEMA) {
   return new Promise((resolve, reject) => {
@@ -126,7 +126,7 @@ function tidy(answer) {
 }
 
 export function dotBrain() {
-  const off = process.env.SEVEN_DOT === 'off';
+  const off = !localClaudeEnabled();
   const busy = new Set(), counts = new Map();
   let missing = false;
   return {

@@ -3,7 +3,7 @@
    rules in homework-rules.mjs read it instead. Nothing is saved here: the page shows every task for the student to
    check and change, and saves only what they keep. */
 
-import { claude } from './dot-brain.mjs';
+import { claude, localClaudeEnabled } from './dot-brain.mjs';
 import { readHomework } from './homework-rules.mjs';
 
 const PER_DAY = 100;                          // messages per account per day that go to Claude
@@ -78,7 +78,7 @@ function read(body, subjects) {
 }
 
 export function homeworkInbox() {
-  const off = process.env.SEVEN_DOT === 'off';
+  const off = !localClaudeEnabled();
   const busy = new Set(), counts = new Map();
   let missing = false;
   return {

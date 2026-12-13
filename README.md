@@ -1,36 +1,70 @@
-# Seven dashboard
+<div align="center">
+  <img src="./public/logo.svg" width="64" alt="">
+  <h1>Seven</h1>
+  <p>A student planner that turns homework, tests, and grades into a study week.</p>
+  <p>
+    <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-111111?style=flat-square&amp;logo=nextdotjs" alt="Next.js 16"></a>
+    <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24%2B-26734D?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 24 or newer"></a>
+    <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/SQLite-local-2453D4?style=flat-square&amp;logo=sqlite&amp;logoColor=white" alt="Local SQLite storage"></a>
+    <a href="#data-and-ai-access"><img src="https://img.shields.io/badge/AI-off%20by%20default-243CF1?style=flat-square" alt="External AI off by default"></a>
+  </p>
+  <p><a href="#run-seven">Run Seven</a> · <a href="#try-it">Try it</a> · <a href="#project-map">Project map</a></p>
+  <img src="./docs/assets/seven-week.png" alt="Seven's weekly calendar showing study blocks and a math homework session split into two parts." width="960">
+</div>
 
-Seven helps students schedule homework and study sessions, track tests and grades, and practise with Dot. Run it locally with Node.js 24 or newer.
+## Run Seven
+
+Requires **Node.js 24 or newer** and npm. From the repository directory, install the dependencies and start Seven.
 
 ```sh
 npm ci
-SEVEN_DOT=off npm run dev
+npm run dev
 ```
 
-This quickstart uses Dot’s built-in study guidance and homework parsing, so it needs no external AI account. For a production build, run `npm run build` and then `SEVEN_DOT=off npm start`.
+Open [localhost:7777](http://127.0.0.1:7777) and select **Start your study plan**. Create a local account, add your subjects and study hours, then let Seven draft your first week. You can also skip setup and explore the dashboard.
 
-Seven uses the Next.js Pages Router. React pages and shared components live in `pages/` and `components/`. Next.js API routes in `pages/api/` use the SQLite stores in `server/`. The setup wizard, some dashboard features, and canvas animations still use the existing browser modules in `public/` so they can share the same study state and interactions. Existing `.html` addresses continue to work.
+For a production build on your computer, use `npm run build` followed by `npm start`.
 
-Open [Seven](http://localhost:7777) and choose **Start your study plan** to create an account. Setup takes five steps: you (country, what you study for, and Dot’s look), subjects, study hours, goals and exam dates, and a first week that Dot can plan for you. Your progress saves as you continue, and you can skip straight to the dashboard. Use **Log in** if you already have an account.
+## Try it
 
-To create an account from the terminal or reset a local password, run `node server/cli.mjs user your-username`. Resetting a password signs out that account’s active sessions.
+| Go to | Try this |
+| --- | --- |
+| **Homework** | Add a maths assignment, set a due date, and choose **Big** to split it across two study sessions. |
+| **This week** | Open a scheduled session to move it, start it, or mark it done. |
+| **Grades and Tests** | Record an assessment, try a grade what-if, and add an upcoming test. |
+| **Subjects** | Open a subject from the sidebar to see its sessions, topics, and assessment notes. |
+| **Dot** | Ask “What should I do now?” or choose **Practice by course** for subject-specific study guidance. |
+| **Community** | View **Week Wrapped** or use two local accounts in separate browser profiles to try invitations and a shared focus timer. |
 
-To grant admin access to an existing account, run `node server/cli.mjs admin your-username` using the same data directory as the running server. Open **Admin panel** from the account menu or visit [the admin panel](http://localhost:7777/admin.html). Search for an account, select it, and confirm **Reset study data** to clear its study records and restart the five-step guide. The user keeps their login and signs in again to start setup. When you reset your own account, **Start my setup** takes you straight to the guide.
+Find step-by-step guides in the app’s [handbook](http://127.0.0.1:7777/docs).
 
-Edit your study profile, subjects, and study hours in **Settings**. Use **Today** for tasks, **This week** for sessions and busy time, **New grade** to record grades, and **Tests** to manage upcoming assessments. Dot understands common study-planning requests and asks before saving an assessment or changing the plan.
+## Data and AI access
 
-Use **Homework** to add homework. Pick the lesson, write what the homework is and choose when it's due: **Tomorrow**, **Next lesson** (once Seven has seen which day that lesson's homework is usually due), **In a week**, or any date. Writing "for Friday" or "due 18/12" fills in the due date for you. Choose how big it is: **Quick** (15 minutes), **Normal** (your session length) or **Big** (two sessions on different days). Seven puts the homework on the To do list and fits study time for it into your first free study hours before the due date. It passes over days that already have three sessions while a lighter day is free. Homework that's already in is skipped, and **Undo** takes back any change.
+A standard run uses **no external AI**. Dot’s built-in planning, study guides, and rule-based homework parsing work without an API key or a Claude subscription.
 
-**Still to do** lists your open homework as Late, Today and tomorrow, This week, Later and No due date, with how many days are left and when it's planned. Tick a piece off and its planned time that hasn't come yet is freed. **Fit it in** plans time for homework that has none; late homework gets the first free time today or tomorrow. A short line is read in the browser with built-in rules (`server/homework-rules.mjs`). A longer pasted message goes to Claude, like Dot, so a list of several tasks becomes separate homework. Text only, not photos or files.
+The server binds to `127.0.0.1` and stores accounts and study data in `data/seven.db`. Account passwords are stored as salted hashes. Keep local databases and credentials outside Git. Set `SEVEN_DATA` to use a separate data directory or `PORT` to use a different local port.
 
-Open **Dot** and try **Quiz me** or **How should I study?**. Dot can guide recall, spaced review, worked examples, active reading, exam preparation, feedback, planning, and getting started. With AI off, the same starters offer study instructions to follow on your own. The server loads the coaching instructions from `server/dot-skills/` at startup. See [the study research report](reports/Dot%20study%20skills.md) for the evidence behind them.
+<details>
+<summary>Optional Claude Code integration for private use</summary>
 
-Use **Practice by course** and select a saved subject for a breakdown of what to study, how to practise it, and how to check your work. The breakdown also shows the topic starters in Seven for that level, when available. It works with AI off. Try “Study breakdown for IB Math AA HL” or “Study breakdown for SAT Standard English Conventions” to open a guide directly. Dot uses the same breakdown to guide questions and feedback. See [the curriculum research](reports/Dot%20curriculum%20tracks.md) for official sources and examples.
+Start Seven with `SEVEN_DOT=local npm run dev` to allow Dot and the Homework Inbox to use Claude Code on the machine running Seven. This can consume usage on the Claude account or configured API credentials used by that machine. Keep this mode off for judging, shared demos, and hosted copies.
 
-Each study system has an editable JSON guide in `server/dot-curricula/`. In `subjects`, use the exact title in Seven's catalog and provide `focus`, `practice`, and `check`. The catalog's language templates use `{language}` for the target language. Exams can add an optional `sections` table with the same fields. The guide also holds a summary, coaching steps, a sample request and source links. Use the existing track ID in `track` when adding a variant. Optional `match`, `priority`, `group`, and `levels` fields select the variant in chat or from saved subjects. Restart Seven after an edit so the server and dashboard load the same guidance.
+</details>
 
-Dot answers through Claude, using the Claude Code login on this computer (`claude -p`), so no API key is needed. Install Claude Code and log in once with `claude`. Each question takes a few seconds. If Claude Code isn't there or can't answer, Dot uses its built-in answers instead. Set `SEVEN_DOT_MODEL=opus` for a stronger model (default: `haiku`, the fastest), or `SEVEN_DOT=off` to turn the AI off. This is for you on your own computer: before other people use Dot, switch it to an Anthropic API key, because a Claude subscription can't power an app for other people.
+## Project map
 
-The server listens on the local computer. Account data is stored in `data/seven.db`. Stop Seven before copying the data directory for a backup. Set `SEVEN_DATA` to use a different data directory, or `PORT` to use a different local port.
+| Path | What lives there |
+| --- | --- |
+| [`pages/`](pages) and [`components/`](components) | Next.js Pages Router, dashboard, and in-app handbook |
+| [`server/`](server) | SQLite storage, account management, homework parsing, and Dot |
+| [`public/`](public) | Browser modules, styles, and animations |
+| [`reports/`](reports) | Research behind [Dot’s study guidance](reports/Dot%20study%20skills.md) and [curriculum tracks](reports/Dot%20curriculum%20tracks.md) |
 
-When an account opens the new dashboard on a browser with records from the previous version, Seven imports that account’s added tests and study sessions. Use the same hostname and port as before so the browser can find its old storage.
+<details>
+<summary>Local account administration</summary>
+
+Run `node server/cli.mjs user your-username` to create an account or reset its password. A reset signs out its active sessions.
+
+Run `node server/cli.mjs admin your-username` to grant admin access to an existing account. Use the same data directory as the running server. The **Admin panel** lets you reset an account’s study data and restart its setup.
+
+</details>
