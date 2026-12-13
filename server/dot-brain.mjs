@@ -5,17 +5,17 @@ import { join, resolve } from 'node:path';
    Seven a plain command ("Move Friday's Greek to Sunday"); askdot.js runs that through its own planner, which makes
    the card you press OK on.
 
-     SEVEN_DOT=local        let the app use this computer's Claude Code authentication
+     SEVEN_DOT=local        let the selected Seven account use its own Claude Code login
+     SEVEN_DOT_ACCOUNT      username or email of that Seven account
      SEVEN_DOT_MODEL=opus   a different Claude model (default: haiku, the fastest)
      SEVEN_CLAUDE=/path     where the claude program is, if it isn't on PATH */
 
 import { spawn } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { canUseLocalClaude, claudeCommand, verifiedClaudeProfile } from './claude-profile.mjs';
 import './dot-curricula.mjs';
 import '../public/dot-curriculum.js';
 
-const CLAUDE = process.env.SEVEN_CLAUDE || 'claude';
 const MODEL = process.env.SEVEN_DOT_MODEL || 'haiku';
 const PER_DAY = 300;                                   // questions per account per day
 const WAIT = 60_000;
@@ -89,18 +89,15 @@ function prompt({ question, history, plan }) {
   ].filter(Boolean).join('\n\n');
 }
 
-export function localClaudeEnabled() {
-  return process.env.SEVEN_DOT === 'local';
-}
-
 // one answer from Claude Code, with no tools, MCP servers, settings or saved session. The Homework Inbox uses it too
-export function claude(input, system = SYSTEM, schema = SCHEMA) {
+export async function claude(user, input, system = SYSTEM, schema = SCHEMA) {
+  const profile = await verifiedClaudeProfile(user);
   return new Promise((resolve, reject) => {
-    const child = spawn(CLAUDE, [
+    const child = spawn(claudeCommand, [
       '-p', '--model', MODEL, '--effort', 'low',
       '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '', '--no-session-persistence',
       '--system-prompt', system, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
-    ], { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] });
+    ], { ...profile, stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '', err = '';
     const timer = setTimeout(() => { child.kill(); reject(Object.assign(new Error('Claude took too long.'), { code: 'TIMEOUT' })); }, WAIT);
     child.stdout.on('data', (d) => { out += d; });
@@ -126,12 +123,12 @@ function tidy(answer) {
 }
 
 export function dotBrain() {
-  const off = !localClaudeEnabled();
   const busy = new Set(), counts = new Map();
   let missing = false;
   return {
     async ask(user, body) {
-      if (off || missing) return { status: 503, body: { error: off ? 'Dot’s AI is turned off.' : 'Claude Code isn’t installed on this computer.' } };
+      if (!canUseLocalClaude(user)) return { status: 503, body: { error: 'Dot’s AI is turned off for this account.' } };
+      if (missing) return { status: 503, body: { error: 'Claude Code isn’t installed on this computer.' } };
       const asked = read(body);
       if (!asked) return { status: 400, body: { error: 'Write a question first.' } };
       const day = new Date().toDateString(), count = counts.get(user.id);
@@ -140,12 +137,12 @@ export function dotBrain() {
       if (busy.has(user.id)) return { status: 429, body: { error: 'Dot is still on your last question.' } };
       busy.add(user.id); counts.set(user.id, { day, n: used + 1 });
       try {
-        return { status: 200, body: tidy(await claude(prompt(asked))) };
+        return { status: 200, body: tidy(await claude(user, prompt(asked))) };
       } catch (error) {
         if (error.code === 'ENOENT') { missing = true; return { status: 503, body: { error: 'Claude Code isn’t installed on this computer.' } }; }
-        console.error(`Dot: ${error.message.slice(0, 300)}`);
+        if (error.cause === 'CLAUDE_PROFILE') return { status: 503, body: { error: error.message } };
         const login = /log ?in|auth|credential|401/i.test(error.message);
-        return { status: 502, body: { error: login ? 'Claude Code needs you to log in again: run claude, then /login.' : 'Dot couldn’t reach Claude just now.' } };
+        return { status: 502, body: { error: login ? 'Sign in again using the Seven terminal setup.' : 'Dot couldn’t reach Claude just now.' } };
       } finally { busy.delete(user.id); }
     },
   };

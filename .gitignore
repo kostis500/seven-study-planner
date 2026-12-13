@@ -3,6 +3,7 @@
 /data/
 .env*
 .claude/
+.seven/
 .credentials.json
 .npmrc
 .netrc

@@ -47,7 +47,16 @@ The server binds to `127.0.0.1` and stores accounts and study data in `data/seve
 <details>
 <summary>Optional Claude Code integration for private use</summary>
 
-Start Seven with `SEVEN_DOT=local npm run dev` to allow Dot and the Homework Inbox to use Claude Code on the machine running Seven. This can consume usage on the Claude account or configured API credentials used by that machine. Keep this mode off for judging, shared demos, and hosted copies.
+Install [Claude Code](https://code.claude.com/docs/en/setup) 2.1.268 or newer on your own computer. Create a Seven account first, then replace `your-username` with the username or email you use to sign in to Seven.
+
+```sh
+node server/cli.mjs claude-login 'your-username'
+SEVEN_DOT=local SEVEN_DOT_ACCOUNT='your-username' npm run dev
+```
+
+In the browser opened by the login command, sign in with **your own Claude subscription**. Then sign in to Seven with the account you selected. Use the same `SEVEN_DATA` setting in both commands if you keep your Seven database in a custom location.
+
+Seven keeps this Claude Code login in a separate profile on your computer. Dot and the Homework Inbox verify that profile before using Claude. Other Seven accounts on the same instance continue to use built-in guidance. Keep the standard setup for shared demos.
 
 </details>
 

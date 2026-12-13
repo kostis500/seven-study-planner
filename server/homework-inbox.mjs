@@ -3,7 +3,8 @@
    rules in homework-rules.mjs read it instead. Nothing is saved here: the page shows every task for the student to
    check and change, and saves only what they keep. */
 
-import { claude, localClaudeEnabled } from './dot-brain.mjs';
+import { claude } from './dot-brain.mjs';
+import { canUseLocalClaude } from './claude-profile.mjs';
 import { readHomework } from './homework-rules.mjs';
 
 const PER_DAY = 100;                          // messages per account per day that go to Claude
@@ -78,7 +79,6 @@ function read(body, subjects) {
 }
 
 export function homeworkInbox() {
-  const off = !localClaudeEnabled();
   const busy = new Set(), counts = new Map();
   let missing = false;
   return {
@@ -89,7 +89,7 @@ export function homeworkInbox() {
       if (!asked) return { status: 400, body: { error: body?.text?.length > MESSAGE_LIMIT ? 'That message is too long. Paste the part with the homework.' : 'Paste a message first.' } };
       const rules = (why) => ({ status: 200, body: { ...readHomework(asked.message, asked), how: 'rules', why } });
       if (!asked.message.includes('\n') && asked.message.length <= 160) return rules('short');
-      if (off) return rules('off');
+      if (!canUseLocalClaude(user)) return rules('off');
       if (missing) return rules('missing');
       const day = new Date().toDateString(), count = counts.get(user.id);
       const used = count?.day === day ? count.n : 0;
@@ -98,10 +98,9 @@ export function homeworkInbox() {
       busy.add(user.id); counts.set(user.id, { day, n: used + 1 });
       try {
         const input = JSON.stringify({ today: asked.today, weekday: asked.weekday, subjects: asked.subjects, message: asked.message });
-        return { status: 200, body: { ...tidy(await claude(input, SYSTEM, SCHEMA), asked), how: 'ai' } };
+        return { status: 200, body: { ...tidy(await claude(user, input, SYSTEM, SCHEMA), asked), how: 'ai' } };
       } catch (error) {
         if (error.code === 'ENOENT') { missing = true; return rules('missing'); }
-        console.error(`Homework inbox: ${error.message.slice(0, 300)}`);
         return rules('failed');
       } finally { busy.delete(user.id); }
     },
