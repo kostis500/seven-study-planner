@@ -416,7 +416,7 @@
     return { say: 'I didn’t get that one. I’m good with your plan, grades and tests, so try something like this:', mood: 'puzzled', more: HELP };
   }
   /* ================================================================ Claude, through the server */
-  let brain = true;                                                // off for the visit once the server says there's no Claude
+  let brain = !SevenData.demo;                                     // off for the visit once the server says there's no Claude
   // what stays here: an answer to Dot's own question, yes or no to a card, undo, and anyone who isn't okay
   const CONFIRM = /^(ok|okay|yes|yep|yeah|sure|do it|go ahead|yes please|please|no|nope|no thanks|cancel|dont|leave it)[.!]*$/;
   const LOCAL = /^(?:please )?undo(?: (?:that|it|(?:my |the )?last change))?[.!]*$|\b(kill myself|suicid\w*|want to die|wanna die|hurt(ing)? myself|self ?harm|end my life)\b/;
@@ -632,15 +632,16 @@
   let chat = null;                                                 // the one that's open
   const { chats: shelf, legacyChats } = SevenBrowserData;
   try {
-    const old = SevenBrowserData.resetCount ? null : localStorage.getItem(legacyChats);
+    const old = SevenData.demo || SevenBrowserData.resetCount ? null : localStorage.getItem(legacyChats);
     if (old && localStorage.getItem(shelf) === null) {
       localStorage.setItem(shelf, old);
       localStorage.removeItem(legacyChats);
     }
   } catch {}
-  const chats = () => { try { return JSON.parse(localStorage.getItem(shelf)) ?? []; } catch { return []; } };
+  const chats = () => { try { return SevenData.demo ? [] : JSON.parse(localStorage.getItem(shelf)) ?? []; } catch { return []; } };
   const store = (all) => { try { if (all.length) localStorage.setItem(shelf, JSON.stringify(all.slice(0, 12))); else localStorage.removeItem(shelf); } catch {} earlier.hidden = !all.length; };
   function keep() {
+    if (SevenData.demo) return;
     const copy = log.cloneNode(true);
     copy.querySelectorAll('.dk__more, .dk__think, [data-undo]').forEach((el) => el.remove()); shelve(copy);
     copy.querySelectorAll('.dk__say').forEach((el) => { el.textContent = el.textContent; el.classList.add('is-whole'); });
@@ -682,6 +683,7 @@
     const busyDay = [1, 2, 3].map((d) => weekday() + d).find((d) => d < 6 && left(all.filter((s) => s.day === d)).length);
     const asks = [studySkills.guide, courses, studySkills.tap(studySkills.quiz), { text: 'What should I do now?' },
       { text: missed ? 'Fit in what I missed' : t ? `Am I ready for ${subjectOf(t.subject).name}?` : busyDay != null ? `I’m busy ${onDay(busyDay)}` : low ? `Why so much ${low.short}?` : 'When am I free?' }];
+    if (SevenData.demo) asks.unshift({ text: 'I have a Mathematics test tomorrow' });
     const key = asks.map(({ text }) => text).join();
     if (tries.dataset.key === key) return;
     tries.dataset.key = key;

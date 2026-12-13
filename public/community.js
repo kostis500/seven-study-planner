@@ -293,6 +293,7 @@
   const shout = (text, error = false) => { set(status, text); status.classList.toggle('is-error', error); };
 
   async function call(change, quiet = false) {
+    if (SevenData.demo) return null;
     if (busy && change) return null;
     if (change) busy = true;
     const headers = { 'X-Seven-Account': String(SevenData.account) };

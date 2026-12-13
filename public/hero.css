@@ -53,6 +53,8 @@ main > section.hx > .wrap.hx__wrap::before {
   font: 400 17px / 1.5 var(--font-text); color: var(--hx-muted); text-wrap: pretty;
 }
 .hx__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
+.hx__actions .btn:disabled { opacity: .7; cursor: wait; }
+.hx__demo-error { margin: 12px 0 0; font-size: .875rem; }
 .hx__link {
   font: 500 15px / 1 var(--font-text); color: var(--hx-ink); text-decoration: none;
   padding-block: 6px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;

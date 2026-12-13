@@ -1,4 +1,4 @@
-export default function DashboardNavigation({ admin }) {
+export default function DashboardNavigation({ admin, demo }) {
   return (
     <>
       <a className="sb__skip" href="#main">
@@ -214,6 +214,7 @@ export default function DashboardNavigation({ admin }) {
               <button
                 type="button"
                 className="tb__friends"
+                hidden={demo}
                 aria-haspopup="dialog"
                 aria-controls="friends-dialog"
               >
@@ -232,7 +233,7 @@ export default function DashboardNavigation({ admin }) {
               ) : null}
 
               <button type="button" className="tb__out">
-                Log out
+                {demo ? 'Exit demo' : 'Log out'}
               </button>
               <p className="tb__oops" role="alert" hidden />
             </div>

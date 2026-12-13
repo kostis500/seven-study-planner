@@ -27,6 +27,11 @@ export default function Privacy() {
           progress and build your study plan.
         </p>
         <p>
+          Try Seven creates a temporary sample workspace with no signup. Changes stay with that workspace.
+          It expires after two hours and its records are removed when someone next starts a demo or when you
+          choose Exit demo. Dot chats in the sample workspace are kept only while the page is open.
+        </p>
+        <p>
           Seven stores friend codes, requests, and connections. When you send or receive a request, the other
           person sees your first name and your username if you sign in with one. Accepted friends can also see
           your study level and study goal. You can manage requests and remove friends from the dashboard’s
@@ -42,8 +47,8 @@ export default function Privacy() {
         <h2>Where your data stays</h2>
         <p>
           The local Seven server stores account and study records in a SQLite database. The person who
-          operates the installation can access the database. Those records stay there until someone removes
-          them. Copies may remain in backups made by the operator.
+          operates the installation can access the database. Regular account records stay there until someone
+          removes them. Copies may remain in backups made by the operator.
         </p>
         <p>
           Seven uses browser storage for sign-in and preferences. Older versions can also leave study records

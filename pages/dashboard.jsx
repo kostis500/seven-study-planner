@@ -19,8 +19,15 @@ export default function Dashboard({ admin, data, forbidden }) {
   return (
     <>
       <DashboardData data={data} />
-      <DashboardNavigation admin={admin} />
-      <main className="db__main" id="main" tabIndex="-1">
+      <DashboardNavigation admin={admin} demo={data.demo} />
+      <main className="db__main" id="main" tabIndex="-1" data-demo={data.demo || undefined}>
+        {data.demo && (
+          <aside className="db__demo" aria-label="Sample workspace">
+            <p><strong>Sample workspace</strong> <span>Expires after two hours.</span></p>
+            <a href="#subject/math">Explore Mathematics</a>
+            <a href="#dot">Try a change with Dot</a>
+          </aside>
+        )}
         <h1 className="db__title" id="main-title">
           Today
         </h1>

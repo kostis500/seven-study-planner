@@ -27,6 +27,15 @@
 .db__main { min-width: 0; padding: 28px 40px 40px 24px; }
 .db__main:focus { outline: none; }
 .db__title { margin: 0; font: 500 28px / 1.15 var(--font-display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.db__demo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+  margin-bottom: 24px; padding: 10px 12px; border-inline-start: 2px solid var(--hx-blue);
+  background: var(--hx-panel); font-size: .875rem;
+}
+.db__demo p { margin: 0; }
+.db__demo span { margin-inline-start: 6px; }
+.db__demo a { text-decoration: underline; text-underline-offset: .2em; }
+.db__main[data-demo] :is(.cm__together, .cm__ask), .tb .tb__friends[hidden] { display: none; }
 
 .sb__skip {
   position: fixed; z-index: 60; left: 12px; top: 12px; padding: 12px 16px; background: var(--hx-ink); color: var(--hx-on-ink);

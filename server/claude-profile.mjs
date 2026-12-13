@@ -11,7 +11,7 @@ const normalize = (identifier = '') => identifier.trim().toLowerCase();
 
 export function canUseLocalClaude(user) {
   const account = normalize(process.env.SEVEN_DOT_ACCOUNT);
-  return process.env.SEVEN_DOT === 'local' && Boolean(account) && normalize(user.email) === account;
+  return !user.demo && process.env.SEVEN_DOT === 'local' && Boolean(account) && normalize(user.email) === account;
 }
 
 function claudeProfile(identifier) {

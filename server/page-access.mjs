@@ -21,7 +21,7 @@ export function protectedPage(page) {
     return {
       props: {
         admin: Boolean(user.admin),
-        data: { account: user.id, email: user.email, ...saved },
+        data: { account: user.id, email: user.email, demo: Boolean(user.demo), ...saved },
       },
     };
   };

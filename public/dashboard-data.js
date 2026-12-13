@@ -1,5 +1,5 @@
 const SevenData = (() => {
-  const { account, email, revision: initialRevision, state } = JSON.parse(document.getElementById('dashboard-data').textContent);
+  const { account, email, demo, revision: initialRevision, state } = JSON.parse(document.getElementById('dashboard-data').textContent);
   const id = () => crypto.randomUUID();
   const sessionMinutes = () => state.profile?.sessionMinutes ?? 35;
   const estimateMinutes = () => SevenPlanner.estimateMinutes(state);
@@ -47,6 +47,10 @@ const SevenData = (() => {
           signal: AbortSignal.timeout(15000),
         });
         if (response.status === 401) {
+          if (demo) {
+            report('Your sample workspace expired. Return to the home page to start another.');
+            return false;
+          }
           report('Your session expired. Open the login page in another tab, then retry here.', { again: true });
           return false;
         }
@@ -147,7 +151,7 @@ const SevenData = (() => {
   addEventListener('pageshow', (event) => {
     if (event.persisted && serialize() === committed) location.reload();
   });
-  return { account, email, state, id, day, monday, blankWeek, save, importLegacy, sessionMinutes, estimateMinutes, dashboardJSON: serialize };
+  return { account, email, demo, state, id, day, monday, blankWeek, save, importLegacy, sessionMinutes, estimateMinutes, dashboardJSON: serialize };
 })();
 
 const LEGACY_SUBJECTS = [

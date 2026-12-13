@@ -21,7 +21,9 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:7777](http://127.0.0.1:7777) and select **Start your study plan**. Create a local account, add your subjects and study hours, then let Seven draft your first week. You can also skip setup and explore the dashboard.
+Open [localhost:7777](http://127.0.0.1:7777) and choose **Try Seven**. The sample workspace opens without an account and comes with classes, homework, grades, and tests. Open **Mathematics** in the sidebar, then ask Dot “I have a Mathematics test tomorrow” and approve the change. The demo uses built-in Dot and expires after two hours.
+
+Choose **Start your study plan** to create your own account, add your subjects and study hours, and let Seven draft your first week.
 
 For a production build on your computer, use `npm run build` followed by `npm start`.
 

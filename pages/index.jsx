@@ -1,6 +1,35 @@
+import { useState } from 'react';
 import ThemeToggle from '../components/ThemeToggle';
 
 export default function Index() {
+  const [openingDemo, setOpeningDemo] = useState(false);
+  const [demoError, setDemoError] = useState('');
+
+  async function tryDemo() {
+    setOpeningDemo(true);
+    setDemoError('');
+    try {
+      const now = new Date();
+      const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+        .map((part) => String(part).padStart(2, '0')).join('-');
+      const response = await fetch('/api/demo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (response.ok) {
+        window.location.assign('/dashboard.html');
+        return;
+      }
+      const { error } = await response.json();
+      setDemoError(error || 'Seven couldn’t open the sample workspace. Try again.');
+    } catch {
+      setDemoError('Seven couldn’t open the sample workspace. Try again.');
+    }
+    setOpeningDemo(false);
+  }
+
   return (
     <>
       <header className="nav nav--centre">
@@ -79,14 +108,15 @@ export default function Index() {
                   around them. Weak topics come first, and each subject gets time by how far it sits from a 7.
                 </p>
                 <div className="hx__actions">
-                  <a className="btn btn--primary" href="/signup.html">
+                  <button className="btn btn--primary" type="button" onClick={tryDemo} disabled={openingDemo}>
+                    {openingDemo ? 'Opening Seven…' : 'Try Seven'}
+                  </button>
+                  <a className="hx__link" href="/signup.html">
                     Start your study plan
                   </a>
-                  <a className="hx__link" href="#rules">
-                    See how it plans
-                  </a>
                 </div>
-                <p className="hx__where">In your browser and on the Mac</p>
+                <p className="hx__where">Explore a sample study week without signing up.</p>
+                {demoError && <p className="hx__demo-error" role="alert">{demoError}</p>}
               </div>
             </div>
             <figure className="hx__field">

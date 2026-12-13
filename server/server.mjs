@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { dashboardStore, initialDashboard, validDashboard } from './dashboard-store.mjs';
@@ -8,6 +8,7 @@ import { friendsStore } from './friends-store.mjs';
 import { togetherStore, TOGETHER_MINUTES } from './together-store.mjs';
 import { dotBrain } from './dot-brain.mjs';
 import { homeworkInbox, MESSAGE_LIMIT } from './homework-inbox.mjs';
+import { demoDashboard } from './demo-dashboard.mjs';
 
 const DATA = process.env.SEVEN_DATA || resolve('data');
 const PORT = Number(process.env.PORT) || 7777;
@@ -33,6 +34,10 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS admins (
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE
   ) STRICT;
+  CREATE TABLE IF NOT EXISTS demo_accounts (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    expires_at INTEGER NOT NULL
+  ) STRICT;
 `);
 db.exec('PRAGMA busy_timeout = 5000');
 export const dashboards = dashboardStore(db);
@@ -51,10 +56,13 @@ const matches = async (password, stored) => {
 };
 const sha = (token) => createHash('sha256').update(token).digest('hex');
 const tokenOf = (req) => /(?:^|;\s*)seven=([\w-]+)/.exec(req.headers.cookie ?? '')?.[1] ?? '';
-const findSessionUser = db.prepare(`SELECT u.id, u.email, a.user_id IS NOT NULL AS admin
+const findSessionUser = db.prepare(`SELECT u.id, u.email, a.user_id IS NOT NULL AS admin, d.user_id IS NOT NULL AS demo
   FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN admins a ON a.user_id = u.id
+  LEFT JOIN demo_accounts d ON d.user_id = u.id
   WHERE s.token = ? AND s.expires_at > ?`);
 export const userOf = (req) => findSessionUser.get(sha(tokenOf(req)), Date.now());
+// Real accounts stay positive so an expired guest's ID can never become a real account.
+const nextAccountId = '(SELECT COALESCE(MAX(id), 0) + 1 FROM users WHERE id > 0)';
 
 /* ================================================================ node server/cli.mjs user <username-or-email> */
 export async function setUser(identifier) {
@@ -63,14 +71,14 @@ export async function setUser(identifier) {
   }
   const password = await askPassword(`Password for ${identifier} (8 characters or more): `);
   if (password.length < 8) throw new Error('That password is too short. Nothing was saved.');
-  const { id } = db.prepare(`INSERT INTO users (email, password, created_at) VALUES (?, ?, ?)
+  const { id } = db.prepare(`INSERT INTO users (id, email, password, created_at) VALUES (${nextAccountId}, ?, ?, ?)
     ON CONFLICT (email) DO UPDATE SET password = excluded.password RETURNING id`).get(identifier, await hash(password), Date.now());
   db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);   // a new password logs out everywhere
   console.log(`Saved. ${identifier} can log in.`);
 }
 
 export function grantAdmin(identifier) {
-  const user = db.prepare('SELECT id, email FROM users WHERE email = ?').get(identifier ?? '');
+  const user = db.prepare('SELECT id, email FROM users WHERE id > 0 AND email = ?').get(identifier ?? '');
   if (!user) throw new Error('Choose an existing account: node server/cli.mjs admin <username-or-email>');
   db.prepare('INSERT OR IGNORE INTO admins (user_id) VALUES (?)').run(user.id);
   console.log(`Admin access granted to ${user.email}.`);
@@ -130,7 +138,7 @@ async function logIn(req, res) {
   if (t.count >= 10) return reply(res, 429);
   t.count++; tries.set(key, t);            // counted before the check, so tries sent all at once count too
 
-  const user = db.prepare('SELECT id, password FROM users WHERE email = ?').get(email);
+  const user = db.prepare('SELECT id, password FROM users WHERE email = ? AND id NOT IN (SELECT user_id FROM demo_accounts)').get(email);
   const fallback = await (unknownPasswordHash ??= hash('nobody'));
   const right = await matches(password, user?.password ?? fallback);
   if (!user || !right) return reply(res, 401);
@@ -140,11 +148,52 @@ async function logIn(req, res) {
   reply(res, 200, {}, { 'Set-Cookie': cookie });
 }
 
-function startSession(userId, remember, now) {
+function startSession(userId, remember, now, lifetime = (remember ? 30 : 1) * DAY) {
   const token = randomBytes(32).toString('base64url');
   db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(now);
-  db.prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)').run(sha(token), userId, now + (remember ? 30 : 1) * DAY);
+  db.prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)').run(sha(token), userId, now + lifetime);
   return `seven=${token}; Path=/; HttpOnly; SameSite=Lax${remember ? `; Max-Age=${30 * 86400}` : ''}`;
+}
+
+const DEMO_LIFETIME = 2 * 60 * 60_000;
+const MAX_ACTIVE_DEMOS = 100;
+const deleteDemo = db.prepare('DELETE FROM users WHERE id = ? AND id IN (SELECT user_id FROM demo_accounts)');
+const pruneDemos = db.prepare('DELETE FROM users WHERE id IN (SELECT user_id FROM demo_accounts WHERE expires_at <= ?)');
+const countDemos = db.prepare('SELECT COUNT(*) AS count FROM demo_accounts');
+const insertDemoUser = db.prepare("INSERT INTO users (id, email, password, created_at) VALUES (?, ?, '', ?)");
+const insertDemo = db.prepare('INSERT INTO demo_accounts (user_id, expires_at) VALUES (?, ?)');
+
+async function tryDemo(req, res) {
+  if (!/^application\/json(?:$|;)/i.test(req.headers['content-type'] ?? '')) return reply(res, 415);
+  const { date } = await readJson(req, 256) ?? {};
+  const user = userOf(req);
+  if (user?.demo) return reply(res, 200);
+  if (user) return reply(res, 409, { error: 'You’re already signed in. Open an incognito window to try the sample workspace.' });
+
+  const now = Date.now();
+  const utcDay = Math.floor(now / DAY) * DAY;
+  const requested = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(`${date}T00:00:00Z`) : NaN;
+  const today = new Date(Math.abs(requested - utcDay) <= DAY ? requested : utcDay);
+
+  let cookie;
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    pruneDemos.run(now);
+    if (countDemos.get().count < MAX_ACTIVE_DEMOS) {
+      const id = -randomInt(1, 2 ** 47);
+      insertDemoUser.run(id, `guest-${randomBytes(16).toString('hex')}@demo`, now);
+      insertDemo.run(id, now + DEMO_LIFETIME);
+      dashboards.save(id, 0, demoDashboard(today));
+      cookie = startSession(id, false, now, DEMO_LIFETIME);
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return cookie
+    ? reply(res, 201, {}, { 'Set-Cookie': cookie })
+    : reply(res, 429, { error: 'All sample workspaces are in use. Try again in a little while.' });
 }
 
 const SIGNUP_WINDOW = 15 * 60_000;
@@ -179,7 +228,7 @@ async function signUp(req, res) {
   let cookie;
   db.exec('BEGIN IMMEDIATE');
   try {
-    const created = db.prepare(`INSERT INTO users (email, password, created_at) VALUES (?, ?, ?)
+    const created = db.prepare(`INSERT INTO users (id, email, password, created_at) VALUES (${nextAccountId}, ?, ?, ?)
       ON CONFLICT (email) DO NOTHING RETURNING id`).get(identity, storedPassword, now);
     if (created) {
       dashboards.save(created.id, 0, initialDashboard());
@@ -203,6 +252,7 @@ const listAccounts = db.prepare(`
   SELECT u.id, u.email, u.created_at AS createdAt, a.user_id IS NOT NULL AS admin,
     COALESCE(json_type(d.state, '$.profile.step') = 'integer', 0) AS inSetup
   FROM users u LEFT JOIN dashboards d ON d.user_id = u.id LEFT JOIN admins a ON a.user_id = u.id
+  WHERE u.id NOT IN (SELECT user_id FROM demo_accounts)
   ORDER BY u.email COLLATE NOCASE
 `);
 const accountExists = db.prepare('SELECT 1 FROM users WHERE id = ?');
@@ -232,6 +282,7 @@ async function resetAccount(req, res) {
 function friendsUser(req, res) {
   const user = userOf(req);
   if (!user) reply(res, 401, { error: 'Log in again to use Friends.' });
+  else if (user.demo) reply(res, 403, { error: 'Friend invitations are available with a Seven account.' });
   else if (req.headers['x-seven-account'] !== String(user.id)) {
     reply(res, 403, { error: 'Your signed-in account changed. Reload the dashboard.' });
   } else return user;
@@ -295,6 +346,7 @@ async function changeTogether(req, res) {
 const API = {
   'POST /api/login': logIn,
   'POST /api/signup': signUp,
+  'POST /api/demo': tryDemo,
   'GET /api/admin/users': (req, res) => {
     const user = adminUser(req, res);
     if (user) reply(res, 200, { account: user.id, users: listAccounts.all() });
@@ -318,7 +370,7 @@ const API = {
     const user = userOf(req);
     if (!user) return reply(res, 401);
     if (!/^application\/json(?:$|;)/i.test(req.headers['content-type'] ?? '')) return reply(res, 415);
-    const { account, revision, state } = await readJson(req, 2_000_000) ?? {};
+    const { account, revision, state } = await readJson(req, user.demo ? 128_000 : 2_000_000) ?? {};
     if (!userOf(req)) return reply(res, 401);
     if (account !== user.id) return reply(res, 403, { error: 'Your signed-in account changed.' });
     if (!Number.isSafeInteger(revision) || revision < 0 || !validDashboard(state)) {
@@ -349,8 +401,10 @@ const API = {
   },
   'POST /api/logout': (req, res) => {
     const expected = req.headers['x-seven-account'];
-    if (expected !== undefined && String(userOf(req)?.id) !== expected) return reply(res, 403);
-    db.prepare('DELETE FROM sessions WHERE token = ?').run(sha(tokenOf(req)));
+    const user = userOf(req);
+    if (expected !== undefined && String(user?.id) !== expected) return reply(res, 403);
+    if (user?.demo) deleteDemo.run(user.id);
+    else db.prepare('DELETE FROM sessions WHERE token = ?').run(sha(tokenOf(req)));
     reply(res, 200, {}, { 'Set-Cookie': 'seven=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' });
   },
   'GET /api/me': (req, res) => {           // who is logged in: { email }, or 401

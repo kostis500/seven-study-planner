@@ -447,25 +447,27 @@
     $('.tb__points p span', panel).textContent = !graded ? 'Your first grade starts the count' : sum.all ? 'Your averages, rounded to IB grades' : 'The fuller a row, the better it’s going';
   }
 
+  const { email, demo } = SevenData;
+  const outLabel = demo ? 'Exit demo' : 'Log out';
   out.addEventListener('click', async () => {
     if (out.getAttribute('aria-disabled') === 'true') return;
-    out.setAttribute('aria-disabled', 'true'); out.textContent = 'Logging out'; oops.hidden = true;
-    if (!await SevenData.save()) {
-      out.setAttribute('aria-disabled', 'false'); out.textContent = 'Log out';
+    out.setAttribute('aria-disabled', 'true'); out.textContent = demo ? 'Exiting demo…' : 'Logging out'; oops.hidden = true;
+    if (!demo && !await SevenData.save()) {
+      out.setAttribute('aria-disabled', 'false'); out.textContent = outLabel;
       oops.textContent = 'Save your changes before logging out.'; oops.hidden = false;
       return;
     }
     const ok = await fetch('/api/logout', { method: 'POST', headers: { 'X-Seven-Account': String(SevenData.account) }, signal: AbortSignal.timeout(15000) }).then((r) => r.ok, () => false);
-    if (ok) { location.replace('login.html'); return; }
-    out.setAttribute('aria-disabled', 'false'); out.textContent = 'Log out';
+    if (ok) { location.replace(demo ? '/' : 'login.html'); return; }
+    out.setAttribute('aria-disabled', 'false'); out.textContent = outLabel;
     oops.textContent = "You're still logged in. We couldn't reach Seven, so try again."; oops.hidden = false;
   });
 
-  const { email } = SevenData, name = email.split('@')[0];
+  const name = demo ? 'Guest' : email.split('@')[0];
   $('.tb__name', me).textContent = name;
   me.setAttribute('aria-label', `Account, ${name}`);
   $('.tb__id b', panel).textContent = name;
-  $('.tb__id p span', panel).textContent = email;
+  $('.tb__id p span', panel).textContent = demo ? 'Sample workspace' : email;
   window.Seven.avatar(SevenData.account, $('.sb__glyph', me), $('.tb__face', panel));
 
   /* ================================================================ start */
