@@ -1,0 +1,22 @@
+{
+  "title": "CBSE Class 12",
+  "track": "national",
+  "summary": "Choose the Class 12 subject and current CBSE syllabus. Use the corresponding sample question paper and marking scheme.",
+  "priority": 5,
+  "match": "\\bcbse\\b",
+  "coaching": [
+    "Use one applied or written question and ask the learner to explain their method or support their answer with evidence.",
+    "Compare with the matching scheme and repeat the same skill in a new context."
+  ],
+  "example": "Give me one CBSE Class 12 application question on my current unit.",
+  "sources": [
+    "https://cbseacademic.nic.in/sqp_archive.html"
+  ],
+  "subjects": {
+    "CBSE Board exams": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    }
+  }
+}

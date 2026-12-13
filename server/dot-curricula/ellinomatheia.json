@@ -1,0 +1,23 @@
+{
+  "title": "Certificate of Attainment in Greek",
+  "track": "lang",
+  "summary": "Choose A1 through C2 and the correct candidate version. Use the Centre for the Greek Language sample for that level. Practise one skill and revise one part of your response against the task.",
+  "priority": 31,
+  "match": "ellinomatheia|ελληνομαθει|greek language certificate",
+  "coaching": [
+    "Use the candidate’s CEFR level and version in the Centre for the Greek Language materials. Choose one skill to practise.",
+    "Use an everyday setting at lower levels and a more developed argument or exchange at higher levels. Tell the learner what the task asks them to accomplish.",
+    "Give one targeted revision to the student’s Greek response and provide a related task for a second attempt."
+  ],
+  "example": "Δώσε μου μικρή άσκηση γραπτού λόγου για Ελληνομάθεια Β1.",
+  "sources": [
+    "https://www.greek-language.gr/certification/index.html"
+  ],
+  "subjects": {
+    "Greek language certificate": {
+      "focus": "Κατανόηση και παραγωγή ελληνικού λόγου στο επίπεδο που ζητείται.",
+      "practice": "Διάλεξε επίσημο δείγμα του επιπέδου σου και ξαναγράψε μια απάντηση για τον κατάλληλο αποδέκτη.",
+      "check": "Έλεγξε αν καλύπτεις την εκφώνηση και ξαναχρησιμοποίησε μία διορθωμένη μορφή σε νέα πρόταση."
+    }
+  }
+}

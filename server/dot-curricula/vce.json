@@ -1,0 +1,22 @@
+{
+  "title": "Victorian VCE",
+  "track": "national",
+  "summary": "Use the current VCAA study design, exam specification and a matching report or sample.",
+  "priority": 5,
+  "match": "\\bvce\\b",
+  "coaching": [
+    "Have the learner attempt one question independently and identify exactly which point the report would expect them to show.",
+    "Turn the missed criterion into a fresh item and check it before relying on a full timed score."
+  ],
+  "example": "Use a VCE examiner report to help me test one skill in a new question.",
+  "sources": [
+    "https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/examination-specifications-past-examinations-and-external-assessment-reports"
+  ],
+  "subjects": {
+    "VCE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    }
+  }
+}

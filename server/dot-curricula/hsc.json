@@ -1,0 +1,22 @@
+{
+  "title": "NSW HSC",
+  "track": "national",
+  "summary": "Confirm the NSW subject, course and relevant syllabus. Consult NESA examination material for that course.",
+  "priority": 5,
+  "match": "\\b(?:nsw\\s+)?hsc\\b(?!\\s*\\(bangladesh\\))",
+  "coaching": [
+    "Practise a task aligned with the course’s expected response and ask for evidence, reasoning or working suited to its command word.",
+    "Identify one missing feature using the relevant criteria and repeat on a fresh question."
+  ],
+  "example": "Help me plan one evidence-based NSW HSC response on my topic.",
+  "sources": [
+    "https://www.nsw.gov.au/education-and-training/nesa"
+  ],
+  "subjects": {
+    "HSC (Australia)": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    }
+  }
+}

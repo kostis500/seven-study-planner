@@ -1,0 +1,119 @@
+{
+  "title": "Abitur-Fächer",
+  "track": "national",
+  "group": "Abitur-Fächer",
+  "priority": 103,
+  "match": "abitur",
+  "summary": "Ask which Bundesland, course level and year apply. Use the matching Land materials.",
+  "coaching": [
+    "Ask for Bundesland, year, exact subject and course level. Identify the official Land instructions before discussing exam rules.",
+    "Practise a full reasoning chain from a source or problem, and have the student explain how it answers the command in the prompt.",
+    "Use only the relevant course guidance when comparing criteria, timing or material scope."
+  ],
+  "example": "Gib mir eine kurze Abitur-Übung mit einer begründeten Antwort zu meinem Thema.",
+  "sources": [
+    "https://www.kmk.org/"
+  ],
+  "subjects": {
+    "Abitur": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Abitur Deutsch": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "Abitur Mathematik": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Abitur Englisch": {
+      "focus": "Reading comprehension, evidence, argument, grammar and clear revision.",
+      "practice": "Write a short response with one claim and one precise quotation or textual detail. Revise one sentence for clarity.",
+      "check": "Check that the evidence supports the claim and that the paragraph explains the connection."
+    },
+    "Abitur Biologie": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Abitur Chemie": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Abitur Physik": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Abitur Geschichte": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Abitur Geographie": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Abitur Politik und Wirtschaft": {
+      "focus": "Political institutions, ideas, participation and comparative reasoning.",
+      "practice": "Compare two institutions on a defined question and use one current or course example for each.",
+      "check": "Tie each example to the question and explain a condition under which the comparison changes."
+    },
+    "Abitur Wirtschaft": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Abitur Französisch": {
+      "focus": "Sound and spelling patterns, agreement, verbs and register in context.",
+      "practice": "Read a short message and write an appropriately formal or informal reply with one reason for a decision.",
+      "check": "Check agreement and pronoun placement, then read the sentence using an audio reference if useful."
+    },
+    "Abitur Spanisch": {
+      "focus": "Agreement, verb time and aspect, interaction and writing for audience.",
+      "practice": "Retell a short event and then rewrite one sentence to contrast its background with the event itself.",
+      "check": "Check noun and adjective agreement, time reference and whether the verb choice matches the meaning."
+    },
+    "Abitur Latein": {
+      "focus": "Inflection, clause structure, translation and interpretation of assigned texts.",
+      "practice": "Identify the main verb and clause boundaries, then give a translation and justify one case or verb form.",
+      "check": "Check agreement, sequence and subordination before polishing the translation."
+    },
+    "Abitur Informatik": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "Abitur Philosophie": {
+      "focus": "Argument structure, distinctions, counterexamples and evaluation.",
+      "practice": "Write premises and a conclusion for an assigned argument, then give one objection that targets a premise or inference.",
+      "check": "Distinguish validity or support from truth. Explain whether a revision answers the objection."
+    },
+    "Abitur Religion": {
+      "focus": "Beliefs, traditions, interpretations and analysis of ethical arguments.",
+      "practice": "Compare two named viewpoints on a question and support each with a relevant teaching, source or course example.",
+      "check": "Distinguish traditions and internal variation. Evaluate a reason rather than assuming a shared belief."
+    },
+    "Abitur Kunst": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    },
+    "Abitur Musik": {
+      "focus": "Listening, performance, composition and links between musical choices and effects.",
+      "practice": "Mark a motif or phrase, perform or explain two versions and compare the effect of one change.",
+      "check": "Check rhythm, pitch, dynamics or phrasing against a recording or score. Focus on one change at a time."
+    },
+    "Abitur Sport": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    }
+  }
+}

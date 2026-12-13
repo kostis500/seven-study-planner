@@ -1,0 +1,45 @@
+{
+  "title": "PreACT",
+  "track": "us",
+  "priority": 9,
+  "match": "\\bpreact\\b",
+  "summary": "Match the PreACT version used by your school. Choose a section, work through an official sample, and use the result to pick a skill to strengthen.",
+  "coaching": [
+    "Ask what version the school administers and which section the student needs. Use the school’s report or actual task formats when available.",
+    "Start with one manageable item. Ask the learner to explain their reasoning, then show a fresh item on the same skill.",
+    "Treat the result as feedback for study planning. Use official provider resources for scale and administration details."
+  ],
+  "example": "Help me practise a PreACT Reading question using evidence from a short passage.",
+  "sources": [
+    "https://www.act.org/content/act/en/products-and-services/preact.html"
+  ],
+  "subjects": {
+    "PreACT": {
+      "focus": "Early ACT-style section practice and reviewing the official readiness feedback.",
+      "practice": "Use one missed skill from an available practice report, then explain the fix on a fresh question.",
+      "check": "Compare against the current PreACT version and keep readiness observations tied to the sample."
+    }
+  },
+  "sections": {
+    "English": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "Math": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Reading": {
+      "focus": "Comprehension, attention to claims, inference and recall.",
+      "practice": "Read a short section, close it and summarise the main idea and one supporting detail.",
+      "check": "Reopen the text to find one important omission or misinterpretation and make a retrieval question."
+    },
+    "Science": {
+      "focus": "Observation, measurement and testable explanations across living systems, matter and forces.",
+      "practice": "Predict an outcome for one variable, then sketch how you would measure it in a classroom investigation.",
+      "check": "Identify the variable changed, the one measured and a fair comparison. Explain uncertainty in your readings."
+    }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "title": "National exams",
+  "track": "national",
+  "summary": "Identify the country, exam, route, subject and sitting. Use that authority’s current syllabus and a matching official sample. Try one task, mark it against the published criteria where available, then retry a fresh item.",
+  "coaching": [
+    "Identify the assessment authority, qualification and exact subject, level or route. For official details, use the current specification, specimen, and marking material for the relevant sitting.",
+    "Ask for one short public or learner-supplied excerpt if needed and match the response format and command word. Have the student justify their answer or show the working.",
+    "When there are multiple regional systems in a country, ask which applies. Use released papers for benchmarking and a fresh original question for a skills check."
+  ],
+  "example": "Give me one practice question in the style of the released sample I’ve shared.",
+  "sources": [
+    "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+  ],
+  "subjects": {
+    "11+": {
+      "focus": "Local provider, eligible skill areas and unfamiliar problem formats.",
+      "practice": "Try a short set in one verified section and explain a pattern or inference before increasing pace.",
+      "check": "Check provider-specific content and distinguish a reasoning gap from a timing problem."
+    },
+    "Scottish National 5": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Junior Cycle": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "UCAT": {
+      "focus": "Current cognitive and judgement sections and pacing with authentic provider material.",
+      "practice": "Choose an official item type, explain your decision rule first, then compare completed attempts under the current time conditions.",
+      "check": "Track whether a wrong answer reflects comprehension, a calculation choice or rushing."
+    },
+    "LNAT": {
+      "focus": "Passage-based inference, argument evaluation and clear persuasive writing.",
+      "practice": "Find the conclusion in a short argument, identify the textual support and outline one credible counterpoint.",
+      "check": "Verify that the answer follows from the passage. For writing, check if evidence actually supports the thesis."
+    },
+    "TMUA": {
+      "focus": "Mathematical reasoning, logic, proof and correct use of conditions.",
+      "practice": "Try a short official sample and justify the first implication. Construct a counterexample to one tempting converse.",
+      "check": "Check quantifiers, endpoint cases and whether each direction of an equivalence is justified."
+    },
+    "ESAT": {
+      "focus": "Choose the modules required by your course and practise the corresponding scientific or mathematical models.",
+      "practice": "Solve one released or official sample item and identify why the model applies before calculating.",
+      "check": "Check units, scope of assumptions and routing to the required modules."
+    },
+    "STEP": {
+      "focus": "Extended mathematical reasoning, problem structure and explicit argument.",
+      "practice": "Take a released problem, complete an early part and explain how its result might inform a later part.",
+      "check": "Check whether every step follows, where assumptions matter and whether alternate cases are covered."
+    },
+    "Brevet": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Austrian Matura": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Swiss Matura": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Esame di Maturità": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Exames Nacionais": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Dutch eindexamen": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Polish Matura": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Romanian Bacalaureat": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Ukrainian NMT": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "LGS": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "YKS": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "NEET UG": {
+      "focus": "Select one science topic from the named admissions blueprint and link a relevant fact or model to a passage or quantitative question.",
+      "practice": "Attempt an official sample for the exact exam, then write one sentence explaining why the nearest distractor fails.",
+      "check": "Check evidence and units. Review knowledge and application errors separately before another official set."
+    },
+    "CUET": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "ICSE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "CAT": {
+      "focus": "Select the current practice section for reading, data reasoning or quantitative analysis.",
+      "practice": "Compare two approaches to one official-style problem and note which cues suggested a shorter approach.",
+      "check": "Check that each deduction follows and track selection, setup and timing separately."
+    },
+    "GATE": {
+      "focus": "Choose the discipline paper and map official topics to core concepts and problem types.",
+      "practice": "Work an official, discipline-specific problem and explain the assumptions in one diagram or equation.",
+      "check": "Check units, boundary cases and the paper’s scoring rules."
+    },
+    "UPSC Civil Services": {
+      "focus": "Distinguish stage and paper, then practise factual grounding, evidence and structured reasoning.",
+      "practice": "For a chosen stage, analyse a released prompt and outline a response with an example and a qualification.",
+      "check": "Check relevance, specificity and source accuracy. Time the task using the applicable paper."
+    },
+    "SSC": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "MDCAT": {
+      "focus": "Select one science topic from the named admissions blueprint and link a relevant fact or model to a passage or quantitative question.",
+      "practice": "Attempt an official sample for the exact exam, then write one sentence explaining why the nearest distractor fails.",
+      "check": "Check evidence and units. Review knowledge and application errors separately before another official set."
+    },
+    "ECAT": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "Matric and FSc": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Gaokao": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "Zhongkao": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "GSAT (Taiwan)": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "CSAT (Suneung)": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "Common Test (Japan)": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "EJU": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "PSLE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Singapore O-Level": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Singapore A-Level": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "SPM": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "STPM": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "UTBK-SNBT": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "THPT exam": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "UPCAT": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "TGAT/TPAT": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "ENEM": {
+      "focus": "Use a current área and connect the stimulus to the skill it tests. Treat Redação as its own writing task.",
+      "practice": "Choose a released question and explain which part of the stimulus rules out a distractor. For writing, make a plan that addresses the prompt.",
+      "check": "Review against the relevant official materials and distinguish interpretation from content errors."
+    },
+    "Vestibular": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "PAES": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "Saber 11": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "EXANI-II": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "CAPE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "KCSE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "NSC Matric": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Thanaweya Amma": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Tawjihi": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Bagrut": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Israeli Psychometric": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "Qudurat": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "Tahsili": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "QCE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "WACE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "SACE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "NCEA": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "NAPLAN": {
+      "focus": "Author's purpose, source evidence, text structure and clear writing for the named assessment.",
+      "practice": "Use an official released text and write a short answer grounded in one precise detail.",
+      "check": "Check the relationship between claim and evidence, then revise one sentence for clarity and conventions."
+    },
+    "Alberta diploma exams": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "OSSLT": {
+      "focus": "Author's purpose, source evidence, text structure and clear writing for the named assessment.",
+      "practice": "Use an official released text and write a short answer grounded in one precise detail.",
+      "check": "Check the relationship between claim and evidence, then revise one sentence for clarity and conventions."
+    },
+    "HSC (Bangladesh)": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    }
+  }
+}

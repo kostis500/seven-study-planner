@@ -1,0 +1,81 @@
+{
+  "title": "Παγκύπριες",
+  "track": "national",
+  "summary": "Use the Cyprus Οδηγός Εξετάσεων for your year and subject code or option. Find the matching ύλη, Πίνακας Προδιαγραφών or sample where available, then practise a question using that specification.",
+  "priority": 14,
+  "match": "παγκυπρ|pancyprian|pagkypri",
+  "group": "Παγκύπριες",
+  "summaryEl": "Βρες στον Οδηγό Παγκύπριων Εξετάσεων τη χρονιά και τον κωδικό του μαθήματος. Δοκίμασε ένα αντίστοιχο θέμα με βάση την ύλη και τον Πίνακα Προδιαγραφών, όπου υπάρχει.",
+  "coaching": [
+    "Confirm the Cyprus session and the subject code or option. Use the corresponding guide, specifications where available, and released papers.",
+    "Choose one objective from the specification and practise it using a matching response format. Ask the student to explain their method or cite a precise textual detail.",
+    "Use the published solution when available to identify one missing step, then practise a different question on the same objective."
+  ],
+  "example": "Βοήθησέ με να διαλέξω άσκηση Παγκύπριων από τον Πίνακα Προδιαγραφών του μαθήματός μου.",
+  "sources": [
+    "https://panexams.moec.gov.cy/el/exetaseis/odigos-exetaseon",
+    "https://panexams.moec.gov.cy/el/themata-lyseis"
+  ],
+  "subjects": {
+    "Νέα Ελληνικά (Παγκύπριες)": {
+      "focus": "Κατανόηση, τεκμηρίωση, γλωσσικές επιλογές και παραγωγή λόγου με σαφή σκοπό.",
+      "practice": "Γράψε την κύρια θέση σε μία πρόταση. Στήριξέ τη με δύο στοιχεία και ξαναγράψε την απάντηση για άλλο αποδέκτη.",
+      "check": "Έλεγξε αν απαντάς ακριβώς στην εκφώνηση και αν ξεχωρίζεις τη φωνή του κειμένου από το δικό σου σχόλιο."
+    },
+    "Μαθηματικά (Παγκύπριες)": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Φυσική (Παγκύπριες)": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Χημεία (Παγκύπριες)": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Βιολογία (Παγκύπριες)": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Ιστορία (Παγκύπριες)": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Αρχαία Ελληνικά (Παγκύπριες)": {
+      "focus": "Γραμματική αναγνώριση, συντακτικές σχέσεις, μετάφραση και ερμηνεία.",
+      "practice": "Σε μικρό απόσπασμα, βρες ρήμα και υποκείμενο, αναγνώρισε έναν δύσκολο τύπο και μετάφρασε μία περίοδο.",
+      "check": "Δικαιολόγησε πτώση και λειτουργία. Έλεγξε αν η μετάφραση ακολουθεί τη σύνταξη και αποδίδει το νόημα."
+    },
+    "Λατινικά (Παγκύπριες)": {
+      "focus": "Κλίσεις, χρόνοι, φωνή, συντακτικές δομές και μετάφραση με συμφραζόμενα.",
+      "practice": "Σε μία σχολική περίοδο εντόπισε το κύριο ρήμα και κάνε έναν μετασχηματισμό που διατηρεί το νόημα.",
+      "check": "Ξαναέλεγξε συμφωνία, πτώση και χρονική σχέση μετά τον μετασχηματισμό."
+    },
+    "Οικονομικά (Παγκύπριες)": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Πληροφορική (Παγκύπριες)": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "Λογιστική (Παγκύπριες)": {
+      "focus": "Transactions, classifications, adjustments and relationships between statements.",
+      "practice": "Post two example transactions, prepare one adjustment and trace it through the relevant statements.",
+      "check": "Check that debits equal credits and explain why timing changes income or cash differently."
+    },
+    "Αγγλικά (Παγκύπριες)": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    }
+  }
+}

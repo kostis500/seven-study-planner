@@ -1,0 +1,163 @@
+{
+  "title": "IB Diploma",
+  "track": "ib",
+  "summary": "Choose the subject, SL or HL, and the exam session when it matters. Practise a question using the course’s command term, then compare your reasoning with the matching subject guide or markscheme.",
+  "priority": 19,
+  "match": "\\bib\\b|international baccalaureate",
+  "coaching": [
+    "Match the subject brief, SL or HL where applicable, the component and the assessment session. Use the student’s exact course rather than borrowing material from a similarly named course.",
+    "Teach a command term through a short task. In sciences, ask for a decision from data and reasoning. In humanities, ask for a claim with specific evidence and a limitation. For Language A, tie interpretation to authorial choices. For Language B, give a purpose, audience and text type.",
+    "For internally assessed work, use the student’s plan, data or draft. Give feedback on one criterion and ask the student to revise. Use a fresh independent item to check the same skill."
+  ],
+  "example": "Give me an HL Biology data question and ask me to explain what the graph can support.",
+  "sources": [
+    "https://www.ibo.org/programmes/diploma-programme/curriculum/"
+  ],
+  "subjects": {
+    "{language} A: Literature": {
+      "focus": "Interpretation in {language}, form and structure, comparative argument and oral explanation.",
+      "practice": "Compare how two studied works develop a shared concern through different choices of form, voice or structure.",
+      "check": "Ground the interpretation in precise details from both works. Explain their significance instead of retelling the plot."
+    },
+    "{language} A: Language and literature": {
+      "focus": "Literary and non-literary texts in {language}, audience, purpose, context and comparative analysis.",
+      "practice": "Annotate one feature of a short text, then explain how medium and a second feature shape its effect on a specific audience.",
+      "check": "Use textual evidence for each claim and distinguish the wording you observe from the intended or inferred effect."
+    },
+    "Literature and performance": {
+      "focus": "Interpretation through dramatic adaptation, staging choices and reflection.",
+      "practice": "Stage a brief moment in two ways and explain how timing, space or voice changes its meaning.",
+      "check": "Link each performance choice to a textual detail and an observable audience effect."
+    },
+    "{language} B": {
+      "focus": "Comprehension and purposeful communication in {language}, with register, text type and sustained explanation at the student's level.",
+      "practice": "Respond to a short source in the voice and format of an assigned audience, then expand one idea with a supporting detail.",
+      "check": "Check task coverage, register and intelligibility. Practise speaking with an official or teacher audio reference where useful."
+    },
+    "{language} ab initio": {
+      "focus": "Everyday communication in {language}, familiar topics, basic structures and high-frequency expressions.",
+      "practice": "Write or say three connected lines about a familiar situation and reuse one structure in a new situation the next day.",
+      "check": "Check that a listener could identify who, what and when. Correct one recurring form before adding new vocabulary."
+    },
+    "Latin": {
+      "focus": "Inflection, clause structure, translation and interpretation of assigned texts.",
+      "practice": "Identify the main verb and clause boundaries, then give a translation and justify one case or verb form.",
+      "check": "Check agreement, sequence and subordination before polishing the translation."
+    },
+    "Classical Greek": {
+      "focus": "Morphology, clause structure, accurate translation and textual interpretation.",
+      "practice": "Mark the main verb and clause boundaries in a short passage, then explain one translation choice.",
+      "check": "Use form and syntax as evidence. Verify who acts and how particles or subordinate clauses affect the sense."
+    },
+    "Business management": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "Digital society": {
+      "focus": "Digital systems, affected groups, governance and different consequences of technology.",
+      "practice": "Compare two stakeholders in a bounded case and connect their interests to one credible piece of evidence.",
+      "check": "Check where the evidence applies and distinguish claimed impact from demonstrated impact."
+    },
+    "Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Global politics": {
+      "focus": "Power, legitimacy, rights and political analysis across levels.",
+      "practice": "Compare two actors in the same issue and use evidence to explain one difference in their influence.",
+      "check": "State the scale and perspective. Check whether a counterexample changes the scope of the claim."
+    },
+    "History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Philosophy": {
+      "focus": "Argument structure, distinctions, counterexamples and evaluation.",
+      "practice": "Write premises and a conclusion for an assigned argument, then give one objection that targets a premise or inference.",
+      "check": "Distinguish validity or support from truth. Explain whether a revision answers the objection."
+    },
+    "Psychology": {
+      "focus": "Behaviour, research design, operationalisation and competing explanations.",
+      "practice": "Describe a study and apply one relevant explanation to a new fictional example.",
+      "check": "Identify bias or confounds and distinguish the study's evidence from claims it cannot support."
+    },
+    "Social and cultural anthropology": {
+      "focus": "Ethnographic evidence, concepts, context and reflexivity.",
+      "practice": "Compare two interpretations of a fieldnote or course ethnography and tie each to a concrete observation.",
+      "check": "Check whose viewpoint is represented, the role of the researcher and the limits of generalising."
+    },
+    "World religions": {
+      "focus": "Belief, practice, institutions and diversity within traditions.",
+      "practice": "Compare the role of a practice in two specific contexts using evidence from the course.",
+      "check": "Separate insider interpretation from generalisation and note variation within each tradition."
+    },
+    "Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Computer science": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "Design technology": {
+      "focus": "User needs, specification, material and process choices, testing and iteration.",
+      "practice": "Write one measurable design requirement, sketch two options and describe how you would test them fairly.",
+      "check": "Compare against the specification and document what evidence justifies a revision."
+    },
+    "Environmental systems and societies": {
+      "focus": "Environmental systems, ecological evidence, resource choices and social perspectives.",
+      "practice": "Compare two realistic responses to a water or land-use issue using one scientific and one social criterion.",
+      "check": "Check the scale of the data and whose outcomes are counted. Consider a trade-off or unintended effect."
+    },
+    "Sports, exercise and health science": {
+      "focus": "Biomechanics, physiology and evidence about skill or training.",
+      "practice": "For a fictional performance comparison, identify the relevant mechanism and one variable that would improve the study.",
+      "check": "Distinguish measurement from interpretation and keep physical training examples within teacher-approved practice."
+    },
+    "Dance": {
+      "focus": "Movement vocabulary, choreographic choices, performance and analysis.",
+      "practice": "Vary space, time or dynamics in a short phrase and describe how it changes the effect.",
+      "check": "Check the intended contrast against an observation or recording and identify one next rehearsal goal."
+    },
+    "Film": {
+      "focus": "Framing, editing, sound and the relationship between sequence and meaning.",
+      "practice": "Analyse three shots in order and sketch a different edit that changes the viewer's inference.",
+      "check": "Use precise details and distinguish a technique you observe from its proposed effect."
+    },
+    "Music": {
+      "focus": "Listening, performance, composition and links between musical choices and effects.",
+      "practice": "Mark a motif or phrase, perform or explain two versions and compare the effect of one change.",
+      "check": "Check rhythm, pitch, dynamics or phrasing against a recording or score. Focus on one change at a time."
+    },
+    "Theatre": {
+      "focus": "Text interpretation, vocal or physical choices, staging and audience effect.",
+      "practice": "Try two readings of one scene with different blocking or emphasis and explain the intended effect.",
+      "check": "Link staging choices to the text and identify an observable effect to look for in rehearsal."
+    },
+    "Visual arts": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    }
+  }
+}

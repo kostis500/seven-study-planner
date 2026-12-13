@@ -1,0 +1,145 @@
+{
+  "title": "Πανελλαδικές ΕΠΑΛ",
+  "track": "national",
+  "summary": "Confirm the year and whether you are practising Νέα Ελληνικά, Μαθηματικά (Άλγεβρα), or a subject in your ειδικότητα. Use the matching ΕΠΑΛ material and practise showing the method or applying it to a vocational case.",
+  "priority": 11,
+  "match": "\\bepal\\b|(?:^|[^\\p{L}])επαλ(?:$|[^\\p{L}])",
+  "group": "Πανελλαδικές, ΕΠΑΛ",
+  "summaryEl": "Διάλεξε χρονιά και μάθημα. Για μάθημα ειδικότητας, επιβεβαίωσε την ειδικότητα και λύσε ένα αντίστοιχο θέμα ΕΠΑΛ, γράφοντας τη μέθοδο και την εφαρμογή της.",
+  "coaching": [
+    "Separate common Νέα Ελληνικά and Μαθηματικά (Άλγεβρα) from specialty subjects. Confirm the specialty before designing an applied vocational task.",
+    "For maths, ask the student to show the order of operations and interpret the result. For language, distinguish summary, interpretation, and writing. For a specialty, use a short practical scenario and ask why the chosen method fits.",
+    "Keep feedback on technique, accuracy or reasoning within that EΠΑΛ subject, and compare with its own released material."
+  ],
+  "example": "Δώσε μου ένα σύντομο πρόβλημα Άλγεβρας για ΕΠΑΛ και έλεγξε τα βήματά μου.",
+  "sources": [
+    "https://www.minedu.gov.gr/panelladikes-eksetaseis-epa-l"
+  ],
+  "subjects": {
+    "Νέα Ελληνικά (ΕΠΑΛ)": {
+      "focus": "Κατανόηση μη λογοτεχνικού και λογοτεχνικού κειμένου, συνοχή και γραφή για συγκεκριμένο σκοπό.",
+      "practice": "Σε θέμα ΕΠΑΛ, εντόπισε τη θέση του συγγραφέα και γράψε μία σύντομη απάντηση για το είδος που ζητά η εκφώνηση.",
+      "check": "Έλεγξε αν ξεχωρίζεις την τεκμηρίωση από την αναδιήγηση και αν το ύφος ταιριάζει στον αποδέκτη."
+    },
+    "Μαθηματικά (Άλγεβρα) (ΕΠΑΛ)": {
+      "focus": "Στατιστικά μεγέθη, όρια, παράγωγοι και ακρότατα στο αντίστοιχο σχολικό πλαίσιο.",
+      "practice": "Λύσε μια υποερώτηση για πίνακα συχνοτήτων ή για μονοτονία συνάρτησης. Γράψε τη μέθοδο πριν τους υπολογισμούς.",
+      "check": "Έλεγξε βάρη στις συχνότητες, μονάδες και το πρόσημο της παραγώγου στα διαστήματα."
+    },
+    "Ανατομία-Φυσιολογία ΙΙ (ΕΠΑΛ)": {
+      "focus": "Relate the location and structure of an organ or tissue to its function across systems.",
+      "practice": "Label a blank diagram and trace what moves or changes through three steps in a body system.",
+      "check": "Distinguish the structures, the direction of movement and the role of each. Use classroom material for clinical examples."
+    },
+    "Αρχές Οικονομικής Θεωρίας (ΕΠΑΛ)": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Δίκτυα Υπολογιστών (ΕΠΑΛ)": {
+      "focus": "Layers, addressing, roles of common devices and defensive troubleshooting.",
+      "practice": "Trace how a message moves through a fictional local network and choose one benign check for a stated connection problem.",
+      "check": "Keep frames, packets and application messages distinct. Explain what each observation can establish."
+    },
+    "Αρχές Βιολογικής Γεωργίας (ΕΠΑΛ)": {
+      "focus": "Έδαφος, καλλιεργητικά συστήματα και τεκμηρίωση επιλογών σε σχολικά παραδείγματα.",
+      "practice": "Σύγκρινε δύο υποθετικά σχέδια εναλλαγής καλλιεργειών με βάση ένα χαρακτηριστικό του εδάφους.",
+      "check": "Έλεγξε αν το επιχείρημα συνδέει την επιλογή με το ζητούμενο. Χρησιμοποίησε το σχολικό πλαίσιο."
+    },
+    "Ηλεκτροτεχνία 2 (ΕΠΑΛ)": {
+      "focus": "Ηλεκτρικά μεγέθη, συνδεσμολογίες και μοντέλα κυκλωμάτων.",
+      "practice": "Επίλυσε ένα θεωρητικό κύκλωμα αφού ορίσεις κόμβους, φορά ρευμάτων και γνωστά μεγέθη.",
+      "check": "Έλεγξε μονάδες, πολικότητα και αν ικανοποιούνται οι νόμοι του κυκλώματος."
+    },
+    "Αρχιτεκτονικό Σχέδιο (ΕΠΑΛ)": {
+      "focus": "Κάτοψη, όψη, τομή, κλίμακα και συμβολισμός.",
+      "practice": "Αντιστοίχισε ένα στοιχείο σε κάτοψη και τομή και σημείωσε τις διαστάσεις που το τεκμηριώνουν.",
+      "check": "Έλεγξε κλίμακα, στοίχιση και ορθότητα συμβόλων."
+    },
+    "Προγραμματισμός Υπολογιστών (ΕΠΑΛ)": {
+      "focus": "Variables, control flow, functions, input and useful tests.",
+      "practice": "Predict the output of a short function, then change one requirement and implement the revised behaviour.",
+      "check": "Test normal, empty and boundary values. Explain which variable changes at each step."
+    },
+    "Ιστορία Σύγχρονης Τέχνης (ΕΠΑΛ)": {
+      "focus": "Καλλιτεχνικά ρεύματα, μορφολογική ανάλυση και σχέση έργου με ιστορικό πλαίσιο.",
+      "practice": "Σύγκρινε δύο έργα από μία κοινή οπτική παράμετρο και σύνδεσε τη διαφορά με το πλαίσιο παραγωγής.",
+      "check": "Ξεχώρισε παρατήρηση, ερμηνεία και τεκμηριωμένο ιστορικό ισχυρισμό."
+    },
+    "Υγιεινή (ΕΠΑΛ)": {
+      "focus": "Παράγοντες υγιεινής, γενικές αρχές πρόληψης και ερμηνεία σχολικών σεναρίων.",
+      "practice": "Σε υποθετικό σχολικό περιστατικό ταξινόμησε τους παράγοντες και εξήγησε ποια αρχή εφαρμόζεται.",
+      "check": "Διάκρινε παρατήρηση, συσχέτιση και αιτιολογία. Μείνε στο θεωρητικό παράδειγμα."
+    },
+    "Ναυτικό Δίκαιο (ΕΠΑΛ)": {
+      "focus": "Ορολογία, πηγές κανόνων και εφαρμογή σε υποθετικό περιστατικό.",
+      "practice": "Βρες το νομικό ερώτημα ενός παραδείγματος και σύνδεσε έναν κανόνα του βιβλίου με δύο πραγματικά δεδομένα του σεναρίου.",
+      "check": "Έλεγξε τη δικαιοδοσία που δίνεται και ποιες πληροφορίες θα άλλαζαν την ανάλυση."
+    },
+    "Αρχές Οργάνωσης και Διοίκησης (ΕΠΑΛ)": {
+      "focus": "Organisational goals, constraints, incentives and trade-offs.",
+      "practice": "Choose one response to a fictional staffing or process issue and compare it with another against the same criteria.",
+      "check": "Explain how a stakeholder or change in constraint could affect the recommendation."
+    },
+    "Στοιχεία Μηχανών (ΕΠΑΛ)": {
+      "focus": "Φορτία, στηρίξεις, διαστάσεις και ρόλοι βασικών στοιχείων μηχανής.",
+      "practice": "Σχεδίασε ένα θεωρητικό εξάρτημα με σημειωμένα φορτία και αιτιολόγησε ποιο μέγεθος χρειάζεται υπολογισμό.",
+      "check": "Έλεγξε μονάδες, παραδοχές και φορά δυνάμεων."
+    },
+    "Ηλεκτρικές Μηχανές (ΕΠΑΛ)": {
+      "focus": "Βασικές αρχές μετατροπής ενέργειας, ονομαστικά μεγέθη και ερμηνεία διαγραμμάτων.",
+      "practice": "Σύγκρινε δύο υποθετικές καταστάσεις φορτίου από ένα σχολικό διάγραμμα.",
+      "check": "Έλεγξε απώλειες, μονάδες και αν μιλάς για είσοδο ή έξοδο."
+    },
+    "Σύγχρονες Γεωργικές Επιχειρήσεις (ΕΠΑΛ)": {
+      "focus": "Κόστος, έσοδα, οργάνωση και αξιολόγηση υποθετικής γεωργικής επιχείρησης.",
+      "practice": "Σύγκρινε δύο σχέδια παραγωγής με έναν μικρό πίνακα κόστους και εσόδων.",
+      "check": "Ξεχώρισε σταθερά από μεταβλητά κόστη και δοκίμασε αλλαγή μιας παραδοχής."
+    },
+    "Ναυσιπλοΐα ΙΙ (ΕΠΑΛ)": {
+      "focus": "Έννοιες θέσης, πορείας, κλίμακας και συμβολισμού σε εκπαιδευτικά παραδείγματα.",
+      "practice": "Διάβασε έναν υποθετικό σχολικό χάρτη και εξήγησε ποια δεδομένα απαιτούνται για τη λύση.",
+      "check": "Έλεγξε γωνιακές συμβάσεις, μονάδες και την ακρίβεια των δεδομένων."
+    },
+    "Ναυτικές Μηχανές (ΕΠΑΛ)": {
+      "focus": "Συστήματα ενέργειας, κύκλοι και λειτουργία εξαρτημάτων σε θεωρητικό επίπεδο.",
+      "practice": "Εξήγησε τη ροή ενέργειας σε ένα διάγραμμα και σύγκρινε δύο δεδομένα λειτουργίας από σχολικό παράδειγμα.",
+      "check": "Σύνδεσε κάθε παρατήρηση με το κατάλληλο υποσύστημα. Κράτησε τις παραδοχές ορατές."
+    },
+    "Τεχνολογία Υλικών (ΕΠΑΛ)": {
+      "focus": "Ιδιότητες υλικών, κατεργασία και σχέση χρήσης με συνθήκες.",
+      "practice": "Διάλεξε υλικό για μια σχολική εφαρμογή και αιτιολόγησέ το από πίνακα ιδιοτήτων.",
+      "check": "Έλεγξε μονάδες και συνθήκες δοκιμής. Εξήγησε μια ιδιότητα στην οποία υστερεί η επιλογή."
+    },
+    "Οικοδομική (ΕΠΑΛ)": {
+      "focus": "Στρώσεις, φορτία, υγρασία και λεπτομέρεια σε εκπαιδευτικές τομές.",
+      "practice": "Σχολίασε μια δοσμένη τομή και εξήγησε τον ρόλο δύο στρώσεων.",
+      "check": "Έλεγξε αν η περιγραφή συμφωνεί με τη λεπτομέρεια και την κατεύθυνση καταπόνησης."
+    },
+    "Μηχανές Εσωτερικής Καύσης ΙΙ (ΕΠΑΛ)": {
+      "focus": "Κύκλοι, απώλειες και ερμηνεία θεωρητικών διαγραμμάτων κινητήρα.",
+      "practice": "Σύγκρινε δύο στάδια ενός κύκλου με ένα σχολικό διάγραμμα και αιτιολόγησε τι αλλάζει.",
+      "check": "Έλεγξε άξονες, μονάδες και αριθμό σταδίων. Ξεχώρισε το ιδανικό μοντέλο από τα δεδομένα."
+    },
+    "Ψηφιακά Συστήματα (ΕΠΑΛ)": {
+      "focus": "Boolean logic, truth tables, representation and circuit abstraction.",
+      "practice": "Write a truth table for a small function, simplify it and sketch a corresponding gate diagram.",
+      "check": "Test every input pattern, including unfamiliar combinations. Check active-high or active-low conventions where specified."
+    },
+    "Στοιχεία Ψύξης-Κλιματισμού (ΕΠΑΛ)": {
+      "focus": "Θερμικές μεταβολές και απεικόνιση κύκλων ψύξης σε θεωρητικές ασκήσεις.",
+      "practice": "Σημείωσε πού απορροφάται και πού αποβάλλεται θερμότητα σε δοσμένο διάγραμμα.",
+      "check": "Έλεγξε κατεύθυνση ροής, μονάδες και συσχέτιση υποσυστήματος και μεταβολής."
+    },
+    "Κινητήρες Αεροσκαφών (ΕΠΑΛ)": {
+      "focus": "Βασικές αρχές κινητήρων και ενέργειας σε θεωρητικά παραδείγματα.",
+      "practice": "Εξήγησε τον ρόλο δύο σταδίων από σχολικό διάγραμμα, χρησιμοποιώντας τη δοσμένη ορολογία.",
+      "check": "Διάκρινε όσα δίνει το διάγραμμα από υποθέσεις για λειτουργία πραγματικού εξοπλισμού."
+    },
+    "Στοιχεία Σχεδιασμού Κεντρικών Θερμάνσεων (ΕΠΑΛ)": {
+      "focus": "Θερμικές απώλειες, ενεργειακό ισοζύγιο και ανάγνωση θεωρητικού σχεδίου.",
+      "practice": "Σύγκρινε δύο σχολικά σενάρια με δοσμένες θερμικές απώλειες και αιτιολόγησε τη διαφορά.",
+      "check": "Έλεγξε μονάδες, περιβαλλοντικές παραδοχές και τη διαφορά ισχύος και ενέργειας."
+    }
+  }
+}

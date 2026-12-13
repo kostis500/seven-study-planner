@@ -1,0 +1,175 @@
+{
+  "title": "Greek school",
+  "track": "gr",
+  "summary": "Start from the chapter assigned in your Γυμνάσιο or Λύκειο class. Recall its main idea without notes, then try one textbook exercise and check the reasoning. Check the school year and country before using a class syllabus or Τράπεζα Θεμάτων.",
+  "priority": 39,
+  "match": "greek school|γυμνασι|λυκει|gymnasio|lykeio",
+  "summaryEl": "Διάλεξε τάξη, μάθημα και κεφάλαιο από την ύλη του σχολείου σου. Εξήγησε από μνήμης τη βασική ιδέα και μετά λύσε μία άσκηση από το σχολικό βιβλίο.",
+  "coaching": [
+    "Match Greece or Cyprus, Γυμνάσιο or the actual Λύκειο class, and the chapter assigned. Keep school revision grounded in class material and use Τράπεζα Θεμάτων only where relevant.",
+    "For Νεοελληνική Γλώσσα, isolate summary, vocabulary in context, interpretation with evidence or writing for an audience. For Αρχαία, work through morphology and syntax before translation. For maths and science, ask for the rule, working, and units where relevant.",
+    "Model Greek classroom terminology if the learner asks in Greek. End with a fresh school-level question on the step they missed."
+  ],
+  "example": "Δώσε μου μία άσκηση για το κεφάλαιο της Άλγεβρας που κάνουμε και περίμενε να γράψω τα βήματά μου.",
+  "sources": [
+    "https://www.iep.edu.gr/yli-kai-odigies-didaskalias/",
+    "https://moec.gov.cy/dme/index.html"
+  ],
+  "subjects": {
+    "Νεοελληνική Γλώσσα": {
+      "focus": "Κατανόηση, τεκμηρίωση, γλωσσικές επιλογές και παραγωγή λόγου με σαφή σκοπό.",
+      "practice": "Γράψε την κύρια θέση σε μία πρόταση. Στήριξέ τη με δύο στοιχεία και ξαναγράψε την απάντηση για άλλο αποδέκτη.",
+      "check": "Έλεγξε αν απαντάς ακριβώς στην εκφώνηση και αν ξεχωρίζεις τη φωνή του κειμένου από το δικό σου σχόλιο."
+    },
+    "Λογοτεχνία": {
+      "focus": "Αφηγητής, οπτική γωνία, εικόνες, στίχος και ερμηνεία με τεκμήρια.",
+      "practice": "Διάλεξε δύο λέξεις ή εικόνες ενός αποσπάσματος και εξήγησε πώς στηρίζουν μια συγκεκριμένη ανάγνωση.",
+      "check": "Ξεχώρισε αφηγητή, ήρωα και συγγραφέα. Δοκίμασε αν η ερμηνεία σου εξηγεί ένα δύσκολο σημείο."
+    },
+    "Αρχαία Ελληνικά": {
+      "focus": "Γραμματική αναγνώριση, συντακτικές σχέσεις, μετάφραση και ερμηνεία.",
+      "practice": "Σε μικρό απόσπασμα, βρες ρήμα και υποκείμενο, αναγνώρισε έναν δύσκολο τύπο και μετάφρασε μία περίοδο.",
+      "check": "Δικαιολόγησε πτώση και λειτουργία. Έλεγξε αν η μετάφραση ακολουθεί τη σύνταξη και αποδίδει το νόημα."
+    },
+    "Ιστορία": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Λατινικά": {
+      "focus": "Κλίσεις, χρόνοι, φωνή, συντακτικές δομές και μετάφραση με συμφραζόμενα.",
+      "practice": "Σε μία σχολική περίοδο εντόπισε το κύριο ρήμα και κάνε έναν μετασχηματισμό που διατηρεί το νόημα.",
+      "check": "Ξαναέλεγξε συμφωνία, πτώση και χρονική σχέση μετά τον μετασχηματισμό."
+    },
+    "Φιλοσοφία": {
+      "focus": "Argument structure, distinctions, counterexamples and evaluation.",
+      "practice": "Write premises and a conclusion for an assigned argument, then give one objection that targets a premise or inference.",
+      "check": "Distinguish validity or support from truth. Explain whether a revision answers the objection."
+    },
+    "Θρησκευτικά": {
+      "focus": "Beliefs, traditions, interpretations and analysis of ethical arguments.",
+      "practice": "Compare two named viewpoints on a question and support each with a relevant teaching, source or course example.",
+      "check": "Distinguish traditions and internal variation. Evaluate a reason rather than assuming a shared belief."
+    },
+    "Μαθηματικά": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Άλγεβρα": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Γεωμετρία": {
+      "focus": "Congruence, similarity, angle relationships and proof from stated givens.",
+      "practice": "Mark the givens in a diagram, prove two triangles similar and derive a missing length from corresponding sides.",
+      "check": "Check correspondence before setting a ratio. Give a reason for each proof step and avoid assuming the sketch is to scale."
+    },
+    "Μαθηματικά Προσανατολισμού": {
+      "focus": "Διανύσματα, εξίσωση ευθείας, γεωμετρικός τόπος και κωνικές τομές.",
+      "practice": "Μετέτρεψε μια γεωμετρική συνθήκη σε εξίσωση και επαλήθευσε ένα σημείο στο σχήμα.",
+      "check": "Έλεγξε πρόσημα, επιτρεπτές λύσεις και αν η εξίσωση καλύπτει όλα τα σημεία που ζητούνται."
+    },
+    "Φυσική": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Χημεία": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Βιολογία": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Φυσική Προσανατολισμού": {
+      "focus": "Μοντέλα κίνησης, ορμή, πεδία και θερμοδυναμικές μεταβολές ανά ενότητα.",
+      "practice": "Σχεδίασε το σύστημα, πρόβλεψε το αποτέλεσμα, και αιτιολόγησε ποια αρχή μπορείς να εφαρμόσεις.",
+      "check": "Έλεγξε σύστημα, συμβάσεις προσήμου, μονάδες και συνθήκες διατήρησης."
+    },
+    "Γεωλογία-Γεωγραφία": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Πολιτική Παιδεία": {
+      "focus": "Government structures, rights, duties and participation.",
+      "practice": "Given a fictional local policy dispute, identify the relevant institution and explain how a citizen could participate.",
+      "check": "Check jurisdiction and whether a stated claim describes a right, responsibility or process."
+    },
+    "Κοινωνική και Πολιτική Αγωγή": {
+      "focus": "Government structures, rights, duties and participation.",
+      "practice": "Given a fictional local policy dispute, identify the relevant institution and explain how a citizen could participate.",
+      "check": "Check jurisdiction and whether a stated claim describes a right, responsibility or process."
+    },
+    "Οικονομία": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Κοινωνιολογία": {
+      "focus": "Social structures, institutions, perspectives and evidence about patterns.",
+      "practice": "Apply two perspectives to the same observation and identify a source that would help distinguish them.",
+      "check": "Avoid generalising beyond the sample. Explain how each concept helps account for the observed pattern."
+    },
+    "Αγγλικά": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Γαλλικά": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Γερμανικά": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Ισπανικά": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Ιταλικά": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Πληροφορική": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "Τεχνολογία": {
+      "focus": "User needs, specification, material and process choices, testing and iteration.",
+      "practice": "Write one measurable design requirement, sketch two options and describe how you would test them fairly.",
+      "check": "Compare against the specification and document what evidence justifies a revision."
+    },
+    "Οικιακή Οικονομία": {
+      "focus": "Household resources, nutrition, consumer decisions and practical planning.",
+      "practice": "Compare two household choices against a budget and one stated health or sustainability objective.",
+      "check": "Check quantities, costs and the assumptions that affect the trade-off."
+    },
+    "Καλλιτεχνικά": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    },
+    "Μουσική": {
+      "focus": "Listening, performance, composition and links between musical choices and effects.",
+      "practice": "Mark a motif or phrase, perform or explain two versions and compare the effect of one change.",
+      "check": "Check rhythm, pitch, dynamics or phrasing against a recording or score. Focus on one change at a time."
+    },
+    "Φυσική Αγωγή": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    }
+  }
+}

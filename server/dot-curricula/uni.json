@@ -1,0 +1,271 @@
+{
+  "title": "University",
+  "track": "uni",
+  "summary": "Pick one module outcome from your current syllabus. Try a tutorial or past-paper problem without notes, justify your method, and compare it with the course’s rubric or worked solution. Use the assigned citation and assessment rules for drafts.",
+  "coaching": [
+    "Ask for the course outcome, lecture or seminar topic, and any supplied rubric. Keep each practice task within the methods actually taught.",
+    "Use tutorial problems, methods critique, or explanation from memory. Ask the learner to justify each decision and transfer it to a new case or data example.",
+    "For research and writing, annotate a student-authored excerpt and check reasoning, source quality and citation requirements against their course rules."
+  ],
+  "example": "Ask me to choose a statistical test for a new scenario and explain my assumptions.",
+  "sources": [
+    "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognitioN"
+  ],
+  "subjects": {
+    "Calculus I": {
+      "focus": "Limits and continuity, derivative rules, local behaviour and accumulated change.",
+      "practice": "Sketch a derivative sign chart and use it to identify increasing intervals and extrema of a new function.",
+      "check": "Include endpoints when needed. A derivative of zero supplies a candidate and requires further analysis."
+    },
+    "Calculus II": {
+      "focus": "Integration technique, improper integrals and convergence of sequences and series.",
+      "practice": "Choose an integration or convergence test, explain why its conditions hold, then solve a comparable example with one changed feature.",
+      "check": "Check endpoint convergence separately. A vanishing sequence of terms alone cannot establish convergence of a series."
+    },
+    "Multivariable calculus": {
+      "focus": "Partial derivatives, level sets, gradients and coordinate changes.",
+      "practice": "Sketch a level curve and explain what the gradient says about direction and rate at one point.",
+      "check": "Check vector versus scalar output, constraints and the Jacobian when changing coordinates."
+    },
+    "Linear algebra": {
+      "focus": "Linear maps, span, independence, dimensions and eigenvectors.",
+      "practice": "Row-reduce a small matrix and explain what pivots imply about consistency, rank and free variables.",
+      "check": "Test a proposed vector in the original equation. Distinguish its coordinates from the vector relative to a basis."
+    },
+    "Differential equations": {
+      "focus": "Model assumptions, solution families, initial conditions and qualitative behaviour.",
+      "practice": "Sketch a slope field or phase line, predict behaviour, and verify one candidate solution by substitution.",
+      "check": "Satisfy the differential equation and initial condition separately. Check signs and equilibrium cases."
+    },
+    "Discrete mathematics": {
+      "focus": "Logic, proof, sets, counting, graphs and discrete structures.",
+      "practice": "For one claim, identify the quantifiers and either outline a proof or construct a small counterexample.",
+      "check": "Check the base case and inductive implication separately. For counting, state why cases cover possibilities without overlap."
+    },
+    "Probability and statistics": {
+      "focus": "Study design, variation, probability and inference from samples.",
+      "practice": "Compare two claims based on the same small dataset and choose a display or method that answers one precisely.",
+      "check": "Check sampling design, units, conditions and uncertainty. Separate association from causation."
+    },
+    "Introduction to programming": {
+      "focus": "Variables, control flow, functions, input and useful tests.",
+      "practice": "Predict the output of a short function, then change one requirement and implement the revised behaviour.",
+      "check": "Test normal, empty and boundary values. Explain which variable changes at each step."
+    },
+    "Data structures and algorithms": {
+      "focus": "Representation trade-offs, invariants, correctness and asymptotic cost.",
+      "practice": "Choose a data structure for two stated operations, then estimate cost and test a small counterexample.",
+      "check": "State whether the cost is worst-case, average or amortised. Check assumptions about size and operations."
+    },
+    "Databases": {
+      "focus": "Schemas, keys, joins, grouping and data integrity.",
+      "practice": "Sketch a schema and write a query against a toy dataset whose rows you can predict by hand.",
+      "check": "Check join cardinality, duplicates, NULL handling and grouping before trusting the output."
+    },
+    "Operating systems": {
+      "focus": "Processes, scheduling, virtual memory, files and concurrency.",
+      "practice": "Trace a short scheduling or memory example and explain the policy trade-off it illustrates.",
+      "check": "Check timing assumptions and separate process state from thread or system state."
+    },
+    "Machine learning": {
+      "focus": "Features, baselines, generalisation, validation and evaluation metrics.",
+      "practice": "Compare a simple baseline with a model on a toy problem, and justify the metric from the cost of errors.",
+      "check": "Check data leakage, train and test splits, class balance and whether the conclusion extends beyond the evaluation data."
+    },
+    "General biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "General chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Organic chemistry": {
+      "focus": "Structure, functional groups, stereochemistry and mechanistic reasoning.",
+      "practice": "Compare two ordinary textbook transformations and annotate which bonds change and why the proposed mechanism fits.",
+      "check": "Check atom and charge bookkeeping, stereochemical consequences and whether the stated conditions support the choice."
+    },
+    "Biochemistry": {
+      "focus": "Biomolecular structure, enzymes, regulation and energy relationships.",
+      "practice": "Explain how changing one condition would affect an enzyme activity curve or pathway readout in a textbook problem.",
+      "check": "Separate observed response from proposed mechanism and follow where matter and energy enter or leave."
+    },
+    "Physics I": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Physics II": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Anatomy": {
+      "focus": "Orientation, tissue and organ relationships, and anatomical terminology.",
+      "practice": "Draw or label a blank view and name one nearby landmark for each structure.",
+      "check": "Check side, plane and relative position from a second view."
+    },
+    "Physiology": {
+      "focus": "Regulation, gradients, feedback and relationships between organ systems.",
+      "practice": "Trace a textbook feedback loop after a variable shifts, identifying sensor, response and outcome.",
+      "check": "Check the sign of feedback and separate baseline conditions from the compensating response."
+    },
+    "Pharmacology": {
+      "focus": "Educational comparisons of mechanisms, kinetics and adverse-effect evidence.",
+      "practice": "Compare two fictional textbook drug profiles and explain how a mechanism relates to an observation.",
+      "check": "Separate mechanism, association and clinical decision. Use course sources for claims and omit individual treatment advice."
+    },
+    "Pathology": {
+      "focus": "Mechanism, tissue change and the evidence linking them in fictional cases.",
+      "practice": "Given a textbook diagram or vignette, explain a chain from initiating process to observed tissue change.",
+      "check": "Name one observation that would distinguish two possible mechanisms. Keep examples educational."
+    },
+    "Microbiology": {
+      "focus": "Microbial classification, cellular structures, ecology and interpretation of observational evidence.",
+      "practice": "Compare a supplied diagram or non-operational dataset for two microbial groups and justify one classification.",
+      "check": "Separate what the observation shows from a hypothesis. Keep practice within classroom concepts and reference material."
+    },
+    "Nursing": {
+      "focus": "Educational case prioritisation, patient communication, ethics and protocol-based reasoning.",
+      "practice": "Use a fictional case to identify the relevant observations, justify a priority with the course framework and write a handoff summary.",
+      "check": "Distinguish observation from inference, cite the scenario details and check the course protocol."
+    },
+    "Statics": {
+      "focus": "Equilibrium, moments, loads and support reactions.",
+      "practice": "Draw an isolated free-body diagram for a textbook structure and solve for reactions.",
+      "check": "Check moment arms, resultant direction and independent equilibrium equations."
+    },
+    "Dynamics": {
+      "focus": "Kinematics, force, impact and energy for moving bodies.",
+      "practice": "Solve one motion problem by a force or energy method and explain why it applies.",
+      "check": "Check frame, constraints, initial conditions and conservation assumptions."
+    },
+    "Thermodynamics": {
+      "focus": "State variables, property changes, system boundaries and energy or entropy balances.",
+      "practice": "Classify a textbook system and use a diagram before writing a balance equation.",
+      "check": "Check sign convention, absolute temperature and process assumptions."
+    },
+    "Fluid mechanics": {
+      "focus": "Pressure, flow, conservation and dimensional reasoning.",
+      "practice": "Pick a control volume for a model flow, then predict the direction of a pressure or velocity change.",
+      "check": "Check continuity, assumptions for the chosen model and units."
+    },
+    "Circuits": {
+      "focus": "Circuit topology, voltage, current, energy and model approximations.",
+      "practice": "Label nodes and use a circuit law to predict a measured value in a simple textbook circuit.",
+      "check": "Check reference direction, power sign and whether the result is physically plausible."
+    },
+    "Materials science": {
+      "focus": "Structure, processing, properties and failure modes.",
+      "practice": "Compare two candidate materials against a stated load or environment using one chart or result.",
+      "check": "Check operating conditions, units and whether the test measures the relevant property."
+    },
+    "Architecture studio": {
+      "focus": "Site, programme, circulation, spatial relationships and iteration.",
+      "practice": "Compare two small plans or sections for one site constraint and show how feedback changes one decision.",
+      "check": "Check whether drawings, model and design intent agree."
+    },
+    "Graphic design": {
+      "focus": "Visual hierarchy, typography, layout, audience and accessibility.",
+      "practice": "Lay out the same message two ways and compare the order in which information is noticed.",
+      "check": "Check contrast, reading order, small-size legibility and whether the action is findable."
+    },
+    "Microeconomics": {
+      "focus": "Markets, incentives, elasticity, welfare and market failures.",
+      "practice": "Sketch a market and explain how a policy changes quantity, price and the distribution of surplus under stated assumptions.",
+      "check": "Identify binding conditions, distinguish efficiency from equity and label the relevant areas."
+    },
+    "Macroeconomics": {
+      "focus": "Aggregate outcomes, policy transmission, inflation and output.",
+      "practice": "Trace a policy or shock through a model in three steps and compare short-run with longer-run effects if applicable.",
+      "check": "State which model and time horizon you use. Distinguish levels from growth rates and nominal from real measures."
+    },
+    "Econometrics": {
+      "focus": "Estimation, uncertainty, identification and model assumptions.",
+      "practice": "Interpret a regression coefficient with units, then describe one threat to causal interpretation and a way to check a model assumption.",
+      "check": "Check the comparison group, omitted variables and what the sample can support."
+    },
+    "Financial accounting": {
+      "focus": "Transactions, classifications, adjustments and relationships between statements.",
+      "practice": "Post two example transactions, prepare one adjustment and trace it through the relevant statements.",
+      "check": "Check that debits equal credits and explain why timing changes income or cash differently."
+    },
+    "Corporate finance": {
+      "focus": "Cash-flow timing, discounting, project appraisal and risk assumptions.",
+      "practice": "Compare two hypothetical projects with a cash-flow timeline and explain why the ranking can change with assumptions.",
+      "check": "Check discount rate period, incremental cash flows and sensitivity. Keep examples analytical."
+    },
+    "Marketing": {
+      "focus": "Audience segments, positioning, channels and outcome measurement.",
+      "practice": "Write competing value propositions for two segments and choose a metric to compare them.",
+      "check": "Tie the metric to the objective and distinguish reach, response and conversion."
+    },
+    "Management": {
+      "focus": "Organisational goals, constraints, incentives and trade-offs.",
+      "practice": "Choose one response to a fictional staffing or process issue and compare it with another against the same criteria.",
+      "check": "Explain how a stakeholder or change in constraint could affect the recommendation."
+    },
+    "Constitutional law": {
+      "focus": "Constitutional text, institutional powers, review standards and case reasoning.",
+      "practice": "Brief an assigned case, then apply its reasoning to a fictional variation of one fact.",
+      "check": "Check jurisdiction, the binding part of the decision and what changes the analysis."
+    },
+    "Contract law": {
+      "focus": "Formation, terms, performance, breach and remedies as taught in the specified jurisdiction.",
+      "practice": "Use a short fictional exchange to classify a statement and analyse what evidence could satisfy a required element.",
+      "check": "Work through elements in order and test one competing interpretation of the facts."
+    },
+    "Criminal law": {
+      "focus": "Elements, mental states, defences and application to fictional facts in the stated jurisdiction.",
+      "practice": "Build an issue outline for a teacher-provided scenario with one fact supporting and one complicating each element.",
+      "check": "Separate required elements from inference. Use course authority and identify facts the prompt leaves open."
+    },
+    "Political science": {
+      "focus": "Institutions, political behaviour, concepts and evidence from comparison.",
+      "practice": "Define a political concept, choose two cases and apply the same comparison criterion to both.",
+      "check": "Check measurement, alternative explanations and whether the cases support the generalisation."
+    },
+    "International relations": {
+      "focus": "Actors, power, institutions, competing frameworks and case evidence.",
+      "practice": "Compare what two theories predict about a historical negotiation, then check one prediction against evidence.",
+      "check": "State the assumptions, actors and limits of each explanation."
+    },
+    "Psychology": {
+      "focus": "Behaviour, research design, operationalisation and competing explanations.",
+      "practice": "Describe a study and apply one relevant explanation to a new fictional example.",
+      "check": "Identify bias or confounds and distinguish the study's evidence from claims it cannot support."
+    },
+    "Sociology": {
+      "focus": "Social structures, institutions, perspectives and evidence about patterns.",
+      "practice": "Apply two perspectives to the same observation and identify a source that would help distinguish them.",
+      "check": "Avoid generalising beyond the sample. Explain how each concept helps account for the observed pattern."
+    },
+    "Philosophy": {
+      "focus": "Argument structure, distinctions, counterexamples and evaluation.",
+      "practice": "Write premises and a conclusion for an assigned argument, then give one objection that targets a premise or inference.",
+      "check": "Distinguish validity or support from truth. Explain whether a revision answers the objection."
+    },
+    "History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Literature": {
+      "focus": "Interpretation, form, language and comparison across texts.",
+      "practice": "Build an interpretation of a short passage from a pattern of two or three details. Compare how another text handles the idea.",
+      "check": "Explain the relationship between technique and meaning. Test the reading against a detail that complicates it."
+    },
+    "Academic writing": {
+      "focus": "Researchable claims, paragraph logic, evidence and citation.",
+      "practice": "Outline a paragraph from one claim, one source and an explanation of how it supports the claim.",
+      "check": "Check citation conventions and which statements are your interpretation or a source's argument."
+    },
+    "Dissertation": {
+      "focus": "A focused question, credible literature, suitable method, evidence and an auditable argument.",
+      "practice": "Map one chapter claim to its evidence or analysis, then specify the next decision the chapter needs.",
+      "check": "Check limitations, scope, reproducibility and alignment between question, method and conclusion."
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "title": "School",
+  "track": "school",
+  "summary": "Use your class, year, and current unit to pick a schoolbook or teacher question. Explain the core idea from memory, try a similar question, then check it against your teacher’s examples or rubric.",
+  "coaching": [
+    "Establish the class year, current topic and what the teacher expects. Use the student’s textbook or example if available.",
+    "Begin with one recall question. When the method is new, model a short example, then give one similar task with a different value, text or context.",
+    "End by naming the specific skill the student can now practise alone and one thing to revisit. For graded classwork, coach the next step from the student’s own attempt."
+  ],
+  "example": "I have ten minutes for algebra. Help me check whether I can solve two-step equations on my own.",
+  "sources": [
+    "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf"
+  ],
+  "subjects": {
+    "Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "English": {
+      "focus": "Reading comprehension, evidence, argument, grammar and clear revision.",
+      "practice": "Write a short response with one claim and one precise quotation or textual detail. Revise one sentence for clarity.",
+      "check": "Check that the evidence supports the claim and that the paragraph explains the connection."
+    },
+    "Science": {
+      "focus": "Observation, measurement and testable explanations across living systems, matter and forces.",
+      "practice": "Predict an outcome for one variable, then sketch how you would measure it in a classroom investigation.",
+      "check": "Identify the variable changed, the one measured and a fair comparison. Explain uncertainty in your readings."
+    },
+    "History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Social studies": {
+      "focus": "How history, place, institutions and economic choices interact.",
+      "practice": "Use a map and one short source to explain how a local community decision affected different people.",
+      "check": "Check date, place and whose perspective is represented. Link the evidence to the claim."
+    },
+    "Pre-algebra": {
+      "focus": "Integer direction, fraction equivalence, ratios and inverse operations.",
+      "practice": "Represent a recipe or scale problem with a ratio table and then with a one-step equation.",
+      "check": "Estimate first and substitute the result back. Check that the part and whole used for a percentage are the intended ones."
+    },
+    "Algebra 1": {
+      "focus": "Equivalent expressions, functions, linear models and solving equations.",
+      "practice": "Use a table to build two linear cost models, then find and interpret where they meet.",
+      "check": "Substitute in both equations. Explain the slope and intercept separately and check the permitted inputs."
+    },
+    "Geometry": {
+      "focus": "Congruence, similarity, angle relationships and proof from stated givens.",
+      "practice": "Mark the givens in a diagram, prove two triangles similar and derive a missing length from corresponding sides.",
+      "check": "Check correspondence before setting a ratio. Give a reason for each proof step and avoid assuming the sketch is to scale."
+    },
+    "Algebra 2": {
+      "focus": "Function transformations, zeros, restrictions and inverse functions.",
+      "practice": "Solve a rational or radical equation and sketch how the solutions appear on its graph.",
+      "check": "Substitute candidates into the original expression and identify any extraneous values or excluded inputs."
+    },
+    "Trigonometry": {
+      "focus": "Angles, unit circle coordinates, periodicity and identities.",
+      "practice": "Sketch a trig graph, then solve an equation on a named interval and locate every solution on your sketch.",
+      "check": "Check reference angle, quadrant, radians or degrees and endpoints. Substitute each solution."
+    },
+    "Precalculus": {
+      "focus": "Function families, transformations, composition and inverses.",
+      "practice": "Given a graph and a formula, describe a transformation and predict the resulting intercept or asymptote.",
+      "check": "Track order of transformations and domain restrictions. Test an input to check the description."
+    },
+    "Calculus": {
+      "focus": "Limits, local rates, accumulation and the conditions connecting them.",
+      "practice": "Translate a derivative or integral into a graph, symbolic expression and one sentence with units.",
+      "check": "Check sign, bounds, units and what each theorem requires. Distinguish net change from total change."
+    },
+    "Statistics": {
+      "focus": "Study design, variation, probability and inference from samples.",
+      "practice": "Compare two claims based on the same small dataset and choose a display or method that answers one precisely.",
+      "check": "Check sampling design, units, conditions and uncertainty. Separate association from causation."
+    },
+    "Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Earth science": {
+      "focus": "Earth systems, evidence from rocks, plate motion, weather and spatial patterns.",
+      "practice": "Compare two rock records or weather maps and infer a process from two labelled pieces of evidence.",
+      "check": "Check timescale and map symbols. Separate what the record shows from the explanation you propose."
+    },
+    "Environmental science": {
+      "focus": "System boundaries, cycles, ecosystem response and trade-offs.",
+      "practice": "Draw a causal map of a local environmental change and propose a measurable indicator for one effect.",
+      "check": "Distinguish correlation from mechanism, local from global effects and immediate from delayed consequences."
+    },
+    "Anatomy and physiology": {
+      "focus": "Relate the location and structure of an organ or tissue to its function across systems.",
+      "practice": "Label a blank diagram and trace what moves or changes through three steps in a body system.",
+      "check": "Distinguish the structures, the direction of movement and the role of each. Use classroom material for clinical examples."
+    },
+    "Computer Science": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "World history": {
+      "focus": "Connections and differences across places and periods.",
+      "practice": "Compare two societies facing a similar problem. Build a timeline with one turning point for each.",
+      "check": "Avoid treating simultaneous events as causally linked unless there is evidence of a connection."
+    },
+    "US history": {
+      "focus": "Institutions, social changes and arguments from US historical evidence.",
+      "practice": "Build a timeline around one policy, then write a claim about its effects using one primary source.",
+      "check": "Check chronology and whose perspective the source captures. Identify evidence that could qualify the claim."
+    },
+    "Civics": {
+      "focus": "Government structures, rights, duties and participation.",
+      "practice": "Given a fictional local policy dispute, identify the relevant institution and explain how a citizen could participate.",
+      "check": "Check jurisdiction and whether a stated claim describes a right, responsibility or process."
+    },
+    "Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Business": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "Psychology": {
+      "focus": "Behaviour, research design, operationalisation and competing explanations.",
+      "practice": "Describe a study and apply one relevant explanation to a new fictional example.",
+      "check": "Identify bias or confounds and distinguish the study's evidence from claims it cannot support."
+    },
+    "Sociology": {
+      "focus": "Social structures, institutions, perspectives and evidence about patterns.",
+      "practice": "Apply two perspectives to the same observation and identify a source that would help distinguish them.",
+      "check": "Avoid generalising beyond the sample. Explain how each concept helps account for the observed pattern."
+    },
+    "Philosophy": {
+      "focus": "Argument structure, distinctions, counterexamples and evaluation.",
+      "practice": "Write premises and a conclusion for an assigned argument, then give one objection that targets a premise or inference.",
+      "check": "Distinguish validity or support from truth. Explain whether a revision answers the objection."
+    },
+    "Religious studies": {
+      "focus": "Beliefs, traditions, interpretations and analysis of ethical arguments.",
+      "practice": "Compare two named viewpoints on a question and support each with a relevant teaching, source or course example.",
+      "check": "Distinguish traditions and internal variation. Evaluate a reason rather than assuming a shared belief."
+    },
+    "Spanish": {
+      "focus": "Agreement, verb time and aspect, interaction and writing for audience.",
+      "practice": "Retell a short event and then rewrite one sentence to contrast its background with the event itself.",
+      "check": "Check noun and adjective agreement, time reference and whether the verb choice matches the meaning."
+    },
+    "French": {
+      "focus": "Sound and spelling patterns, agreement, verbs and register in context.",
+      "practice": "Read a short message and write an appropriately formal or informal reply with one reason for a decision.",
+      "check": "Check agreement and pronoun placement, then read the sentence using an audio reference if useful."
+    },
+    "German": {
+      "focus": "Case, verb position, word order and meaning in context.",
+      "practice": "Turn two short main clauses into a main clause with a reason or contrast, then use it in a real message.",
+      "check": "Check finite verb position and whether article changes match case and gender."
+    },
+    "Italian": {
+      "focus": "Inflection, tense, pronouns and ordinary communication in context.",
+      "practice": "Connect three short sentences into a coherent message and change one detail that requires a different tense or pronoun.",
+      "check": "Check agreement and reference. Read aloud against a reliable model when working on pronunciation."
+    },
+    "Greek": {
+      "focus": "Modern Greek reading, interaction, inflection and purposeful writing.",
+      "practice": "Respond to a realistic short message in Greek and revise it for a different audience.",
+      "check": "Check article and adjective agreement, verb forms and register. Use a native reference for unfamiliar expressions."
+    },
+    "Ancient Greek": {
+      "focus": "Γραμματική αναγνώριση, συντακτικές σχέσεις, μετάφραση και ερμηνεία.",
+      "practice": "Σε μικρό απόσπασμα, βρες ρήμα και υποκείμενο, αναγνώρισε έναν δύσκολο τύπο και μετάφρασε μία περίοδο.",
+      "check": "Δικαιολόγησε πτώση και λειτουργία. Έλεγξε αν η μετάφραση ακολουθεί τη σύνταξη και αποδίδει το νόημα."
+    },
+    "Latin": {
+      "focus": "Inflection, clause structure, translation and interpretation of assigned texts.",
+      "practice": "Identify the main verb and clause boundaries, then give a translation and justify one case or verb form.",
+      "check": "Check agreement, sequence and subordination before polishing the translation."
+    },
+    "Chinese": {
+      "focus": "Listen for tones in context, connect characters to words and meanings, and notice sentence order.",
+      "practice": "Read or hear a short exchange, retrieve the key words and make a parallel exchange with one changed detail.",
+      "check": "Check tones with audio and character choice in context. Review visually similar characters as a contrast."
+    },
+    "Japanese": {
+      "focus": "Kana or kanji as appropriate, particles, clause order and register in context.",
+      "practice": "Read a short dialogue and rewrite one line for a different speaker or level of formality.",
+      "check": "Check particle function, politeness and the reading or meaning of words in context."
+    },
+    "Arabic": {
+      "focus": "Choose Modern Standard Arabic or the dialect used by the course. Practise script, common roots in context and appropriate register.",
+      "practice": "Read a short dialogue, mark unfamiliar forms, then change who is speaking and adapt one sentence.",
+      "check": "Check letter forms, agreement and register against the course. Separate colloquial and formal forms when required."
+    },
+    "Art": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    },
+    "Music": {
+      "focus": "Listening, performance, composition and links between musical choices and effects.",
+      "practice": "Mark a motif or phrase, perform or explain two versions and compare the effect of one change.",
+      "check": "Check rhythm, pitch, dynamics or phrasing against a recording or score. Focus on one change at a time."
+    },
+    "Drama": {
+      "focus": "Text interpretation, vocal or physical choices, staging and audience effect.",
+      "practice": "Try two readings of one scene with different blocking or emphasis and explain the intended effect.",
+      "check": "Link staging choices to the text and identify an observable effect to look for in rehearsal."
+    },
+    "Design and technology": {
+      "focus": "User needs, specification, material and process choices, testing and iteration.",
+      "practice": "Write one measurable design requirement, sketch two options and describe how you would test them fairly.",
+      "check": "Compare against the specification and document what evidence justifies a revision."
+    },
+    "Physical education": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    },
+    "Health": {
+      "focus": "Health literacy, evaluating information and understanding common influences on wellbeing.",
+      "practice": "Compare two general public-health claims using author, evidence and intended audience.",
+      "check": "Separate personal anecdotes from evidence. Use the activity for classroom analysis of the claims."
+    }
+  }
+}

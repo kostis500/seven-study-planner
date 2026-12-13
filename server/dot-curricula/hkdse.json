@@ -1,0 +1,99 @@
+{
+  "title": "HKDSE subjects",
+  "track": "national",
+  "group": "HKDSE subjects",
+  "priority": 106,
+  "match": "\\bhkdse\\b",
+  "summary": "Use HKEAA sample papers or assessment reports for the exact subject and assessment mode.",
+  "coaching": [
+    "Identify the HKDSE subject and where necessary the assessment option. Use the current HKEAA sample or assessment report.",
+    "Use one short task based on a text, chart or independent method. Ask for the evidence and reasoning the learner used.",
+    "Compare to the correct question and mark scheme where available, and avoid using another option’s format as a substitute."
+  ],
+  "example": "Give me one HKDSE practice question using a short data extract.",
+  "sources": [
+    "https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/"
+  ],
+  "subjects": {
+    "HKDSE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "DSE Chinese Language": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "DSE English Language": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "DSE Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "DSE Mathematics M1": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "DSE Mathematics M2": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "DSE Citizenship and Social Development": {
+      "focus": "Government structures, rights, duties and participation.",
+      "practice": "Given a fictional local policy dispute, identify the relevant institution and explain how a citizen could participate.",
+      "check": "Check jurisdiction and whether a stated claim describes a right, responsibility or process."
+    },
+    "DSE Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "DSE Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "DSE Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "DSE Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "DSE Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "DSE History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "DSE Chinese History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "DSE BAFS": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "DSE ICT": {
+      "focus": "Spreadsheets, presentation of data and selecting tools for a specified audience.",
+      "practice": "Build a small reproducible table, test one formula against a hand calculation and make a chart suited to the audience.",
+      "check": "Check absolute versus relative references, accessibility, data validation and whether the chart encodes the right quantities."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Πανελλαδικές special subjects",
+  "track": "national",
+  "summary": "Choose the actual language, drawing, music or practical assessment. Rehearse one task from its own published instructions and compare your work with the relevant criteria or teacher feedback.",
+  "priority": 10,
+  "match": "πανελλ[\\p{L}]*.*ειδικ|ειδικ.*πανελλ|panhellenic.*special",
+  "group": "Πανελλαδικές, ειδικά μαθήματα",
+  "summaryEl": "Διάλεξε το συγκεκριμένο ειδικό μάθημα ή την πρακτική δοκιμασία. Δοκίμασε μία δραστηριότητα από τις επίσημες οδηγίες του και ζήτησε ανατροφοδότηση με τα αντίστοιχα κριτήρια.",
+  "coaching": [
+    "Confirm the actual assessment and use its published instructions. Language, drawing, music theory, performance and practical trials need different activities.",
+    "Practise a short prompt in the target language, one drawing objective, or one music-theory skill. For performance, help the learner plan a rehearsal and use an appropriate rubric or qualified feedback.",
+    "When a task requires a performance, recording or physical assessment, review a description or plan in chat and use the relevant outside feedback for the actual performance."
+  ],
+  "example": "Βοήθησέ με να οργανώσω πρόβα για ένα συγκεκριμένο κριτήριο του ειδικού μαθήματος.",
+  "sources": [
+    "https://www.minedu.gov.gr/eksetaseis-eidikon-mathimaton"
+  ],
+  "subjects": {
+    "Αγγλικά (ειδικό)": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Γαλλικά (ειδικό)": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Γερμανικά (ειδικό)": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Ισπανικά (ειδικό)": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Ιταλικά (ειδικό)": {
+      "focus": "Λεξιλόγιο σε συμφραζόμενα, σύνταξη, κατανόηση και επικοινωνία στην κατάλληλη περίσταση.",
+      "practice": "Διάβασε ή άκουσε σύντομο υλικό στο επίπεδό σου. Πες την κύρια ιδέα και γράψε μικρή απάντηση σε συγκεκριμένο αποδέκτη.",
+      "check": "Διόρθωσε ένα επαναλαμβανόμενο λάθος και χρησιμοποίησε ξανά τη διορθωμένη δομή σε νέα πρόταση."
+    },
+    "Ελεύθερο Σχέδιο (ειδικό)": {
+      "focus": "Observation, proportion, value, mark-making and composition.",
+      "practice": "Draw a still object twice, changing either angle or lighting, and compare the strongest shape and contrast.",
+      "check": "Check negative space, relative measurements and value groups before adding detail."
+    },
+    "Γραμμικό Σχέδιο (ειδικό)": {
+      "focus": "Κλίμακα, ορθές προβολές, γραμμές και ανάγνωση διαστάσεων.",
+      "practice": "Σχεδίασε δύο όψεις ενός απλού αντικειμένου από γνωστές διαστάσεις και αντιστοίχισε τα κοινά σημεία.",
+      "check": "Έλεγξε στοίχιση, πάχη γραμμών και αναλογία σύμφωνα με τις οδηγίες της άσκησης."
+    },
+    "Μουσική Αντίληψη, Θεωρία και Αρμονία (ειδικό)": {
+      "focus": "Notation, intervals, metre, harmonic function and voice leading.",
+      "practice": "Analyse a short progression, sing or play one voice and justify the role of the cadence.",
+      "check": "Check key, voice movements and chord spelling separately. Compare the sound with the analysis."
+    },
+    "Μουσική Εκτέλεση και Ερμηνεία (ειδικό)": {
+      "focus": "Technical accuracy, phrasing, style and deliberate interpretation.",
+      "practice": "Record a short passage twice with one different expressive choice and compare the results.",
+      "check": "Check pulse, intonation, articulation and whether the phrase reaches the intended point."
+    },
+    "Δοκιμασίες ΤΕΦΑΑ (ειδικό)": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    }
+  }
+}

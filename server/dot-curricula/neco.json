@@ -1,0 +1,22 @@
+{
+  "title": "NECO SSCE",
+  "track": "national",
+  "summary": "Confirm the relevant NECO SSCE administration, subject and syllabus before using a sample.",
+  "priority": 5,
+  "match": "\\bneco\\b",
+  "coaching": [
+    "Give one task in the matching format and ask the student to show the concept or evidence that supports the answer.",
+    "Use current NECO instructions for any paper and scoring specifics."
+  ],
+  "example": "Help me practise a NECO SSCE question on my topic and correct one mistake.",
+  "sources": [
+    "https://neco.gov.ng/"
+  ],
+  "subjects": {
+    "NECO": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    }
+  }
+}

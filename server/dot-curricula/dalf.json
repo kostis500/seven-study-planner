@@ -1,0 +1,22 @@
+{
+  "title": "DALF",
+  "track": "lang",
+  "summary": "Choose DALF C1 or C2, then use an official sample for the relevant activity.",
+  "priority": 5,
+  "match": "\\bdalf\\b",
+  "coaching": [
+    "Use the matching task to practise synthesis, justification or source-based argument. Ask the student to connect each point to the source accurately.",
+    "Score provisionally against the actual task criteria and offer one revision to improve clarity, organization or source use."
+  ],
+  "example": "Fais-moi pratiquer une synthèse DALF C1 à partir de deux courts textes.",
+  "sources": [
+    "https://www.france-education-international.fr/diplome/dalf"
+  ],
+  "subjects": {
+    "DALF": {
+      "focus": "Advanced French argument, synthesis, evidence and appropriate register for the selected level.",
+      "practice": "Use a level-specific source set to build an outline and integrate one idea in your own words.",
+      "check": "Check fidelity to the source, quality of synthesis and task requirements from the correct grid."
+    }
+  }
+}

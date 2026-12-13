@@ -1,0 +1,125 @@
+/* Seven's Today: one session with its clock, then the whole day. Everything is made of the same squares as
+   the two bars: hollow is still ahead, blue is yours. Tokens come from hero.css and sidebar.css. */
+
+/* assets/system.css makes every section in main a full screen tall, for the landing page; not this one */
+main.db__main > section.td.td { height: auto; min-height: 0; padding: 0; }
+.td { container: td / inline-size; max-width: 1120px; font-family: var(--font-text); color: var(--hx-ink); }
+.td :is([hidden]), .td[hidden] { display: none; }
+.td p, .td h2 { margin: 0; }
+.td button { -webkit-tap-highlight-color: transparent; }
+.td :focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 0; }
+.td__date { padding-top: 6px; font: 400 15px / 1.45 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-muted); }
+
+/* ---------------------------------------------------------------- the session */
+.td__sheet {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 32px 56px; align-items: stretch;
+  padding-block: 32px 36px;
+}
+.td__words { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.td__when { font: 500 15px / 1.4 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-blue); }
+.td .td__title {
+  margin-top: 8px; font: 500 clamp(32px, 4.6cqi, 48px) / 1.04 var(--font-display); letter-spacing: -.04em;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.td .td__subject { display: flex; align-items: center; gap: 12px; margin-top: 18px; font: 400 15px / 1.4 var(--font-text); }
+.td .td__why { max-width: 44ch; margin-top: 14px; font: 400 15px / 1.5 var(--font-text); color: var(--hx-muted); text-wrap: pretty; }
+.td__resume { width: min(100%, 44ch); margin-top: 20px; font: 400 14px / 1.4 var(--font-text); }
+.td__resume label { display: block; font-weight: 500; }
+.td__resume textarea {
+  display: block; width: 100%; margin: 6px 0 8px; padding: 8px 10px; resize: vertical;
+  border: 1px solid var(--hx-line); border-radius: 0; background: var(--hx-bg); color: inherit; font: inherit;
+}
+.td__resume button {
+  min-height: 36px; padding: 0 10px; border: 1px solid var(--hx-ink); border-radius: 0;
+  background: var(--hx-bg); color: inherit; font: 500 14px / 1.2 var(--font-text); cursor: pointer;
+}
+.td__resume-status { margin-inline-start: 10px; color: var(--hx-muted); }
+.td__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 28px; }
+.td__go, .td__done {
+  height: 48px; padding: 0 22px; border: 1px solid var(--hx-ink); border-radius: 0; cursor: pointer;
+  font: 500 15.5px / 1 var(--font-text); transition: background-color .16s ease, border-color .16s ease;
+}
+.td__go { min-width: 116px; background: var(--hx-ink); color: var(--hx-on-ink); }
+.td__done { background: var(--hx-bg); color: var(--hx-ink); }
+@media (hover: hover) {
+  .td__go:hover { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); }
+  .td__done:hover, .td__resume button:hover { background: var(--hx-g1); }
+}
+.td__done:active { background: var(--hx-g2); }
+.td__go[aria-disabled="true"] { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); cursor: default; }
+.td__left { margin-left: 10px; font: 400 15px / 1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-muted); }
+
+/* Session time feedback appears in Today and in the completed session's week card. */
+.td__feedback { padding-bottom: 24px; }
+.st-time { overflow-wrap: anywhere; }
+.st-time .st-time__label { font: 400 14px / 1.45 var(--font-text); color: var(--hx-muted); }
+.st-time__choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.st-time__choices button {
+  min-height: 44px; padding: 0 11px; border: 1px solid var(--hx-line); border-radius: 0;
+  background: var(--hx-bg); color: var(--hx-ink); cursor: pointer; font: 400 14px / 1 var(--font-text);
+}
+.st-time__choices button[aria-pressed="true"] { border-color: var(--hx-blue); background: var(--hx-blue); color: var(--hx-on-blue); }
+@media (hover: hover) {
+  .st-time__choices button[aria-pressed="false"]:hover { background: var(--hx-g1); }
+}
+
+/* ---------------------------------------------------------------- the clock */
+.td__clock { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; align-self: start; }
+.td__clock i { aspect-ratio: 1; background: var(--hx-bg); }
+.td__clock .is-hollow { box-shadow: inset 0 0 0 1px var(--hx-grid); }
+.td__clock .is-on { background: var(--hx-blue); }
+/* under way: the hollow squares fill in, and one a second is darker */
+.td__clock.is-running .is-hollow { background: var(--hx-g2); box-shadow: none; }
+.td__clock.is-running .is-second { background: var(--hx-g3); }
+
+/* ---------------------------------------------------------------- the whole day */
+.td .td__cap { padding-bottom: 10px; font: 500 15px / 1.4 var(--font-text); letter-spacing: 0; }
+.td__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--hx-line); }
+.td__row { display: flex; border-top: 1px solid var(--hx-line); }
+.td__tick { flex: none; display: grid; place-items: center start; width: 47px; padding: 0; border: 0; background: none; color: var(--hx-placeholder, #7482ad); cursor: pointer; }
+@media (hover: hover) { .td__tick:hover { color: var(--hx-blue); } }
+.td__tick[aria-disabled="true"] { cursor: default; }
+.td__tick.is-fresh svg { animation: td-fill .21s steps(7); }
+@keyframes td-fill { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+.td__open {
+  flex: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 168px) 92px; align-items: center; column-gap: 16px;
+  min-width: 0; min-height: 64px; margin: 0; padding: 10px 14px; border: 0; border-radius: 0; background: none; cursor: pointer;
+  font: 400 14.5px / 1.35 var(--font-text); font-variant-numeric: tabular-nums; color: inherit; text-align: left;
+}
+.td__open:focus-visible { outline-offset: -2px; }
+@media (hover: hover) { .td__open:hover { background: var(--hx-g1); } }
+.td__open[aria-current] { background: var(--hx-g1); box-shadow: inset 4px 0 var(--hx-blue); }
+.td__what { display: grid; gap: 2px; min-width: 0; }
+.td__what b { font-size: 15.5px; font-weight: 500; overflow-wrap: anywhere; }
+.td__what span, .td__because, .td__state { color: var(--hx-muted); }
+.td__state { text-align: right; white-space: nowrap; }
+.td__row.is-under .td__state { color: var(--hx-blue); font-weight: 500; }
+.td__row.is-done :is(.td__time, .td__what b) { color: var(--hx-muted); }
+.td__gap {
+  display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; padding: 9px 14px 9px 61px; border-top: 1px solid var(--hx-line);
+  font: 400 13px / 1.4 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-muted);
+}
+.td .td__tomorrow { padding-top: 16px; font: 400 14.5px / 1.4 var(--font-text); color: var(--hx-muted); }
+.td__tomorrow:empty { display: none; }
+
+/* ---------------------------------------------------------------- less room */
+@container td (max-width: 860px) {
+  .td__sheet { grid-template-columns: minmax(0, 1fr) minmax(0, 336px); column-gap: 36px; }
+  .td__open { grid-template-columns: 56px minmax(0, 1fr) 92px; }
+  .td__because { display: none; }
+}
+@container td (max-width: 640px) {
+  .td__sheet { grid-template-columns: minmax(0, 1fr); padding-block: 24px 36px; }
+  .td__acts { padding-top: 22px; }
+  .td__open { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 12px; padding-inline: 12px 8px; }
+  .td__gap { grid-template-columns: 44px 1fr; column-gap: 12px; padding-left: 59px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td__go, .td__done { transition: none; }
+  .td__tick.is-fresh svg { animation: none; }
+}
+@media (forced-colors: active) {
+  .td__clock i { forced-color-adjust: none; }
+  .td__open[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "GRE",
+  "track": "pro",
+  "summary": "Confirm GRE General or the exact Subject Test. For General, target Quantitative, Verbal or Analytical Writing using current ETS tasks. Explain why the correct option or argument works, then try a fresh official sample.",
+  "priority": 32,
+  "match": "\\bgre\\b",
+  "coaching": [
+    "Distinguish GRE General and the exact Subject Test. For General Verbal, contrast evidence for alternatives. For Quant, check setup and simplify. For Analytical Writing, practise a claim, evidence and qualification.",
+    "Choose an ETS-matched task type and let the student attempt it independently. Give one corrective cue, require a retry, then check in a new context.",
+    "Use a published ETS test for an official-format simulation and score context."
+  ],
+  "example": "Give me a GRE Verbal question and ask which words in the passage support my answer.",
+  "sources": [
+    "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+  ],
+  "subjects": {
+    "GRE": {
+      "focus": "Verbal evidence, quantitative reasoning and issue analysis within the current General Test.",
+      "practice": "Choose one section, try an official sample and annotate your decision process before comparing the rationale.",
+      "check": "Distinguish the question’s constraints from your assumptions and record a specific strategy to test on a new question."
+    },
+    "GRE Subject Test": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    }
+  }
+}

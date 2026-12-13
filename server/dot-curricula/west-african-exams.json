@@ -1,0 +1,35 @@
+{
+  "title": "WASSCE, NECO and UTME subjects",
+  "track": "national",
+  "group": "WASSCE, NECO and UTME subjects",
+  "priority": 107,
+  "match": "\\b(?:wassce|neco|utme)\\b",
+  "summary": "Confirm the provider and country or variant. WAEC, NECO and JAMB/UTME have distinct specifications and practice formats.",
+  "coaching": [
+    "Confirm the country and issuer, such as WAEC, NECO, or JAMB. Ask for subject and current syllabus before using scoring or paper details.",
+    "Use a short worked or written item in the relevant format. Check method and terminology, then have the student do one fresh item without help.",
+    "Refer official exam instructions and result interpretation to the correct authority and administration."
+  ],
+  "example": "Help me practise a WASSCE question from my syllabus and then give me a similar new one.",
+  "sources": [
+    "https://www.waecdirect.org/",
+    "https://www.jamb.gov.ng/"
+  ],
+  "sections": {
+    "WASSCE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "NECO": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "UTME": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    }
+  }
+}

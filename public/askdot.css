@@ -1,0 +1,140 @@
+/* Seven's Dot page: the page is Dot's face, a field of blue squares with two eyes (dotface.js), and you type under them.
+   Ask something and the blue drops to a band at the foot, with the conversation on white above it, centred and without
+   bubbles. askdot.js does the talking. Tokens come from hero.css. */
+
+/* assets/system.css makes every section in main a full screen tall, for the landing page; not this one */
+main.db__main > section.dk.dk { position: relative; display: flex; flex-direction: column; height: auto; min-height: max(calc(100dvh - var(--top, 160px)), 520px); margin: 8px -40px -40px -24px; padding: 0; }
+main.db__main > section.dk.dk[hidden], .dk [hidden] { display: none; }
+.dk { container: dk / inline-size; font-family: var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-ink); }
+.dk :is(p, h3, ul) { margin: 0; padding: 0; list-style: none; }
+.dk button { border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dk :focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 0; }
+
+/* ---------------------------------------------------------------- beside the title: a new chat, and the ones before */
+.dk__bar { position: absolute; z-index: 4; right: 40px; top: -46px; display: flex; gap: 8px; }
+.dk__bar > button { height: 40px; padding: 0 14px; border: 0; background: none; font: 500 14.5px / 1 var(--font-text); color: var(--hx-ink); transition: background-color .16s ease; }
+.dk__bar > button:last-of-type { margin-right: -14px; }
+.dk__bar > button[aria-expanded="true"] { background: var(--hx-g1); }
+.dk__chats { position: absolute; right: -14px; top: calc(100% + 6px); width: min(340px, calc(100vw - 32px)); padding: 6px; border: 1px solid var(--hx-ink); background: var(--hx-panel); }
+.dk__chats ul { max-height: 320px; overflow-y: auto; scrollbar-width: thin; }
+.dk__chats button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; margin: 0; padding: 6px 10px; border: 0; background: none; font: 400 15px / 1.3 var(--font-text); color: inherit; text-align: left; }
+.dk__chats span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk__chats small { flex: none; font-size: 13px; color: var(--hx-muted); }
+.dk__chats [aria-current] { background: var(--hx-g1); }
+.dk__chats button:focus-visible { outline-offset: -2px; }
+.dk__chats .dk__wipe { margin-top: 6px; border-top: 1px solid var(--hx-line); color: var(--hx-muted); }
+@media (hover: hover) { .dk__bar > button:hover, .dk__chats button:hover { background: var(--hx-g1); } }
+
+/* ---------------------------------------------------------------- the face, and the box under its eyes */
+.dk__foot { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; padding: 200px 24px clamp(40px, 13vh, 120px); }
+.dk__foot canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+.dk__box {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: min(100%, 720px); background: var(--hx-panel); cursor: text;
+  box-shadow: 0 0 0 1px var(--hx-ink);
+}
+.dk__box:focus-within { box-shadow: 0 0 0 2px var(--hx-ink); }
+.dk__box :is(textarea, .dk__mirror) { grid-area: 1 / 1 / 2 / -1; margin: 0; padding: 20px 20px 8px; border: 0; font: 400 20px / 28px var(--font-text); letter-spacing: -.01em; }
+.dk__box textarea { display: block; width: 100%; height: 56px; max-height: 152px; border-radius: 0; background: none; color: inherit; resize: none; overflow-y: auto; scrollbar-width: thin; }
+.dk .dk__box textarea:focus { outline: none; }
+.dk__box textarea::placeholder { color: var(--hx-placeholder, #6a7085); opacity: 1; }
+.dk__mirror { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; white-space: pre-wrap; overflow-wrap: break-word; }
+.dk .dk__box p { padding: 0 20px; font: 400 14.5px / 1.4 var(--font-text); color: var(--hx-muted); }
+.dk__send { display: grid; place-items: center; width: 48px; height: 48px; margin: 8px; padding: 0; border: 0; background: var(--hx-ink); color: var(--hx-on-ink); transition: background-color .16s ease; }
+.dk__send .sb__glyph { width: 27px; height: 27px; }
+.dk .dk__send:focus-visible { outline-offset: -5px; outline-color: var(--hx-on-ink); }
+.dk__try { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(100%, 720px); }
+.dk__try li { flex: 1 1 auto; }
+.dk .dk__try { margin-top: 16px; }
+.dk__try button { width: 100%; min-height: 44px; margin: 0; padding: 8px 12px; border: 0; background: var(--hx-bg); font: 500 15px / 1.3 var(--font-text); color: var(--hx-ink); text-align: center; transition: background-color .16s ease; }
+.dk .dk__try button:focus-visible { outline: 2px solid var(--hx-ink); outline-offset: 1px; }
+@media (hover: hover) { .dk__send:hover { background: var(--hx-blue); color: var(--hx-on-blue); } .dk__try button:hover { background: var(--hx-g2); } }
+
+/* ---------------------------------------------------------------- talking */
+.is-talking .dk__foot { flex: none; position: sticky; bottom: 0; z-index: 2; padding: 106px 24px max(20px, env(safe-area-inset-bottom)); }
+.is-talking .dk__box { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.is-talking .dk__box :is(textarea, .dk__mirror) { grid-area: 1 / 1; padding-block: 18px; font-size: 18px; }
+.is-talking .dk__box p { display: none; }
+.dk__log { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; box-sizing: border-box; width: min(100%, 768px); margin-inline: auto; padding: 24px 24px 32px; font: 400 18px / 1.55 var(--font-text); letter-spacing: -.005em; }
+.dk__log > * { flex: none; animation: dk-in .32s cubic-bezier(.16, .84, .24, 1) both; }
+@keyframes dk-in { from { opacity: 0; transform: translateY(8px); } }
+.dk .dk__me { align-self: flex-end; max-width: 80%; padding: 12px 18px; background: var(--hx-g2); font-size: 17px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.dk .dk__me:not(:first-child) { margin-top: 28px; }
+.dk__say { max-width: 62ch; overflow-wrap: anywhere; text-wrap: pretty; }
+.dk__say span { position: relative; opacity: 0; } .dk__say span.is-said { opacity: 1; }
+.dk__say .is-tip::after { content: ""; position: absolute; left: calc(100% + 5px); bottom: .16em; width: 14px; height: 14px; background: var(--hx-blue); }
+.dk__think { display: flex; align-items: center; gap: 4px; color: var(--hx-muted); }
+.dk__think i { width: 10px; height: 10px; background: var(--hx-g3); animation: dk-think .9s steps(1, end) infinite; }
+.dk__think i:nth-child(2) { animation-delay: .15s; } .dk__think i:nth-child(3) { margin-right: 10px; animation-delay: .3s; }
+@keyframes dk-think { 0%, 33% { background: var(--hx-blue); } 34%, 100% { background: var(--hx-g3); } }
+
+/* what Dot shows with an answer */
+.dk__show { align-self: stretch; }
+.dk__list { border-block: 1px solid var(--hx-line); }
+.dk__list li { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; align-items: baseline; column-gap: 16px; padding: 12px 0; font-size: 16px; line-height: 1.4; }
+.dk__list li + li { border-top: 1px solid var(--hx-line); }
+.dk__list b { font-weight: 500; overflow-wrap: anywhere; }
+.dk__list span { color: var(--hx-muted); }
+.dk__list .is-done b { color: var(--hx-muted); }
+.dk__breakdown { max-width: 62ch; margin: 0; border-top: 1px solid var(--hx-line); padding-top: 12px; font-size: 16px; line-height: 1.5; }
+.dk__breakdown dt { font-weight: 600; }
+.dk__breakdown dd { margin: 0 0 12px; color: var(--hx-muted); }
+.dk__breakdown dd:last-child { margin-bottom: 0; }
+.dk__cells { display: grid; grid-template-columns: repeat(var(--n, 7), 28px); gap: 4px; }
+.dk__cells i { aspect-ratio: 1; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #c9d2ea); }
+.dk__cells .is-on { background: var(--hx-blue); box-shadow: none; }
+.dk__cells .is-test { background: var(--hx-ink); box-shadow: none; }
+
+/* a change, as a card: nothing happens until OK */
+.dk__card { align-self: stretch; display: grid; gap: 16px; padding: 20px 24px 24px; border: 1px solid var(--hx-ink); background: var(--hx-panel); }
+.dk .dk__card h3 { font: 500 22px / 1.25 var(--font-display); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.dk__card ul { max-height: 260px; overflow-y: auto; scrollbar-width: thin; }
+.dk__card li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding-block: 3px; font-size: 15.5px; line-height: 1.4; }
+.dk__card li b { font-weight: 500; overflow-wrap: anywhere; }
+.dk__card li span { color: var(--hx-muted); }
+.dk__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.dk__week div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.dk__week small { margin-bottom: 5px; font: 400 14px / 1 var(--font-text); letter-spacing: 0; color: var(--hx-muted); }
+.dk__week .is-today small { font-weight: 500; color: var(--hx-ink); }
+.dk__week i { height: 24px; padding-inline: 7px; overflow: hidden; background: var(--hx-g1); font: 400 13px / 24px var(--font-text); letter-spacing: 0; color: var(--hx-placeholder, #56607c); white-space: nowrap; }
+.dk__week .is-out { background: none; box-shadow: inset 0 0 0 1px var(--hx-edge); text-decoration: line-through; }
+.dk__week .is-in { background: var(--hx-blue); color: var(--hx-on-blue); font-weight: 500; }
+.is-ok .dk__week .is-in { animation: dk-land .5s steps(1, end); }
+.is-ok .dk__week .is-out { visibility: hidden; }
+@keyframes dk-land { 0% { background: var(--hx-ink); } 40% { background: var(--hx-g3); } 70% { background: var(--hx-g5); } }
+.dk__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 46px; }
+.dk__acts p { margin-right: 8px; font-size: 16px; }
+.dk__more { display: flex; flex-wrap: wrap; gap: 8px; }
+.dk :is(.dk__acts, .dk__more) :is(button, a) {
+  display: inline-flex; align-items: center; min-height: 46px; margin: 0; padding: 8px 18px; border: 1px solid var(--hx-edge); background: var(--hx-panel);
+  font: 500 15.5px / 1.3 var(--font-text); letter-spacing: 0; color: var(--hx-ink); text-align: left; text-decoration: none; transition: background-color .16s ease, border-color .16s ease;
+}
+.dk :is(.dk__acts, .dk__more) .is-main { min-width: 88px; justify-content: center; background: var(--hx-ink); border-color: var(--hx-ink); color: var(--hx-on-ink); }
+@media (hover: hover) {
+  .dk :is(.dk__acts, .dk__more) :is(button, a):hover { background: var(--hx-g1); }
+  .dk :is(.dk__acts, .dk__more) .is-main:hover { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); }
+}
+
+/* ---------------------------------------------------------------- less room */
+@media (max-width: 899px) {
+  main.db__main > section.dk.dk { margin-inline: -16px; }
+  .dk__bar { right: 16px; }
+}
+@container dk (max-width: 560px) {
+  .dk__foot { padding: 150px 16px 32px; }
+  .is-talking .dk__foot { padding: 80px 12px max(12px, env(safe-area-inset-bottom)); }
+  .dk__log { padding: 20px 16px 24px; font-size: 17px; }
+  .dk .dk__me { max-width: 88%; font-size: 16px; }
+  .dk__list li { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+  .dk__cells { grid-template-columns: repeat(var(--n, 7), minmax(0, 28px)); }
+  .dk__card { gap: 16px; padding: 16px; }
+  .dk__card li { font-size: 14.5px; }
+  .dk__week { gap: 2px; }
+  .dk__week small { font-size: 13px; }
+  .dk__week i { padding-inline: 3px; font-size: 12px; letter-spacing: -.02em; }
+  .dk__try button { font-size: 14.5px; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk button, .dk a { transition: none !important; }
+  .dk__log > *, .dk__think i, .dk__week i { animation: none !important; }
+}
+@media (forced-colors: active) { .dk__foot canvas, .dk__cells i, .dk__week i { forced-color-adjust: none; } }

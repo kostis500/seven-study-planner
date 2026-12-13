@@ -1,0 +1,14 @@
+:root {
+  --p-bg: #ffffff;
+  --p-surface: #f3f3f2;
+  --p-ink: #111111;
+  --p-muted: #686868;
+  --p-accent: #4cc38a;
+  --p-accent-ink: #111111;
+  --p-action: #111111;
+  --p-action-ink: #ffffff;
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-text: 'Geist', system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+}

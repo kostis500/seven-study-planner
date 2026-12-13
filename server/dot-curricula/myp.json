@@ -1,0 +1,73 @@
+{
+  "title": "IB Middle Years",
+  "track": "myp",
+  "summary": "Choose your MYP year, subject, and criterion from your teacher’s task. Practise a small part of the task, point to evidence in your own work, then revise it against that criterion. Use the eAssessment materials only if that is your route.",
+  "priority": 18,
+  "match": "\\bmyp\\b|ib middle years",
+  "coaching": [
+    "Use the learner’s year and class criterion. Ask for the rubric excerpt when the criterion title alone cannot support precise feedback.",
+    "For investigations, separate the question, evidence, and interpretation. For the personal project, ask the student to show how one success criterion is evidenced and choose one revision.",
+    "Use eAssessment materials only for students following that route. Comment on demonstrated criteria in the work and keep any score provisional."
+  ],
+  "example": "Check whether my personal project evidence shows one of my success criteria.",
+  "sources": [
+    "https://www.ibo.org/programmes/middle-years-programme/assessment-and-exams"
+  ],
+  "subjects": {
+    "Language and literature": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "Language acquisition": {
+      "focus": "Communicate and interpret messages at the assigned phase across receptive and productive skills.",
+      "practice": "Read or listen to level-appropriate material and produce a short response for a specific audience.",
+      "check": "Check meaning first, then correct one recurring form and reuse it in a new response."
+    },
+    "Individuals and societies": {
+      "focus": "Concepts, investigation, communication and critical thinking with the current MYP unit.",
+      "practice": "Form a question about a case, compare two sources and justify which one answers a part of that question.",
+      "check": "Check the selected criterion and what each source can support given its perspective and context."
+    },
+    "Sciences": {
+      "focus": "Current topic plus the appropriate criterion: understanding, designing inquiry, interpreting results or reflecting on impacts.",
+      "practice": "Choose one criterion and attempt a short task, such as identifying the variables and a fair comparison for a fictional investigation.",
+      "check": "Check the criterion wording from class and revise one piece of evidence in your own response."
+    },
+    "Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Arts": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    },
+    "Physical and health education": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    },
+    "Design": {
+      "focus": "User needs, specification, material and process choices, testing and iteration.",
+      "practice": "Write one measurable design requirement, sketch two options and describe how you would test them fairly.",
+      "check": "Compare against the specification and document what evidence justifies a revision."
+    },
+    "Interdisciplinary learning": {
+      "focus": "Combining perspectives or methods across subjects to improve an explanation or solution.",
+      "practice": "Address one question using two disciplines and explain what the second adds to the first.",
+      "check": "Check that the final claim genuinely integrates both approaches and explain where they conflict or have limits."
+    },
+    "Personal project": {
+      "focus": "An achievable learning goal, clear success criteria and evidence of applying skills.",
+      "practice": "Write one measurable success criterion, choose what evidence would show it and set a short checkpoint.",
+      "check": "Connect the reflection to actual decisions and the quality of the product or learning."
+    },
+    "Community project": {
+      "focus": "A real community need, a feasible response and evidence of its effect.",
+      "practice": "Compare two ways to address a need, then define one success indicator and a way to gather feedback.",
+      "check": "Check that the response reflects the community's needs and that evidence supports the claimed effect."
+    }
+  }
+}

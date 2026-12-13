@@ -1,0 +1,105 @@
+export const defaultViewport = 'width=device-width, initial-scale=1';
+
+export const pageConfig = {
+  '/': {
+    title: 'Seven: a study planner for students and exams',
+    description:
+      'Seven turns the grades you get back and the tests coming up into a week of study sessions, weak topics first.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+    browserScripts: [
+      '/hero.js',
+      '/week.js',
+      '/grades.js',
+      '/planning.js',
+      '/dot.js',
+      '/pixels.js',
+      '/assets/system.js',
+      '/assets/motion/motion.js',
+      '/assets/layout/layout.js',
+    ],
+  },
+  '/login': {
+    title: 'Log in to Seven',
+    description: 'Log in to Seven to see your study plan for the week.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+  },
+  '/signup': {
+    title: 'Create your Seven account',
+    description: 'Create an account to organize your assignments, study sessions, grades and tests.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+  },
+  '/admin': {
+    title: 'Admin panel · Seven',
+  },
+  '/setup': {
+    title: 'Set up your study profile · Seven',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+    browserScripts: [
+      '/account-browser.js',
+      '/scales.js',
+      '/catalog.js',
+      '/planner.js',
+      '/dot-looks.js',
+      '/setup-scene.js',
+      '/setup.js',
+    ],
+  },
+  '/dashboard': {
+    title: 'Today | Seven',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+    browserScripts: [
+      '/account-browser.js',
+      '/scales.js',
+      '/catalog.js',
+      '/dot-curricula.js',
+      '/dot-curriculum.js',
+      '/planner.js',
+      '/dot-looks.js',
+      '/dashboard-data.js',
+      '/sidebar.js',
+      '/topbar.js',
+      '/friends.js',
+      '/today.js',
+      '/thisweek.js',
+      '/weeksearch.js',
+      '/gradebook.js',
+      '/tests.js',
+      '/worlds.js',
+      '/subject.js',
+      '/dotface.js',
+      '/dashboard-forms.js',
+      '/dot-study.js',
+      '/askdot.js',
+      '/community.js',
+    ],
+  },
+  '/help': {
+    title: 'Help | Seven',
+    description: 'Get back into your account, manage your study data, or report a problem.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+  },
+  '/privacy': {
+    title: 'Privacy Policy | Seven',
+    description: 'What Seven saves, where it stays, and how to manage it.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+  },
+  '/accessibility': {
+    title: 'Accessibility | Seven',
+    description: 'Ways to use Seven and report anything that gets in your way.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+  },
+  '/cookies': {
+    title: 'Cookie Policy | Seven',
+    description: 'How Seven keeps you signed in and remembers this browser’s settings.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+  },
+  '/terms': {
+    title: 'Terms of Use | Seven',
+    description: 'The terms for using Seven to organize your studies.',
+    viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+  },
+  '/docs/[[...slug]]': {
+    title: 'Seven Docs',
+    description: 'Learn how to plan your week, track grades and tests, and get help with Seven.',
+  },
+};

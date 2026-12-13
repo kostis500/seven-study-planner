@@ -1,0 +1,22 @@
+{
+  "title": "JAMB UTME",
+  "track": "national",
+  "summary": "Confirm the JAMB subject combination and current syllabus. Choose a topic from the relevant subject.",
+  "priority": 5,
+  "match": "\\b(?:jamb|utme)\\b",
+  "coaching": [
+    "Use one short selection task and ask why the closest alternative is weaker. Follow with a question on the same skill in a different context.",
+    "Use current official materials for test mode, timing, eligibility and score rules."
+  ],
+  "example": "Give me a UTME practice question and ask why the strongest distractor is wrong.",
+  "sources": [
+    "https://www.jamb.gov.ng/"
+  ],
+  "subjects": {
+    "JAMB UTME": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    }
+  }
+}

@@ -1,0 +1,195 @@
+/* Seven's Dot: "Tell Dot, and the week makes room"
+   A conversation you can play. Choose a question, Dot answers, and a change arrives as a card with OK
+   and Cancel. OK changes the plan underneath, square by square. Dot itself is a grade-7 square with
+   two eyes. dot.js runs it. */
+
+.dt { background: var(--hx-bg); overflow: clip; }
+main > section.dt { height: auto; min-height: 100vh; min-height: 100svh; }
+main > section.dt > .wrap.dt__wrap::before {
+  content: ""; position: absolute; inset: -100vh -1px; pointer-events: none;
+  border-inline: 1px solid var(--hx-line);
+}
+.dt__grid {
+  flex: 1 0 auto;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center;
+}
+
+/* ---------------------------------------------------------------- the words */
+.dt__words { grid-column: 1 / span 5; padding-inline: 16px; }
+.dt__title {
+  margin: 0; max-width: 12ch;
+  font: 500 clamp(36px, 4.2vw, 60px) / .98 var(--font-display);
+  letter-spacing: -.045em; color: var(--hx-ink); text-wrap: balance;
+}
+.dt__lead {
+  margin: 20px 0 0; max-width: 42ch;
+  font: 400 16px / 1.5 var(--font-text); color: var(--hx-muted); text-wrap: pretty;
+}
+.dt__try { margin: clamp(28px, 5vh, 48px) 0 10px; font: 500 13px / 1 var(--font-text); color: var(--hx-ink); }
+.dt__asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 440px; }
+.dt__ask {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 12px; align-items: start;
+  width: 100%; padding: 12px 14px; border: 0; background: var(--hx-bg); cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--hx-line);
+  font: 400 14.5px / 1.4 var(--font-text); color: var(--hx-ink); text-align: left;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.dt__ask::before { content: ""; width: 10px; height: 10px; margin-top: 4px; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #c3c9d6); }
+.dt__ask:hover { background: var(--hx-g1); }
+.dt__ask.is-on { background: var(--hx-g1); box-shadow: inset 0 0 0 1px var(--hx-g3); }
+.dt__ask.is-on::before { background: var(--hx-blue); box-shadow: none; }
+.dt__ask:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+.dt__ask:active { transform: translateY(1px); }
+
+/* ---------------------------------------------------------------- the app */
+.dt__app { grid-column: 7 / -1; position: relative; display: flex; flex-direction: column; }
+.dt__app::before, .dt__app::after {
+  content: ""; position: absolute; left: -100vw; right: -100vw; height: 1px;
+  background: var(--hx-line); pointer-events: none;
+}
+.dt__app::before { top: -1px; }
+.dt__app::after { bottom: 0; }
+.dt__app > .hx__plus--r { right: -7px; }
+
+.dt__bar {
+  display: flex; align-items: center; gap: 10px; height: 52px; margin: 0; padding-inline: 16px;
+  border-bottom: 1px solid var(--hx-line);
+  font: 400 13px / 1 var(--font-text); color: var(--hx-muted); white-space: nowrap;
+}
+.dt__bar b { font: 500 15px / 1 var(--font-display); color: var(--hx-ink); margin-right: auto; }
+
+/* Dot: a grade-7 square, two eyes */
+.dt__face { position: relative; flex: none; width: 22px; height: 22px; background: var(--hx-blue); }
+.dt__face::before, .dt__face::after {
+  content: ""; position: absolute; top: 7px; width: 3px; height: 6px; background: var(--hx-on-blue);
+  animation: dt-blink 5.2s steps(1, end) infinite;
+}
+.dt__face::before { left: 6px; } .dt__face::after { right: 6px; }
+@keyframes dt-blink { 0%, 96% { transform: none; } 97%, 99% { transform: scaleY(.2); } }
+.dt__face--s { width: 14px; height: 14px; }
+.dt__face--s::before, .dt__face--s::after { top: 4px; width: 2px; height: 4px; }
+.dt__face--s::before { left: 4px; } .dt__face--s::after { right: 4px; }
+
+/* the conversation */
+.dt__log {
+  height: clamp(300px, 38vh, 340px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;
+  font: 400 14.5px / 1.45 var(--font-text);
+}
+.dt__log:focus { outline: none; }   /* focus only comes back here after OK or Cancel */
+.dt__log > * { margin: 0; flex: none; }
+.dt__me {
+  align-self: flex-end; max-width: 78%; padding: 10px 14px;
+  background: var(--hx-ink); color: var(--hx-on-ink);
+}
+.dt__bot {
+  align-self: flex-start; max-width: 88%; padding: 10px 14px;
+  background: var(--hx-g1); color: var(--hx-ink);
+}
+.dt__in { animation: dt-in .42s cubic-bezier(.16, .84, .24, 1) both; }
+@keyframes dt-in { from { opacity: 0; transform: translateY(10px); } }
+.dt__w { animation: dt-word .26s ease both; }
+@keyframes dt-word { from { opacity: 0; } }
+
+/* Dot is thinking: three squares, one lit at a time */
+.dt__dots { align-self: flex-start; display: flex; gap: 4px; padding: 14px; background: var(--hx-g1); }
+.dt__dots i { width: 6px; height: 6px; background: var(--hx-g3); animation: dt-think .9s steps(1, end) infinite; }
+.dt__dots i:nth-child(2) { animation-delay: .3s; } .dt__dots i:nth-child(3) { animation-delay: .6s; }
+@keyframes dt-think { 0%, 33% { background: var(--hx-blue); } 34%, 100% { background: var(--hx-g3); } }
+
+/* an average inside a reply */
+.dt__meter { display: inline-grid; grid-template-columns: repeat(7, 9px); gap: 2px; margin-left: 6px; vertical-align: -1px; }
+.dt__meter i { height: 9px; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #c3c9d6); }
+.dt__meter i.on { background: var(--hx-g3); box-shadow: none; }
+
+/* a change, as a card */
+.dt__card {
+  align-self: flex-start; width: min(100%, 360px); padding: 14px 16px 16px;
+  background: var(--hx-panel); box-shadow: inset 0 0 0 1px var(--hx-ink);
+  display: grid; gap: 6px;
+}
+.dt__card-h { display: flex; align-items: center; gap: 8px; margin: 0; font: 500 12px / 1 var(--font-text); color: var(--hx-muted); }
+.dt__card-h i { width: 8px; height: 8px; background: var(--hx-ink); }
+.dt__card > b { font: 500 16px / 1.3 var(--font-display); letter-spacing: -.01em; color: var(--hx-ink); }
+.dt__card-p { margin: 0; font-size: 13.5px; color: var(--hx-muted); font-variant-numeric: tabular-nums; }
+.dt__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
+.dt__chips span { padding: 4px 8px; background: var(--hx-g1); font-size: 12.5px; color: var(--hx-ink); }
+.dt__card-f { display: flex; gap: 8px; margin: 10px 0 0; }
+.dt__ok, .dt__no {
+  height: 34px; padding: 0 16px; border: 0; cursor: pointer;
+  font: 500 13.5px / 1 var(--font-text);
+  transition: background-color .15s ease, transform .1s ease;
+}
+.dt__ok { background: var(--hx-ink); color: var(--hx-on-ink); }
+.dt__ok:hover { background: var(--hx-blue); }
+.dt__no { background: transparent; color: var(--hx-ink); box-shadow: inset 0 0 0 1px var(--hx-line); }
+.dt__no:hover { background: var(--hx-g1); }
+.dt__ok:active, .dt__no:active { transform: translateY(1px); }
+.dt__ok:focus-visible, .dt__no:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+.dt__done { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 13.5px; color: var(--hx-ink); }
+.dt__done::before { content: ""; width: 8px; height: 8px; background: var(--hx-blue); }
+.dt__done.is-no::before { background: transparent; box-shadow: inset 0 0 0 1px var(--hx-ink); }
+
+/* the plan, under the conversation */
+.dt__plan { border-top: 1px solid var(--hx-line); }
+.dt__plan-h {
+  display: flex; justify-content: space-between; gap: 16px; height: 40px; align-items: center; margin: 0; padding-inline: 16px;
+  border-bottom: 1px solid var(--hx-line);
+  font: 400 13px / 1 var(--font-text); color: var(--hx-muted); white-space: nowrap;
+}
+.dt__plan-h span:first-child { font-weight: 500; color: var(--hx-ink); }
+.dt__days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dt__day { min-width: 0; padding: 10px 8px 14px; }
+.dt__day + .dt__day { border-left: 1px solid var(--hx-line); }
+.dt__day > h3 { margin: 0 0 10px; font: 400 12px / 1 var(--font-text); color: var(--hx-muted); white-space: nowrap; }
+.dt__day > h3 b { font: 500 15px / 1 var(--font-display); color: var(--hx-ink); margin-left: 3px; }
+.dt__day.is-today > h3 b { color: var(--hx-blue); }
+.dt__day > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dt__s { display: grid; gap: 3px; min-width: 0; }
+.dt__s > span:not(.dt__strip) { font: 400 11px / 1.25 var(--font-text); color: var(--hx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt__s.is-done { opacity: .42; }
+.dt__strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; max-width: 84px; }
+.dt__strip i { aspect-ratio: 1; background: var(--t, var(--hx-g4)); }
+.dt__s[data-s="gr"] { --t: var(--hx-g3); }
+.dt__s[data-s="bm"], .dt__s[data-s="en"] { --t: var(--hx-g5); }
+.dt__s.is-ev .dt__strip i { background: transparent; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #c3c9d6); }
+.dt__s.is-pp .dt__strip i { background: var(--hx-ink); }
+.dt__s.is-test .dt__strip i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--hx-ink); }
+.dt__s.is-test > span:not(.dt__strip) { color: var(--hx-ink); font-weight: 500; }
+/* a session arriving: each square lands on its own beat, ink first */
+.dt__s.is-new .dt__strip i { animation: dt-land .5s steps(1, end) calc(var(--j) * 55ms + var(--k, 0ms)) both; }
+@keyframes dt-land { 0% { opacity: 0; } 1%, 60% { opacity: 1; background: var(--hx-blue); box-shadow: none; } }
+.dt__s.is-new > span:not(.dt__strip) { animation: dt-word .4s ease calc(var(--k, 0ms) + 420ms) both; }
+.dt__s.is-out .dt__strip i { animation: dt-leave .4s steps(1, end) calc(var(--j) * 40ms) both; }
+.dt__s.is-out > span:not(.dt__strip) { opacity: 0; transition: opacity .2s; }
+@keyframes dt-leave { 0% { background: var(--hx-ink); } 50%, 100% { opacity: 0; } }
+
+/* ---------------------------------------------------------------- smaller screens */
+@media (max-width: 1023px) {
+  .dt__grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; align-items: start; }
+  .dt__words, .dt__app { grid-column: 1 / -1; }
+  .dt__title { max-width: 14ch; }
+}
+@media (max-width: 639px) {
+  .dt__words { padding-inline: 0; }
+  .dt__title { font-size: clamp(32px, 9vw, 40px); }
+  .dt__lead { font-size: 15px; }
+  .dt__ask { font-size: 14px; padding: 11px 12px; }
+  .dt__log { height: 330px; padding-inline: 12px; font-size: 14px; }
+  .dt__bar > span:last-child { font-size: 12px; }
+  .dt__plan-h { padding-inline: 12px; }
+  .dt__plan-h span:last-child { display: none; }
+  .dt__day { padding: 8px 4px 12px; }
+  .dt__day > h3 { font-size: 11px; }
+  .dt__day > h3 b { font-size: 13px; display: block; margin: 3px 0 0; }
+  .dt__s > span:not(.dt__strip) { display: none; }
+  .dt__day > ul { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt__face::before, .dt__face::after, .dt__dots i { animation: none; }
+  .dt__in, .dt__w, .dt__s.is-new .dt__strip i, .dt__s.is-new > span:not(.dt__strip), .dt__s.is-out .dt__strip i { animation: none; }
+  .dt__ask, .dt__ok, .dt__no { transition: none; }
+}
+.dt__m { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12.5px; color: var(--hx-muted); }
+.dt__m > .dt__meter { margin-left: 2px; }

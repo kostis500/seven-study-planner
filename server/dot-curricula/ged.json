@@ -1,0 +1,45 @@
+{
+  "title": "GED",
+  "track": "us",
+  "summary": "Pick Mathematical Reasoning, Reasoning Through Language Arts, Science, or Social Studies. Try one GED sample task, explain the evidence or steps you used, then check readiness with a fresh official GED Ready practice test for that subject.",
+  "priority": 25,
+  "match": "\\bged\\b",
+  "coaching": [
+    "Pick the exact GED subject before practising. Use official samples to choose the format and the skill.",
+    "In language arts, ask for a claim or revision supported by the text. In Math, show the setup and units. In Science or Social Studies, interpret evidence from a short passage, graph or source.",
+    "Use an error log to plan a fresh check and refer to GED Ready for a subject-specific readiness result."
+  ],
+  "example": "Ask me one GED Science question about interpreting a graph.",
+  "sources": [
+    "https://www.ged.com/content/websites/ged/en-us/study/ged-ready.html"
+  ],
+  "subjects": {
+    "GED": {
+      "focus": "Language arts, quantitative reasoning, science or social studies; pick the specific test.",
+      "practice": "Try an official sample in one subject and write the reason for one answer using the evidence or calculation.",
+      "check": "Use the matching GED Ready result for readiness. Record what you can now do independently."
+    }
+  },
+  "sections": {
+    "Reasoning through language arts": {
+      "focus": "Reading comprehension, evidence, argument, grammar and clear revision.",
+      "practice": "Write a short response with one claim and one precise quotation or textual detail. Revise one sentence for clarity.",
+      "check": "Check that the evidence supports the claim and that the paragraph explains the connection."
+    },
+    "Mathematical reasoning": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Science": {
+      "focus": "Observation, measurement and testable explanations across living systems, matter and forces.",
+      "practice": "Predict an outcome for one variable, then sketch how you would measure it in a classroom investigation.",
+      "check": "Identify the variable changed, the one measured and a fair comparison. Explain uncertainty in your readings."
+    },
+    "Social studies": {
+      "focus": "How history, place, institutions and economic choices interact.",
+      "practice": "Use a map and one short source to explain how a local community decision affected different people.",
+      "check": "Check date, place and whose perspective is represented. Link the evidence to the claim."
+    }
+  }
+}

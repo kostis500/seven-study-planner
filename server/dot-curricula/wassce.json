@@ -1,0 +1,102 @@
+{
+  "title": "WAEC WASSCE",
+  "track": "national",
+  "summary": "Confirm country, candidate route, subject and year before selecting official WAEC material.",
+  "priority": 5,
+  "match": "\\b(?:wassce|waec)\\b",
+  "coaching": [
+    "Work through one paper-relevant question with the reasoning shown. For a practical or written response, identify the evidence the examiner could see.",
+    "Use the correct sample or examiner material to review one gap and then retest it."
+  ],
+  "example": "Ask a WASSCE subject question and wait for my reasoning.",
+  "sources": [
+    "https://www.waecdirect.org/"
+  ],
+  "subjects": {
+    "WASSCE": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "WASSCE English Language": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "WASSCE Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "WASSCE Further Mathematics": {
+      "focus": "Structural algebra, multiple representations and proof. Connect the abstract object to a worked example.",
+      "practice": "Take one identity, transformation or recurrence from class and derive it before applying it to a new case.",
+      "check": "State required conditions and choose a simple test case or counterexample to check the claim."
+    },
+    "WASSCE Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "WASSCE Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "WASSCE Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "WASSCE Agricultural Science": {
+      "focus": "Soils, organisms, production systems and evidence from investigations.",
+      "practice": "Interpret a small comparison of plant growth under two conditions and propose one improvement to the investigation.",
+      "check": "Check the fair comparison, environmental conditions and what the sample can establish."
+    },
+    "WASSCE Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "WASSCE Government": {
+      "focus": "Political institutions, ideas, participation and comparative reasoning.",
+      "practice": "Compare two institutions on a defined question and use one current or course example for each.",
+      "check": "Tie each example to the question and explain a condition under which the comparison changes."
+    },
+    "WASSCE Literature in English": {
+      "focus": "Interpretation, form, language and comparison across texts.",
+      "practice": "Build an interpretation of a short passage from a pattern of two or three details. Compare how another text handles the idea.",
+      "check": "Explain the relationship between technique and meaning. Test the reading against a detail that complicates it."
+    },
+    "WASSCE Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "WASSCE Civic Education": {
+      "focus": "Government structures, rights, duties and participation.",
+      "practice": "Given a fictional local policy dispute, identify the relevant institution and explain how a citizen could participate.",
+      "check": "Check jurisdiction and whether a stated claim describes a right, responsibility or process."
+    },
+    "WASSCE Commerce": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "WASSCE Financial Accounting": {
+      "focus": "Transactions, classifications, adjustments and relationships between statements.",
+      "practice": "Post two example transactions, prepare one adjustment and trace it through the relevant statements.",
+      "check": "Check that debits equal credits and explain why timing changes income or cash differently."
+    },
+    "WASSCE Christian Religious Studies": {
+      "focus": "Beliefs, traditions, interpretations and analysis of ethical arguments.",
+      "practice": "Compare two named viewpoints on a question and support each with a relevant teaching, source or course example.",
+      "check": "Distinguish traditions and internal variation. Evaluate a reason rather than assuming a shared belief."
+    },
+    "WASSCE Islamic Studies": {
+      "focus": "Beliefs, traditions, interpretations and analysis of ethical arguments.",
+      "practice": "Compare two named viewpoints on a question and support each with a relevant teaching, source or course example.",
+      "check": "Distinguish traditions and internal variation. Evaluate a reason rather than assuming a shared belief."
+    }
+  }
+}

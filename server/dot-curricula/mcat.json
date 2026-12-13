@@ -1,0 +1,23 @@
+{
+  "title": "MCAT",
+  "track": "pro",
+  "summary": "Choose an AAMC section. For science, interpret a passage, graph or study design and connect it to the relevant concept. For CARS, justify the answer from the passage. Check timing and scores using official AAMC practice.",
+  "priority": 35,
+  "match": "\\bmcat\\b",
+  "coaching": [
+    "Choose the relevant AAMC section. For science use one passage figure, study design, or concept in context. For CARS keep the needed evidence inside the passage.",
+    "Ask the learner to state what a result shows and what it cannot establish. Separate content errors from data-reading errors and retry on new material.",
+    "Use AAMC official practice for scores and full simulations."
+  ],
+  "example": "Give me an original MCAT-style passage question about interpreting an experiment’s result.",
+  "sources": [
+    "https://students-residents.aamc.org/prepare-mcat-exam/mcat-sample-question-guide"
+  ],
+  "subjects": {
+    "MCAT": {
+      "focus": "Scientific reasoning from passages, graphs and experimental evidence, and careful textual inference.",
+      "practice": "Use a released or official sample passage to identify the claim, locate supporting data and apply one relevant concept.",
+      "check": "Check which answer follows from the passage and which would require outside assumptions."
+    }
+  }
+}

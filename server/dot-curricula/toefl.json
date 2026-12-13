@@ -1,0 +1,23 @@
+{
+  "title": "TOEFL iBT",
+  "track": "lang",
+  "summary": "Check the test date and use ETS practice for the format that applies. Choose an exact task and give one response. Review a concrete issue in meaning, organization, or language control using the matching current materials.",
+  "priority": 27,
+  "match": "\\btoefl\\b",
+  "coaching": [
+    "Identify the date and applicable ETS format before naming task types or score rules. Choose one task from the current official practice relevant to that date.",
+    "Ask the learner to produce a short response under the task’s stated goal. Point to one issue in meaning, organization, or language, and have them rerun the task on a related prompt.",
+    "For audio-dependent practice use the official material. Use the ETS scoring guidance for a comparison and treat chat feedback as practice."
+  ],
+  "example": "Help me revise a TOEFL practice response so the reader can follow my main point.",
+  "sources": [
+    "https://www.eu.ets.org/toefl/institutions/ibt/about/content-structure.html"
+  ],
+  "subjects": {
+    "TOEFL iBT": {
+      "focus": "Select the tasks for your test date and practise comprehension and purposeful output.",
+      "practice": "Use an official sample for the relevant version, then revise one answer from the source or rubric.",
+      "check": "Check task coverage, evidence and intelligibility against that version's materials."
+    }
+  }
+}

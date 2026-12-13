@@ -1,0 +1,234 @@
+{
+  "title": "AP",
+  "track": "ap",
+  "summary": "Choose the exact AP course and unit. Try a short set of official-style questions or a free-response part, check it against that course’s scoring guidelines, and redo the first part where you lost credit. Check the course’s current exam mode for timed practice.",
+  "priority": 20,
+  "match": "\\bap\\b|advanced placement",
+  "coaching": [
+    "Confirm the exact AP course, unit and type of work before choosing a stimulus or rubric. Practice question types and delivery can differ by course.",
+    "For an FRQ, show one part, ask for the reasoning or evidence the scoring guideline calls for, then identify the first missing idea. Let the student retry before moving to the next part.",
+    "For history or writing, coach the claim, evidence and connection. For STEM, check units, assumptions and interpretation. For performance and portfolios, review one decision in the student’s own work."
+  ],
+  "example": "Give me one AP Statistics free-response part about sampling bias, then wait for my answer.",
+  "sources": [
+    "https://apcentral.collegeboard.org/courses/past-exam-questions",
+    "https://apcentral.collegeboard.org/exam-administration-ordering-scores/administering-exams/digital-ap-exams/exam-modes"
+  ],
+  "subjects": {
+    "AP Calculus AB": {
+      "focus": "Rates, accumulation, derivative and integral representations and justification.",
+      "practice": "Use a table of rates to estimate accumulated change and explain the meaning of the approximation.",
+      "check": "State units and bounds and distinguish the sign of a rate from the sign of the quantity it describes."
+    },
+    "AP Calculus BC": {
+      "focus": "AB foundations plus series, error reasoning and alternative representations of curves where applicable.",
+      "practice": "Choose a convergence test for a new series and defend its conditions. For a power series, test endpoints separately.",
+      "check": "Distinguish a series from its terms and verify conditions before using a remainder bound."
+    },
+    "AP Precalculus": {
+      "focus": "Function families, transformations, composition and inverses.",
+      "practice": "Given a graph and a formula, describe a transformation and predict the resulting intercept or asymptote.",
+      "check": "Track order of transformations and domain restrictions. Test an input to check the description."
+    },
+    "AP Statistics": {
+      "focus": "Data collection, probability and statistical inference, with reasoning in context.",
+      "practice": "Given a study description, select an inference procedure and justify its conditions before computing.",
+      "check": "Tie the conclusion to the population and parameter. Explain the result without claiming more than the design supports."
+    },
+    "AP Computer Science A": {
+      "focus": "Java object behaviour, control flow, collection traversal and specification reading.",
+      "practice": "Write a small method against a stated contract, then trace it on one regular case and one boundary case.",
+      "check": "Check whether the method mutates state as expected and whether the first and last indexes behave correctly."
+    },
+    "AP Computer Science Principles": {
+      "focus": "Algorithms, data, abstraction and impacts of computing.",
+      "practice": "Write pseudocode for a small algorithm, then explain how a procedure or list manages complexity.",
+      "check": "Trace two inputs, identify the result and explain what the chosen abstraction hides."
+    },
+    "AP Biology": {
+      "focus": "Biological mechanisms, experimental design and quantitative interpretation across levels of organisation.",
+      "practice": "Use a small experimental graph to write a claim, cite one numerical comparison and explain the biological mechanism.",
+      "check": "Check controls and variables, then separate a supported conclusion from a plausible extension."
+    },
+    "AP Chemistry": {
+      "focus": "Particle-level explanation, chemical equilibria, energetics and measurement.",
+      "practice": "Given a perturbation or a data table, predict what changes, then justify it with the relevant relationship and particle behaviour.",
+      "check": "Keep rates, extent and equilibrium distinct. Check state symbols, units and assumptions."
+    },
+    "AP Environmental Science": {
+      "focus": "System boundaries, cycles, ecosystem response and trade-offs.",
+      "practice": "Draw a causal map of a local environmental change and propose a measurable indicator for one effect.",
+      "check": "Distinguish correlation from mechanism, local from global effects and immediate from delayed consequences."
+    },
+    "AP Physics 1": {
+      "focus": "Algebra-based mechanics, diagrams, graph reasoning and model selection.",
+      "practice": "Predict a comparison between two setups using a free-body diagram or an energy argument before calculating.",
+      "check": "Keep forces and energy representations distinct. Explain the assumption that makes the chosen principle applicable."
+    },
+    "AP Physics 2": {
+      "focus": "Algebra-based models for heat, fields, circuits, optics and waves within the current unit.",
+      "practice": "Compare two arrangements qualitatively, then use an equation or diagram to justify one observable difference.",
+      "check": "Check sign conventions, units and whether the result describes force, field, potential or energy."
+    },
+    "AP Physics C: Mechanics": {
+      "focus": "Motion and forces in calculus terms, conservation reasoning and rotation.",
+      "practice": "Translate a time-dependent force or torque into a rate equation and explain the meaning of the integral.",
+      "check": "Specify system boundary and direction. Check whether the integral needs an initial condition."
+    },
+    "AP Physics C: Electricity and Magnetism": {
+      "focus": "Field versus potential, circuits, flux and induction using calculus where relevant.",
+      "practice": "Choose a symmetry or loop for a textbook setup and justify why it simplifies the field or flux calculation.",
+      "check": "Check sign, vector direction and what was held constant. Distinguish flux from its rate of change."
+    },
+    "AP African American Studies": {
+      "focus": "Historical context, diverse source types and the role of agency and institutions.",
+      "practice": "Compare two course sources on one historical problem and build a claim accounting for their different perspectives.",
+      "check": "Check time, place, source type and whether the claim can account for both evidence and variation."
+    },
+    "AP Comparative Government and Politics": {
+      "focus": "Institutions and participation across country cases with common comparison criteria.",
+      "practice": "Choose two cases from your course and compare one institution's role using the same evidence category.",
+      "check": "Check that both examples address the same concept and explain a consequence of the difference."
+    },
+    "AP European History": {
+      "focus": "Historical transformations in Europe, source interpretation and comparison across periods.",
+      "practice": "Compare two explanations for one change and outline how a document or period example supports each.",
+      "check": "Contextualise causes, verify chronology and explain how evidence supports or limits the thesis."
+    },
+    "AP Human Geography": {
+      "focus": "Spatial relationships, models and processes across populations, cultures and places.",
+      "practice": "Apply a model to two mapped examples and explain a similarity and a limitation of transfer.",
+      "check": "Identify the scale of analysis and distinguish the pattern from the process that might explain it."
+    },
+    "AP Macroeconomics": {
+      "focus": "Aggregate outcomes, policy transmission, inflation and output.",
+      "practice": "Trace a policy or shock through a model in three steps and compare short-run with longer-run effects if applicable.",
+      "check": "State which model and time horizon you use. Distinguish levels from growth rates and nominal from real measures."
+    },
+    "AP Microeconomics": {
+      "focus": "Markets, incentives, elasticity, welfare and market failures.",
+      "practice": "Sketch a market and explain how a policy changes quantity, price and the distribution of surplus under stated assumptions.",
+      "check": "Identify binding conditions, distinguish efficiency from equity and label the relevant areas."
+    },
+    "AP Psychology": {
+      "focus": "Research methods, evidence and application of psychological concepts.",
+      "practice": "For a short fictional scenario or data table, name the concept and explain exactly which observation illustrates it.",
+      "check": "Check operational definitions, sampling and whether the design can justify a causal claim."
+    },
+    "AP US Government and Politics": {
+      "focus": "Institutional powers, constitutional reasoning and political behaviour.",
+      "practice": "Apply a course principle or foundational source to a fictional institutional dispute and explain the connection.",
+      "check": "Distinguish what the source says from your inference and address one plausible counterargument."
+    },
+    "AP US History": {
+      "focus": "US historical developments, periodisation, continuity and change.",
+      "practice": "Write a defensible thesis on one historical change and attach two precise examples with explanation.",
+      "check": "Keep chronology straight and use evidence analytically. Check whether the thesis answers the time period and prompt."
+    },
+    "AP World History: Modern": {
+      "focus": "Exchange, state formation and broader transformations across regions.",
+      "practice": "Compare a process in two regions and explain why it took a different form in each.",
+      "check": "Use evidence specific to both regions and identify a similarity or difference worth explaining."
+    },
+    "AP English Language and Composition": {
+      "focus": "Rhetorical situation, reasoning and synthesis of evidence.",
+      "practice": "Write a thesis on an author's rhetorical choices or integrate two sources into a claim with a clear line of reasoning.",
+      "check": "Check that the explanation connects the writer's choices to purpose and audience, or shows how the sources support the claim."
+    },
+    "AP English Literature and Composition": {
+      "focus": "Literary interpretation, textual detail and a sustained line of reasoning.",
+      "practice": "Annotate a shift in perspective or imagery and draft a defensible argument about its role in the work.",
+      "check": "Use details to develop an interpretation, and explain how a tension or contrast complicates it."
+    },
+    "AP Chinese Language and Culture": {
+      "focus": "Listen for tones in context, connect characters to words and meanings, and notice sentence order.",
+      "practice": "Read or hear a short exchange, retrieve the key words and make a parallel exchange with one changed detail.",
+      "check": "Check tones with audio and character choice in context. Review visually similar characters as a contrast."
+    },
+    "AP French Language and Culture": {
+      "focus": "Sound and spelling patterns, agreement, verbs and register in context.",
+      "practice": "Read a short message and write an appropriately formal or informal reply with one reason for a decision.",
+      "check": "Check agreement and pronoun placement, then read the sentence using an audio reference if useful."
+    },
+    "AP German Language and Culture": {
+      "focus": "Case, verb position, word order and meaning in context.",
+      "practice": "Turn two short main clauses into a main clause with a reason or contrast, then use it in a real message.",
+      "check": "Check finite verb position and whether article changes match case and gender."
+    },
+    "AP Italian Language and Culture": {
+      "focus": "Inflection, tense, pronouns and ordinary communication in context.",
+      "practice": "Connect three short sentences into a coherent message and change one detail that requires a different tense or pronoun.",
+      "check": "Check agreement and reference. Read aloud against a reliable model when working on pronunciation."
+    },
+    "AP Japanese Language and Culture": {
+      "focus": "Kana or kanji as appropriate, particles, clause order and register in context.",
+      "practice": "Read a short dialogue and rewrite one line for a different speaker or level of formality.",
+      "check": "Check particle function, politeness and the reading or meaning of words in context."
+    },
+    "AP Latin": {
+      "focus": "Inflection, clause structure, translation and interpretation of assigned texts.",
+      "practice": "Identify the main verb and clause boundaries, then give a translation and justify one case or verb form.",
+      "check": "Check agreement, sequence and subordination before polishing the translation."
+    },
+    "AP Spanish Language and Culture": {
+      "focus": "Agreement, verb time and aspect, interaction and writing for audience.",
+      "practice": "Retell a short event and then rewrite one sentence to contrast its background with the event itself.",
+      "check": "Check noun and adjective agreement, time reference and whether the verb choice matches the meaning."
+    },
+    "AP Spanish Literature and Culture": {
+      "focus": "Interpretation, form, language and comparison across texts.",
+      "practice": "Build an interpretation of a short passage from a pattern of two or three details. Compare how another text handles the idea.",
+      "check": "Explain the relationship between technique and meaning. Test the reading against a detail that complicates it."
+    },
+    "AP 2-D Art and Design": {
+      "focus": "Design relationships on a surface and a sustained visual inquiry with documented revision.",
+      "practice": "Create two studies on the same visual question by varying composition, layering or contrast.",
+      "check": "Explain how the evidence of revision and choice advances the inquiry."
+    },
+    "AP 3-D Art and Design": {
+      "focus": "Form in space, relationships among volumes and materials, and documented iteration.",
+      "practice": "Compare a small three-dimensional study from three viewpoints, then revise one relationship between form and space.",
+      "check": "Check stability, how viewers encounter the work and whether photos show the spatial decision."
+    },
+    "AP Art History": {
+      "focus": "Visual evidence, historical context, function and cross-cultural comparison.",
+      "practice": "Analyse a specific feature of a work, connect it to context and compare a second work with a clear shared criterion.",
+      "check": "Separate what you can observe from contextual claims that need evidence."
+    },
+    "AP Drawing": {
+      "focus": "Observation, proportion, value, mark-making and composition.",
+      "practice": "Draw a still object twice, changing either angle or lighting, and compare the strongest shape and contrast.",
+      "check": "Check negative space, relative measurements and value groups before adding detail."
+    },
+    "AP Music Theory": {
+      "focus": "Notation, intervals, metre, harmonic function and voice leading.",
+      "practice": "Analyse a short progression, sing or play one voice and justify the role of the cadence.",
+      "check": "Check key, voice movements and chord spelling separately. Compare the sound with the analysis."
+    },
+    "AP Seminar": {
+      "focus": "Source credibility, perspectives, argument and synthesis.",
+      "practice": "Compare two sources on a focused issue and outline how they could support competing claims.",
+      "check": "Check each source's relevance and limitations. Explain the relationship between perspectives."
+    },
+    "AP Research": {
+      "focus": "Questions, credible sources, methods and a reproducible record of evidence.",
+      "practice": "Turn a broad question into a bounded one, then record which source answers which part.",
+      "check": "Check whether each source fits the claim and document one alternative interpretation or gap."
+    },
+    "AP Business with Personal Finance": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "AP Cybersecurity": {
+      "focus": "Defensive security concepts, access control, asset protection and response reasoning.",
+      "practice": "Review a fictional system inventory and match stated security risks to prevention or monitoring controls.",
+      "check": "Explain what the control can detect or reduce, identify a gap and give a safe verification criterion."
+    },
+    "AP Networking": {
+      "focus": "Addressing, network services, diagrams and defensive troubleshooting.",
+      "practice": "Annotate a small network diagram and identify the layer or service most relevant to a stated symptom.",
+      "check": "Check what a normal configuration should look like and interpret a simulated status report."
+    }
+  }
+}

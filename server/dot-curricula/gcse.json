@@ -1,0 +1,191 @@
+{
+  "title": "GCSE and IGCSE",
+  "track": "gcse",
+  "summary": "Choose GCSE or IGCSE, the board and specification, and your tier if the subject uses one. Use the matching past paper and mark scheme. Practise one command word, then rewrite the part that missed evidence or method marks.",
+  "priority": 21,
+  "match": "\\b(?:i?gcse)\\b",
+  "coaching": [
+    "Identify GCSE or IGCSE, board and specification, subject, and tier if the qualification uses tiers. Confirm paper number only when it changes the practice.",
+    "Use the command word to set the response length and type of reasoning. In maths and science, ask for working, a justified conclusion, or a graph interpretation. In humanities, ask for evidence supporting a judgement.",
+    "Keep technical vocabulary and challenge within the requested level. Use the exact specification and matching examiner material for any formal mark decision."
+  ],
+  "example": "Give me an original AQA GCSE Biology Higher question about what happens to potato mass in a dilute solution.",
+  "sources": [
+    "https://www.aqa.org.uk/student-and-parent-support/revision/revision-resources",
+    "https://www.cambridgeinternational.org/exam-administration/what-to-expect-on-exams-day/command-words/",
+    "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/cell-biology"
+  ],
+  "topicRules": [
+    {
+      "match": "\\bosmosis\\b",
+      "guidance": "GCSE Biology osmosis vocabulary: water moves from a dilute solution to a concentrated solution across a partially permeable membrane. Ask about net water movement, solution concentration or a change in plant tissue mass using these terms."
+    }
+  ],
+  "subjects": {
+    "Maths": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Further maths": {
+      "focus": "Structural algebra, multiple representations and proof. Connect the abstract object to a worked example.",
+      "practice": "Take one identity, transformation or recurrence from class and derive it before applying it to a new case.",
+      "check": "State required conditions and choose a simple test case or counterexample to check the claim."
+    },
+    "English language": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "English literature": {
+      "focus": "Interpretation, form, language and comparison across texts.",
+      "practice": "Build an interpretation of a short passage from a pattern of two or three details. Compare how another text handles the idea.",
+      "check": "Explain the relationship between technique and meaning. Test the reading against a detail that complicates it."
+    },
+    "Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Combined science": {
+      "focus": "Choose the relevant biology, chemistry or physics idea and distinguish it from a similar model.",
+      "practice": "Attempt one question from the identified discipline, then explain the same idea using a diagram or short data table.",
+      "check": "Identify the discipline and paper before using official boundaries. Check units, key vocabulary and the evidence supporting a claim."
+    },
+    "History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Religious studies": {
+      "focus": "Beliefs, traditions, interpretations and analysis of ethical arguments.",
+      "practice": "Compare two named viewpoints on a question and support each with a relevant teaching, source or course example.",
+      "check": "Distinguish traditions and internal variation. Evaluate a reason rather than assuming a shared belief."
+    },
+    "Business": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Sociology": {
+      "focus": "Social structures, institutions, perspectives and evidence about patterns.",
+      "practice": "Apply two perspectives to the same observation and identify a source that would help distinguish them.",
+      "check": "Avoid generalising beyond the sample. Explain how each concept helps account for the observed pattern."
+    },
+    "Psychology": {
+      "focus": "Behaviour, research design, operationalisation and competing explanations.",
+      "practice": "Describe a study and apply one relevant explanation to a new fictional example.",
+      "check": "Identify bias or confounds and distinguish the study's evidence from claims it cannot support."
+    },
+    "Citizenship": {
+      "focus": "Government structures, rights, duties and participation.",
+      "practice": "Given a fictional local policy dispute, identify the relevant institution and explain how a citizen could participate.",
+      "check": "Check jurisdiction and whether a stated claim describes a right, responsibility or process."
+    },
+    "French": {
+      "focus": "Sound and spelling patterns, agreement, verbs and register in context.",
+      "practice": "Read a short message and write an appropriately formal or informal reply with one reason for a decision.",
+      "check": "Check agreement and pronoun placement, then read the sentence using an audio reference if useful."
+    },
+    "Spanish": {
+      "focus": "Agreement, verb time and aspect, interaction and writing for audience.",
+      "practice": "Retell a short event and then rewrite one sentence to contrast its background with the event itself.",
+      "check": "Check noun and adjective agreement, time reference and whether the verb choice matches the meaning."
+    },
+    "German": {
+      "focus": "Case, verb position, word order and meaning in context.",
+      "practice": "Turn two short main clauses into a main clause with a reason or contrast, then use it in a real message.",
+      "check": "Check finite verb position and whether article changes match case and gender."
+    },
+    "Italian": {
+      "focus": "Inflection, tense, pronouns and ordinary communication in context.",
+      "practice": "Connect three short sentences into a coherent message and change one detail that requires a different tense or pronoun.",
+      "check": "Check agreement and reference. Read aloud against a reliable model when working on pronunciation."
+    },
+    "Greek": {
+      "focus": "Modern Greek reading, interaction, inflection and purposeful writing.",
+      "practice": "Respond to a realistic short message in Greek and revise it for a different audience.",
+      "check": "Check article and adjective agreement, verb forms and register. Use a native reference for unfamiliar expressions."
+    },
+    "Mandarin": {
+      "focus": "Listen for tones in context, connect characters to words and meanings, and notice sentence order.",
+      "practice": "Read or hear a short exchange, retrieve the key words and make a parallel exchange with one changed detail.",
+      "check": "Check tones with audio and character choice in context. Review visually similar characters as a contrast."
+    },
+    "Arabic": {
+      "focus": "Choose Modern Standard Arabic or the dialect used by the course. Practise script, common roots in context and appropriate register.",
+      "practice": "Read a short dialogue, mark unfamiliar forms, then change who is speaking and adapt one sentence.",
+      "check": "Check letter forms, agreement and register against the course. Separate colloquial and formal forms when required."
+    },
+    "Latin": {
+      "focus": "Inflection, clause structure, translation and interpretation of assigned texts.",
+      "practice": "Identify the main verb and clause boundaries, then give a translation and justify one case or verb form.",
+      "check": "Check agreement, sequence and subordination before polishing the translation."
+    },
+    "Classical Greek": {
+      "focus": "Morphology, clause structure, accurate translation and textual interpretation.",
+      "practice": "Mark the main verb and clause boundaries in a short passage, then explain one translation choice.",
+      "check": "Use form and syntax as evidence. Verify who acts and how particles or subordinate clauses affect the sense."
+    },
+    "Computer science": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "Design and technology": {
+      "focus": "User needs, specification, material and process choices, testing and iteration.",
+      "practice": "Write one measurable design requirement, sketch two options and describe how you would test them fairly.",
+      "check": "Compare against the specification and document what evidence justifies a revision."
+    },
+    "Art and design": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    },
+    "Music": {
+      "focus": "Listening, performance, composition and links between musical choices and effects.",
+      "practice": "Mark a motif or phrase, perform or explain two versions and compare the effect of one change.",
+      "check": "Check rhythm, pitch, dynamics or phrasing against a recording or score. Focus on one change at a time."
+    },
+    "Drama": {
+      "focus": "Text interpretation, vocal or physical choices, staging and audience effect.",
+      "practice": "Try two readings of one scene with different blocking or emphasis and explain the intended effect.",
+      "check": "Link staging choices to the text and identify an observable effect to look for in rehearsal."
+    },
+    "Media studies": {
+      "focus": "Representation, institutions, audiences and production choices.",
+      "practice": "Compare two items about the same issue and analyse how form, framing or distribution affects the audience.",
+      "check": "Support a reading with a concrete example and qualify claims about audience effects."
+    },
+    "Food preparation and nutrition": {
+      "focus": "Food science, nutrition and controlled comparison in a classroom task.",
+      "practice": "Explain how one variable in a teacher-approved recipe changes texture or another observable property.",
+      "check": "Check measurement, fair comparison and classroom hygiene rules."
+    },
+    "Physical education": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    }
+  }
+}

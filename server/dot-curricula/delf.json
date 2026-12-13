@@ -1,0 +1,23 @@
+{
+  "title": "DELF",
+  "track": "lang",
+  "summary": "Choose DELF A1, A2, B1 or B2 and the applicable audience version. Use the matching official sample and production criteria to practise one listening, reading, writing or speaking task.",
+  "priority": 29,
+  "match": "\\bdelf\\b",
+  "coaching": [
+    "Choose the DELF CEFR level and audience version, then use the official sample for the relevant activity.",
+    "Set a communicative task with a clear recipient, role or purpose. Ask the learner to plan, respond, then revise one issue that would affect whether the task was fulfilled.",
+    "Match official production criteria for feedback, and use official recordings when listening. Keep generated exercises distinct from released samples."
+  ],
+  "example": "Fais-moi pratiquer une courte interaction orale DELF B1 sur un changement de réservation.",
+  "sources": [
+    "https://www.france-education-international.fr/diplome/delf-tout-public"
+  ],
+  "subjects": {
+    "DELF": {
+      "focus": "Communicating in French about level-appropriate situations across the four skills.",
+      "practice": "Use an official task for your level and revise one response for completeness, register and clarity.",
+      "check": "Check the level grid and document one recurring form to reuse accurately in a new answer."
+    }
+  }
+}

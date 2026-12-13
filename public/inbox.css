@@ -1,0 +1,62 @@
+/* Homework: add it with a lesson, a due date and a size; it fits into the plan. Below, what's still to do
+   (components/HomeworkInbox.jsx). */
+main.db__main > section.ib.ib { height: auto; min-height: 0; padding: 0; max-width: 46rem; margin-block-start: .5rem; }
+main.db__main > section.ib.ib[hidden], .ib [hidden] { display: none; }
+.ib__intro { max-width: 60ch; margin: 0 0 1.25rem; color: var(--hx-muted); }
+.ib :focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+
+.ib__form { display: grid; gap: 1rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--hx-grid); }
+.ib__field { display: grid; gap: .35rem; font-size: .85rem; min-width: 0; }
+.ib__field :is(select, textarea), .ib__date input {
+  box-sizing: border-box; padding: .5rem .65rem; font: inherit; font-size: 1rem;
+  color: var(--hx-ink); background: var(--hx-bg); border: 1px solid var(--hx-grid); border-radius: 0;
+}
+.ib__field select { width: min(100%, 20rem); }
+.ib__field textarea { width: 100%; resize: vertical; line-height: 1.5; }
+
+.ib__choose { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ib__choose legend { padding: 0; margin-bottom: .4rem; font-size: .85rem; }
+.ib__chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ib .ib__chip {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.35rem; padding: .35rem .7rem;
+  font: inherit; font-size: .875rem; color: var(--hx-ink); background: var(--hx-bg);
+  border: 1px solid var(--hx-grid); border-radius: 0; cursor: pointer;
+}
+.ib .ib__chip span { color: var(--hx-muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.ib .ib__chip:hover { border-color: var(--hx-blue); }
+.ib .ib__chip[aria-pressed="true"], .ib .ib__date[data-on] { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); }
+.ib .ib__chip[aria-pressed="true"] span { color: inherit; opacity: .85; }
+.ib .ib__date { padding: 0; }
+.ib__date input { min-height: calc(2.35rem - 2px); border: 0; font-size: .875rem; background: transparent; color: inherit; color-scheme: light dark; }
+.ib__hint { margin: .45rem 0 0; font-size: .8125rem; color: var(--hx-muted); }
+
+.ib__go button {
+  padding: .55rem 1rem; font: inherit; font-size: .9rem; cursor: pointer;
+  background: var(--hx-ink); color: var(--hx-bg); border: 1px solid var(--hx-ink);
+}
+.ib__go button:disabled { opacity: .6; cursor: wait; }
+.ib__note { margin: 0; font-size: .9rem; }
+.ib .ib__link {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: inherit; font-weight: 600;
+  text-decoration: underline; text-underline-offset: .15em; cursor: pointer;
+}
+
+.ib__todo { margin-top: 1.75rem; }
+.ib__todo h2 { display: flex; align-items: baseline; gap: .5rem; margin: 0 0 .25rem; font-size: 1.25rem; font-weight: 550; letter-spacing: -.02em; }
+.ib__todo h2 span { color: var(--hx-muted); font-size: 1rem; font-weight: 450; font-variant-numeric: tabular-nums; }
+.ib__empty { color: var(--hx-muted); }
+.ib__group h3 { margin: 1.25rem 0 .25rem; font-size: .875rem; font-weight: 600; color: var(--hx-muted); }
+.ib__group[data-group="late"] h3, .ib__group[data-group="late"] .ib__when { color: var(--hx-error); }
+.ib__group[data-group="soon"] .ib__when { font-weight: 600; }
+.ib__group ul { list-style: none; margin: 0; padding: 0; }
+.ib__group li { display: flex; align-items: flex-start; gap: .75rem; padding: .7rem 0; border-top: 1px solid var(--hx-grid); }
+.ib__tick { display: flex; padding-top: .15rem; cursor: pointer; }
+.ib__tick input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--hx-blue); cursor: pointer; }
+.ib__what { display: grid; gap: .15rem; flex: 1; min-width: 0; }
+.ib__what b { font-weight: 550; overflow-wrap: anywhere; }
+.ib__what small { color: var(--hx-muted); font-size: .8125rem; }
+.ib .ib__fit {
+  flex: 0 0 auto; padding: .35rem .65rem; font: inherit; font-size: .8125rem; cursor: pointer;
+  color: var(--hx-ink); background: var(--hx-bg); border: 1px solid var(--hx-grid);
+}
+.ib .ib__fit:hover { border-color: var(--hx-blue); }

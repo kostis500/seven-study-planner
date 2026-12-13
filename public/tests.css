@@ -1,0 +1,76 @@
+/* Seven's tests: the days left until each one, a square a day. tests.js fills it in. It's laid out like the Grades page
+   (gradebook.css). Tokens come from hero.css. */
+
+/* assets/system.css makes every section in main a full screen tall, for the landing page; not this one */
+main.db__main > section.ts.ts { height: auto; min-height: 0; padding: 0; }
+main.db__main > section.ts.ts[hidden], .ts [hidden] { display: none; }
+.ts { container: ts / inline-size; max-width: 1000px; font-family: var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-ink); }
+.ts :is(p, h2, h3, ul) { margin: 0; padding: 0; list-style: none; }
+.ts button { border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ts :focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 0; }
+.ts .ts__next { padding-top: 24px; font: 500 clamp(36px, 5.4cqi, 52px) / 1.04 var(--font-display); letter-spacing: -.04em; text-wrap: balance; overflow-wrap: anywhere; }
+.ts .ts__how { margin-top: 12px; font: 400 16px / 1.45 var(--font-text); color: var(--hx-muted); text-wrap: pretty; }
+
+/* ---------------------------------------------------------------- a test */
+.ts .ts__list { margin-top: 32px; border-bottom: 1px solid var(--hx-line); }
+.ts__test { border-top: 1px solid var(--hx-line); }
+.ts .ts__test > h3 { font: inherit; letter-spacing: 0; }
+.ts__head {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr) auto 148px 27px; align-items: center; column-gap: 24px;
+  width: 100%; min-height: 92px; margin: 0; padding: 16px 12px; border: 0; background: none;
+  font: 400 15px / 1.35 var(--font-text); font-variant-numeric: tabular-nums; color: inherit; text-align: left;
+}
+.ts .ts__head:focus-visible { outline-offset: -2px; }
+@media (hover: hover) { .ts__head:hover { background: var(--hx-g1); } }
+.ts__left { white-space: nowrap; color: var(--hx-muted); }
+.ts__left b { font: 500 36px / 1 var(--font-display); letter-spacing: -.04em; margin-right: 3px; color: var(--hx-blue); }
+.ts__left.is-today { font: 500 22px / 1 var(--font-display); letter-spacing: -.02em; color: var(--hx-blue); }
+.ts__name { display: grid; gap: 3px; min-width: 0; }
+.ts__name b { font-size: 18px; font-weight: 500; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.ts__name span, .ts__study { color: var(--hx-muted); }
+/* two weeks to a line; the black square is the test */
+.ts__days { display: grid; grid-template-columns: repeat(14, 14px); gap: 3px; }
+.ts__days i { aspect-ratio: 1; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #c9d2ea); }
+.ts__days .is-on { background: var(--hx-blue); box-shadow: none; }
+.ts__days .is-test { background: var(--hx-ink); box-shadow: none; }
+.ts__days .is-torn { box-shadow: none; }
+
+/* ---------------------------------------------------------------- opened */
+.ts__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s cubic-bezier(.22, 1, .36, 1), visibility 0s .24s; }
+.is-open > .ts__more { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.ts__in { min-height: 0; overflow: hidden; }
+.ts__two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; padding: 12px 12px 36px; }
+.ts .ts__two h3 { font: 500 15px / 1.4 var(--font-text); letter-spacing: 0; }
+.ts .ts__two p { margin-top: 8px; font: 400 14.5px / 1.45 var(--font-text); color: var(--hx-muted); }
+.ts .ts__two ul { margin-top: 6px; }
+.ts__two li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 12px; padding-block: 7px; font: 400 15px / 1.4 var(--font-text); }
+.ts__two li b { font-weight: 500; overflow-wrap: anywhere; }
+.ts__two li span { color: var(--hx-muted); }
+.ts__two .ts__topic { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+.ts__two :is(a, .ts__remove), .ts__add {
+  display: inline-flex; align-items: center; height: 44px; margin: 16px 0 0; padding: 0 16px; border: 1px solid var(--hx-ink); background: var(--hx-bg);
+  font: 500 15px / 1 var(--font-text); color: var(--hx-ink); text-decoration: none; transition: background-color .16s ease, border-color .16s ease;
+}
+.ts__two .ts__remove { border-color: var(--hx-edge); }
+.ts__two :is(a, .ts__remove):focus-visible { outline-offset: -3px; }
+.ts .ts__add { gap: 8px; height: 48px; margin: 24px 0 0; padding: 0 20px 0 12px; background: var(--hx-ink); color: var(--hx-on-ink); }
+@media (hover: hover) {
+  .ts__two :is(a, .ts__remove):hover { background: var(--hx-g1); }
+  .ts .ts__add:hover { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); }
+}
+
+/* ---------------------------------------------------------------- less room */
+@container ts (max-width: 800px) {
+  .ts__head { grid-template-columns: 84px minmax(0, 1fr) auto 27px; column-gap: 16px; }
+  .ts__study { display: none; }
+  .ts__two { column-gap: 32px; }
+}
+@container ts (max-width: 560px) {
+  .ts__head { grid-template-columns: 78px minmax(0, 1fr) 27px; gap: 14px 12px; padding: 18px 0; }
+  .ts__days { grid-area: 2 / 1 / 2 / -1; grid-template-columns: repeat(14, minmax(0, 1fr)); }
+  .ts__sign { grid-area: 1 / 3; }
+  .ts__two { grid-template-columns: minmax(0, 1fr); padding: 4px 0 32px; }
+  .ts .ts__add { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ts__more, .ts a, .ts button { transition: none; } }
+@media (forced-colors: active) { .ts__days i { forced-color-adjust: none; } }

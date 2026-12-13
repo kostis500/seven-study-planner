@@ -1,0 +1,35 @@
+{
+  "title": "IB core",
+  "track": "ib",
+  "summary": "Identify TOK essay or exhibition, Extended Essay, or CAS. For TOK, connect a claim to a specific example. For EE, test a question against the available evidence and the session’s guide. For CAS, reflect on your own experience. Keep assessed work in your own words.",
+  "priority": 17,
+  "match": "\\btok\\b|\\bextended essay\\b|\\bib cas\\b",
+  "group": "The core",
+  "coaching": [
+    "For TOK exhibition, have the student connect a specific object to the prompt and context. For TOK essay, test how a claim and counterexample bear on the specified question.",
+    "For an EE, check that the question is narrow enough for the actual evidence and method. Ask for the subject and session when using criteria. Give feedback on the student’s next research decision.",
+    "For CAS or reflective work, ask what they did, what evidence they have and what they would change. Coach the student’s thinking and authorship throughout."
+  ],
+  "example": "Help me make my EE research question more specific using the sources I already found.",
+  "sources": [
+    "https://ibo.org/programmes/diploma-programme/curriculum",
+    "https://www.ibo.org/university-admission/latest-curriculum-updates/dp-extended-essay-updates/"
+  ],
+  "subjects": {
+    "Theory of knowledge": {
+      "focus": "Knowledge questions, justification, perspectives and implications of comparisons.",
+      "practice": "Choose a real example and explain what justifies a knowledge claim, then test it against a different context.",
+      "check": "Distinguish a claim about knowledge from a general opinion. Explain what each example shows and where it stops applying."
+    },
+    "Extended essay": {
+      "focus": "A focused research question, subject-appropriate method, credible evidence and reflection on decisions.",
+      "practice": "Write a one-sentence question, outline how evidence could answer it and identify one feasible next source or method check.",
+      "check": "Check that the question, method and evidence align and remain feasible. Use the relevant subject guidance."
+    },
+    "CAS": {
+      "focus": "Planning, meaningful participation, collaboration and reflection supported by evidence.",
+      "practice": "Pick an experience and write a reflection describing a decision, what happened and what you would change.",
+      "check": "Use a concrete observation or artifact. Confirm school requirements and avoid invented activities or reflections."
+    }
+  }
+}

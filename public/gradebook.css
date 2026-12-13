@@ -1,0 +1,76 @@
+/* Seven's grades: a row of seven squares for each subject, and its grades when you open it. gradebook.js fills it in.
+   Tokens come from hero.css. grades.css is the landing page's. */
+
+/* assets/system.css makes every section in main a full screen tall, for the landing page; not this one */
+main.db__main > section.gb.gb { height: auto; min-height: 0; padding: 0; }
+main.db__main > section.gb.gb[hidden] { display: none; }
+.gb { container: gb / inline-size; max-width: 1000px; font-family: var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-ink); }
+.gb :is(p, h2, h3, ul) { margin: 0; padding: 0; list-style: none; }
+.gb button { border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gb :focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 0; }
+.gb .gb__points { padding-top: 24px; font: 500 clamp(36px, 5.4cqi, 52px) / 1.04 var(--font-display); letter-spacing: -.04em; }
+.gb .gb__how { margin-top: 12px; font: 400 16px / 1.45 var(--font-text); color: var(--hx-muted); }
+
+/* ---------------------------------------------------------------- a subject */
+.gb .gb__list { margin-top: 32px; border-bottom: 1px solid var(--hx-line); }
+.gb__subject { border-top: 1px solid var(--hx-line); }
+.gb .gb__subject > h3 { font: inherit; letter-spacing: 0; }
+.gb__head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 56px 108px 27px; align-items: center; column-gap: 24px;
+  width: 100%; min-height: 84px; margin: 0; padding: 14px 12px; border: 0; background: none;
+  font: 400 15px / 1.35 var(--font-text); font-variant-numeric: tabular-nums; color: inherit; text-align: left;
+}
+.gb .gb__head:focus-visible { outline-offset: -2px; }
+@media (hover: hover) { .gb__head:hover { background: var(--hx-g1); } }
+.gb__name { display: grid; gap: 3px; min-width: 0; }
+.gb__name b { font-size: 18px; font-weight: 500; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.gb__name span, .gb__mood { color: var(--hx-muted); }
+.gb__squares { display: grid; grid-template-columns: repeat(7, 28px); gap: 4px; }
+.gb__squares i { aspect-ratio: 1; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #d3daee); transition: background-color .16s steps(3); }
+.gb__squares .is-on { background: var(--hx-blue); box-shadow: none; }
+.gb__squares .is-more { background: var(--hx-g4); box-shadow: none; }                          /* a point you'd gain */
+.gb__squares .is-less { background: var(--hx-g2); box-shadow: inset 0 0 0 1px var(--hx-g4); }   /* and one you'd lose */
+.gb__squares .is-goal { outline: 2px solid var(--hx-ink); outline-offset: 1px; }                                  /* where you want to be */
+.gb__average { font: 500 22px / 1 var(--font-display); letter-spacing: -.02em; text-align: right; }
+.gb__sign { color: var(--hx-ink); }
+
+/* ---------------------------------------------------------------- opened */
+.gb__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s cubic-bezier(.22, 1, .36, 1), visibility 0s .24s; }
+.is-open > .gb__more { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.gb__in { min-height: 0; overflow: hidden; }
+.gb__two { display: grid; grid-template-columns: minmax(0, 1fr) 348px; gap: 32px 56px; padding: 12px 12px 36px; }
+.gb .gb__two h3 { font: 500 15px / 1.4 var(--font-text); letter-spacing: 0; }
+.gb .gb__two p { font: 400 14.5px / 1.45 var(--font-text); color: var(--hx-muted); }
+.gb .gb__grades { margin-top: 6px; }
+.gb__grades li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; padding-block: 9px; font: 400 15px / 1.4 var(--font-text); }
+.gb__grades.is-wide li { grid-template-columns: 60px minmax(0, 1fr) auto; }
+.gb__grades b { font: 500 22px / 1 var(--font-display); color: var(--hx-blue); }
+.gb__what { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.gb__what span + span, .gb__day { font-size: 14px; color: var(--hx-muted); }
+.gb .gb__two .gb__newer { margin-top: 8px; }
+.gb__picks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-block: 12px 14px; }
+.gb__picks button { height: 46px; margin: 0; padding: 0; border: 1px solid var(--hx-edge); background: var(--hx-bg); font: 500 17px / 1 var(--font-text); color: var(--hx-ink); transition: background-color .12s ease; }
+@media (hover: hover) { .gb__picks button:hover { background: var(--hx-g2); } }
+.gb__picks button[aria-pressed="true"] { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); }
+.gb .gb__two .gb__answer { min-height: 2.9em; font-size: 15px; color: var(--hx-ink); }
+
+/* ---------------------------------------------------------------- less room */
+@container gb (max-width: 800px) {
+  .gb__head { grid-template-columns: minmax(0, 1fr) auto 56px 27px; column-gap: 18px; }
+  .gb__mood { display: none; }
+  .gb__two { grid-template-columns: minmax(0, 1fr); }
+  .gb__picks { max-width: 400px; }
+}
+@container gb (max-width: 560px) {
+  .gb__head { grid-template-columns: minmax(0, 1fr) auto 27px; gap: 12px 14px; padding: 16px 0; }
+  .gb__name { grid-column: 1; }
+  .gb__average { grid-area: 1 / 2; }
+  .gb__sign { grid-area: 1 / 3; }
+  .gb__squares { grid-area: 2 / 1 / 2 / -1; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .gb__squares i { aspect-ratio: auto; height: 26px; }
+  .gb__two { padding: 4px 0 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .gb__more, .gb__squares i, .gb__picks button { transition: none; } }
+@media (forced-colors: active) { .gb__squares i { forced-color-adjust: none; } }
+
+.gb__picks.is-wide button { font-size: 14px; }

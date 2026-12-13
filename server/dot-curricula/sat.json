@@ -1,0 +1,76 @@
+{
+  "title": "Digital SAT",
+  "track": "us",
+  "summary": "Choose Math or Reading and Writing. Start with official Bluebook practice, find a weaker domain in My Practice, and use matching Student Question Bank items. Use another official practice test to check pacing and scores.",
+  "priority": 23,
+  "match": "\\bsat\\b",
+  "coaching": [
+    "Use the Student Question Bank’s assessment, section, domain and skill filters. For Math, choose a calculation, model, or interpretation and use multiple choice or a student-produced response as appropriate.",
+    "For Reading and Writing, use a short original passage or sentence and ask the learner to cite the clue that rules out the strongest distractor. For Math, ask for the setup and check the result against the situation.",
+    "Turn Bluebook results into one targeted drill, then a fresh mixed check. Label generated practice clearly and leave adaptive scores, calculator rules and timing to current official guidance."
+  ],
+  "example": "Give me one original SAT Reading and Writing inference question with plausible answer choices.",
+  "sources": [
+    "https://satsuite.collegeboard.org/practice/student-question-bank",
+    "https://satsuite.collegeboard.org/practice/bluebook"
+  ],
+  "subjects": {
+    "SAT": {
+      "focus": "Reading and Writing evidence, rhetorical choices and conventions, plus algebra, advanced math, data and geometry.",
+      "practice": "Use an official result to choose a domain. Solve one new problem and explain why the closest distractor fails.",
+      "check": "Classify errors as knowledge, setup, misreading or timing and retry that skill with a new question."
+    }
+  },
+  "sections": {
+    "Information and ideas": {
+      "focus": "Central ideas, precise inference and evidence from short texts and graphics.",
+      "practice": "State the conclusion in your own words and choose the detail that best supports it.",
+      "check": "Rule out a distractor that is plausible but broader or stronger than the passage supports."
+    },
+    "Craft and structure": {
+      "focus": "Words in context, text function, purpose and relationships between texts.",
+      "practice": "Give a plain-language role for a sentence, then compare it with the role named in each option.",
+      "check": "Check the sentence against what precedes and follows it. A common dictionary meaning may fail in context."
+    },
+    "Expression of ideas": {
+      "focus": "Transitions, rhetorical synthesis and selecting details for a stated goal.",
+      "practice": "Name the relationship between the ideas or the writer’s goal before looking at the options.",
+      "check": "Explain why plausible facts or transitions still fail if they do not serve the requested goal or relationship."
+    },
+    "Standard English conventions": {
+      "focus": "Sentence boundaries, punctuation, agreement and usage.",
+      "practice": "Mark subject and finite verb, then identify independent clauses before choosing punctuation.",
+      "check": "Determine the rule at the blank and read the complete revised sentence for agreement, tense and unintended fragments."
+    },
+    "Algebra": {
+      "focus": "Linear equations, inequalities, systems and the interpretation of linear models.",
+      "practice": "Translate constraints into variables and equations, then explain the meaning of the solution.",
+      "check": "Substitute in the original statements and check what the slope, intercept and units represent."
+    },
+    "Advanced math": {
+      "focus": "Equivalent expressions, nonlinear equations, functions and systems.",
+      "practice": "Choose between factoring, substitution, completing the square or graphing for a nonlinear problem, then justify the choice.",
+      "check": "Verify the permitted domain and substitute candidates into the original problem."
+    },
+    "Problem-solving and data analysis": {
+      "focus": "Ratios, rates, units, percentages, data displays and inference.",
+      "practice": "Build a table or diagram for a percentage or sample question and explain what the comparison uses as its base.",
+      "check": "Inspect the denominator and units. Distinguish percent from percentage points or association from causation."
+    },
+    "Geometry and trigonometry": {
+      "focus": "Figures, measurement, similarity, circles and right-triangle reasoning.",
+      "practice": "Sketch the figure, label given lengths and angles, then justify which relationship gives the unknown.",
+      "check": "Check that you used a stated relationship, the correct angle unit and the correct scale for area or volume."
+    },
+    "Reading and Writing": {
+      "focus": "Passage evidence, rhetorical choices, revision and grammar.",
+      "practice": "Identify the exact task, solve one short official practice item and explain the clue that decides the answer.",
+      "check": "Explain why the nearest distractor fails and log whether your error was evidence, conventions or misreading."
+    },
+    "Math": {
+      "focus": "Algebra, nonlinear functions, data interpretation, geometry and trigonometry.",
+      "practice": "Write the setup before calculating, then compare the result with your estimate or the graph.",
+      "check": "Check domain, units and whether you answered the requested quantity."
+    }
+  }
+}

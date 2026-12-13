@@ -1,0 +1,163 @@
+/* Seven's own screens, drawn as live HTML: the page CSS that sits inside a visual (system.md).
+   Colours are the Mac app's (src/ui/theme.h): the dark editor, its text, the green for "on track"
+   and one colour per subject. Computer Science takes the app's yellow here, never violet. */
+
+.sv {
+  --sv-page: #0e0e0e; --sv-panel: #121212; --sv-bar: #111111; --sv-raised: #171717;
+  --sv-text: #ededed; --sv-2: #b4b4b4; --sv-3: #8a8a8a; --sv-line: rgb(255 255 255 / .07); --sv-fill: rgb(255 255 255 / .06);
+  --sv-green: #4cc38a; --sv-red: #f2555a; --sv-yellow: #febc2e;
+  --ma: #6ea8fe; --ph: #4cc38a; --cs: #febc2e; --bm: #ff914d; --en: #f472b6; --gr: #5ad1e6;
+  background: var(--sv-page); color: var(--sv-text);
+  font: 400 13px/1.4 var(--font-text); font-variant-numeric: tabular-nums; letter-spacing: 0;
+  text-align: left;
+}
+.sv b { font-weight: 500; color: var(--sv-text); }
+.sv .dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--sv-3)); }
+.sv .mono { font-family: var(--font-mono); font-size: 12px; color: var(--sv-3); }
+.sv .chip { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 5px; background: var(--sv-fill); color: var(--sv-2); font-size: 12px; white-space: nowrap; }
+.sv .chip--weak { color: #ff8d90; background: rgb(242 85 90 / .14); }
+.sv .chip--imp { color: #ffd27a; background: rgb(254 188 46 / .13); }
+.sv .chip--solid { color: #7fe0b1; background: rgb(76 195 138 / .14); }
+.sv .box { flex: none; width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.sv .box.is-on { background: #ededed; box-shadow: none; position: relative; }
+.sv .box.is-on::after { content: ""; position: absolute; left: 4.5px; top: 2px; width: 4px; height: 7px; border: solid #0e0e0e; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.sv .btn-sv { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 500; background: #ededed; color: #0e0e0e; white-space: nowrap; }
+.sv .btn-sv--ghost { background: transparent; color: var(--sv-text); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); }
+
+/* ---------------------------------------------------------------- the window chrome (hero, app frame) */
+.sv-win { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .75); }
+.sv-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; background: var(--sv-bar); border-bottom: 1px solid var(--sv-line); color: var(--sv-3); white-space: nowrap; }
+.sv-bar .sp { flex: 1; }
+.sv-lights { display: flex; gap: 6px; margin-right: 8px; } .sv-lights i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
+.sv-body { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 420px; }
+.sv-side { background: var(--sv-panel); border-right: 1px solid var(--sv-line); padding: 14px 8px; display: grid; align-content: start; gap: 1px; }
+.sv-side > span { display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 8px; border-radius: 6px; color: var(--sv-2); white-space: nowrap; }
+.sv-side > span.is-on { background: var(--sv-fill); color: var(--sv-text); }
+.sv-side > span > em { margin-left: auto; font: 400 12px var(--font-mono); font-style: normal; color: var(--sv-3); }
+.sv-side > span > em.lo { color: #ff8d90; } .sv-side > span > em.mid { color: #ffd27a; }
+.sv-side .sv-label { height: 24px; margin-top: 12px; color: var(--sv-3); font-size: 12px; }
+.sv-ico { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Today (the hero) */
+.sv-main { padding: 22px 28px; min-width: 0; }
+.sv-title { margin: 0; font: 500 22px/1.2 var(--font-display); letter-spacing: -.01em; color: var(--sv-text); }
+.sv-lede { margin: 6px 0 14px; color: var(--sv-2); }
+.sv-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.sv-rows li { display: grid; grid-template-columns: 14px 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; height: 38px; border-top: 1px solid var(--sv-line); }
+.sv-rows .what { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.sv-rows .what > span { color: var(--sv-3); }
+.sv-rows li.is-done .what b { color: var(--sv-3); text-decoration: line-through; }
+
+/* ---------------------------------------------------------------- the app frame (#week) */
+#week .app.ui { --u-bg: #0e0e0e; --u-ink: #ededed; --u-muted: #8a8a8a; --u-line: rgb(255 255 255 / .07); --u-border: rgb(255 255 255 / .1); --u-r: 14px;
+  --u-shadow: 0 30px 70px -40px rgb(0 0 0 / .55); }
+.app.ui { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+.sv-pane-h { display: flex; align-items: baseline; gap: 10px; padding: 18px 20px 12px; }
+.sv-pane-h .sv-title { font-size: 18px; }
+.sv-pane-h .sp { flex: 1; }
+.sv-subj { list-style: none; margin: 0; padding: 0 12px; display: grid; }
+.sv-subj li { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 8px; border-top: 1px solid var(--sv-line); }
+.sv-subj li > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-subj li > .mono { color: var(--sv-2); }
+.sv-subj .gap { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; color: var(--sv-3); font-size: 12px; }
+.sv-subj .gap i { display: block; height: 4px; border-radius: 99px; background: rgb(255 255 255 / .08); position: relative; overflow: hidden; }
+.sv-subj .gap i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); border-radius: inherit; }
+.sv-pane-h + .sv-subj + .sv-pane-h { padding-top: 22px; }
+
+.sv-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0 12px; }
+.sv-week .d { padding: 0 6px 10px; border-bottom: 1px solid var(--sv-line); white-space: nowrap; }
+.sv-week .d span { display: block; color: var(--sv-3); font-size: 12px; }
+.sv-week .d b { font: 500 20px/1.2 var(--font-display); color: var(--sv-2); }
+.sv-week .d.is-today b { color: var(--sv-text); }
+.sv-week .col { display: grid; align-content: start; gap: 6px; padding: 8px 4px; min-height: 560px; }
+.sv-week .col + .col { border-left: 1px solid var(--sv-line); }
+.sv-week .col.is-today { background: rgb(255 255 255 / .025); }
+.sv-s { display: grid; gap: 1px; padding: 7px 8px; border-radius: 6px; background: color-mix(in oklab, var(--c) 22%, #0e0e0e); box-shadow: inset 2px 0 0 var(--c); min-width: 0; }
+.sv-s b { font-size: 12px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sv-s span { color: var(--sv-2); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-s.is-done { opacity: .45; } .sv-s.is-done b { text-decoration: line-through; }
+.sv-s--test { background: rgb(242 85 90 / .16); box-shadow: inset 2px 0 0 var(--sv-red); }
+.sv-s--event { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); outline: 1px dashed rgb(255 255 255 / .22); outline-offset: -1px; box-shadow: none; }
+.sv-s--event b { color: var(--sv-2); font-weight: 400; }
+
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  .sv-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .sv-tests { display: none; }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+  .sv-week { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sv-week > .wk-x { display: none; }
+}
+
+/* ---------------------------------------------------------------- the New grade dialog (#grades) */
+.sv-dlg { width: 100%; border-radius: 12px; background: var(--sv-raised); box-shadow: 0 0 0 1px rgb(255 255 255 / .09), 0 24px 60px -24px rgb(0 0 0 / .6); padding: 22px 24px; display: grid; gap: 14px; }
+.sv-dlg .sv-title { font-size: 18px; }
+.sv-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sv-field { display: grid; gap: 5px; min-width: 0; }
+.sv-field > span { color: var(--sv-3); font-size: 12px; }
+.sv-field > b { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 7px; background: var(--sv-fill); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07); white-space: nowrap; overflow: hidden; font-weight: 400; }
+.sv-grades { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.sv-grades span { display: grid; place-items: center; height: 34px; border-radius: 7px; background: var(--sv-fill); color: var(--sv-2); font: 500 14px var(--font-mono); }
+.sv-grades span.is-on { background: #ededed; color: #0e0e0e; }
+.sv-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.sv-topics > span { display: flex; align-items: center; gap: 10px; height: 34px; border-top: 1px solid var(--sv-line); white-space: nowrap; overflow: hidden; color: var(--sv-2); }
+.sv-topics > span.is-on { color: var(--sv-text); }
+.sv-topics > span .chip { margin-left: auto; }
+.sv-dlg__foot { display: flex; align-items: center; gap: 8px; justify-content: flex-end; padding-top: 4px; }
+.sv-dlg__foot .note { margin-right: auto; color: var(--sv-3); font-size: 12px; }
+@media (max-width: 639px) { .sv-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sv-fields > :last-child { display: none; } .sv-topics { grid-template-columns: minmax(0, 1fr); } .sv-dlg { padding: 16px; } }
+
+/* ---------------------------------------------------------------- card fragments (#rules) */
+.sv-card { border-radius: 12px; padding: 16px 18px; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 20px 40px -20px rgb(0 0 0 / .6); }
+.sv-card__h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--sv-2); white-space: nowrap; }
+.sv-card__h .sp { flex: 1; }
+.sv-lines { display: grid; }
+.sv-lines > span { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 36px; border-top: 1px solid var(--sv-line); white-space: nowrap; }
+.sv-lines > span > b { overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
+.sv-lines > span.is-key > b { font-weight: 500; }
+.sv-bars { display: grid; gap: 9px; }
+.sv-bars > span { display: grid; grid-template-columns: 8px 128px minmax(0, 1fr) 52px; align-items: center; gap: 10px; white-space: nowrap; }
+.sv-bars > span > b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.sv-bars i { display: block; height: 8px; border-radius: 99px; width: var(--w); background: var(--c); }
+.sv-bars .mono { text-align: right; color: var(--sv-2); }
+.sv-day { display: grid; grid-template-columns: 44px minmax(0, 1fr); row-gap: 6px; }
+.sv-day > .mono { padding-top: 7px; }
+.sv-day .sv-s { min-height: 34px; }
+.sv-day .cut { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--sv-3); font-size: 12px; }
+.sv-day .cut::before { content: ""; flex: 1; height: 0; border-top: 1px dashed rgb(255 255 255 / .25); order: 2; }
+.sv-day .cut .mono { order: 1; color: var(--sv-2); }
+
+/* ---------------------------------------------------------------- Dot (#dot) */
+.sv-chat { display: grid; gap: 10px; }
+.sv-me { justify-self: end; max-width: 82%; padding: 9px 12px; border-radius: 12px 12px 4px 12px; background: #ededed; color: #0e0e0e; font-size: 13px; }
+.sv-from { display: flex; align-items: center; gap: 8px; color: var(--sv-3); font-size: 12px; }
+.sv-face { position: relative; width: 22px; height: 22px; border-radius: 50%; background: #ededed; flex: none; }
+.sv-face::before, .sv-face::after { content: ""; position: absolute; top: 7px; width: 3px; height: 7px; border-radius: 2px; background: #0e0e0e; }
+.sv-face::before { left: 7px; } .sv-face::after { left: 12px; }
+.sv-bot { max-width: 90%; color: var(--sv-text); font-size: 13px; line-height: 1.5; }
+.sv-action { display: grid; gap: 10px; padding: 14px 16px; border-radius: 10px; background: var(--sv-raised); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); max-width: 92%; }
+.sv-action__h { display: flex; align-items: center; gap: 8px; color: var(--sv-3); font-size: 12px; }
+.sv-action__row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sv-action__foot { display: flex; gap: 8px; }
+.sv-action__foot .btn-sv:first-child { background: var(--sv-green); color: #0e0e0e; }
+
+/* a window that rises out of its frame or panel runs past the bottom edge, so the edge cuts it */
+.stage > .to-edge > .sv { min-height: 100%; box-sizing: border-box; }
+.sv-lines--days { margin-top: 14px; }
+
+/* ---------------------------------------------------------------- Seven's mark (logo.svg), in the ink of whatever holds it */
+.mark[data-mark="seven"] {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2210 16 378 348%22%3E%3Cg transform=%22translate(0.000000,380.000000) scale(0.100000,-0.100000)%22 %3E %3Cpath d=%22M1777 3580 c-37 -11 -242 -99 -455 -197 -213 -97 -454 -206 -537 -243 -343 -155 -361 -164 -440 -241 -80 -77 -127 -154 -166 -274 -36 -107 -43 -1060 -9 -1182 42 -155 117 -245 289 -351 56 -35 108 -65 116 -69 13 -4 15 69 15 563 0 611 2 637 53 764 86 213 207 321 502 452 288 128 629 281 865 388 179 81 453 190 480 190 25 0 -277 169 -344 192 -90 31 -276 35 -369 8z M2660 3204 c-117 -23 -162 -41 -670 -267 -74 -33 -173 -76 -220 -97 -325 -142 -658 -294 -684 -313 -125 -86 -204 -190 -251 -327 -29 -85 -29 -85 -35 -410 -11 -592 -6 -1058 12 -1116 47 -153 121 -232 343 -364 195 -116 264 -141 401 -148 183 -8 171 -12 1018 324 962 382 906 357 1012 457 111 104 186 232 218 374 22 99 24 1010 2 1114 -40 186 -153 365 -290 458 -110 74 -454 266 -518 288 -72 25 -267 40 -338 27z m722 -405 c161 -54 271 -178 325 -364 25 -88 32 -957 9 -1059 -43 -182 -182 -373 -325 -446 -58 -29 -897 -367 -1376 -554 -254 -99 -299 -110 -409 -104 -180 10 -312 136 -346 329 -20 112 -8 1038 14 1114 60 210 205 401 376 498 39 22 1011 430 1284 539 183 73 327 88 448 47z M3205 2131 c-87 -53 -95 -85 -95 -356 0 -253 6 -282 61 -310 70 -37 155 3 196 91 24 53 24 58 21 286 -3 203 -5 236 -21 259 -34 50 -108 64 -162 30z M2514 1890 c-32 -13 -82 -76 -93 -117 -14 -50 -14 -453 0 -490 39 -105 168 -106 236 -1 l28 43 3 226 c4 261 -2 300 -51 329 -33 21 -87 25 -123 10z%22/%3E %3C/g%3E%3C/svg%3E");
+  background: currentColor; width: 26px; height: 24px;
+}
+.footer .nav__logo .mark[data-mark="seven"] { width: 0.9em; height: 0.83em; }

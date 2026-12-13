@@ -1,0 +1,189 @@
+{
+  "title": "Just for me",
+  "track": "me",
+  "summary": "Choose something you could make, explain, or perform today. Practise one small part, compare it with a good reference or your last attempt, then repeat with one specific improvement.",
+  "coaching": [
+    "Translate the goal into something the learner can make, explain or perform in a short session. Decide together what a finished attempt should show.",
+    "Use a reference, a recording the learner reviews, or an earlier attempt to compare one specific feature. Give them one change to try and have them repeat it.",
+    "Vary the next example after the learner can do the basics. Let the learner choose the difficulty, time and next milestone."
+  ],
+  "example": "Help me design a 15-minute practice session where I can see one specific improvement.",
+  "sources": [],
+  "subjects": {
+    "Reading": {
+      "focus": "Comprehension, attention to claims, inference and recall.",
+      "practice": "Read a short section, close it and summarise the main idea and one supporting detail.",
+      "check": "Reopen the text to find one important omission or misinterpretation and make a retrieval question."
+    },
+    "Writing": {
+      "focus": "Purpose, audience, structure, clarity and revision.",
+      "practice": "Draft a short piece, then revise for one goal such as stronger evidence or clearer transitions.",
+      "check": "Read the revised draft aloud and mark the sentence that best serves the purpose."
+    },
+    "Homework": {
+      "focus": "Identify the task, prerequisite and expected output before spending time on details.",
+      "practice": "Try the first meaningful step independently, then target a hint or example at the point where you got stuck.",
+      "check": "Use the assignment criteria to check your own work and redo the first uncertain step after a short gap."
+    },
+    "Personal project": {
+      "focus": "An achievable learning goal, clear success criteria and evidence of applying skills.",
+      "practice": "Write one measurable success criterion, choose what evidence would show it and set a short checkpoint.",
+      "check": "Connect the reflection to actual decisions and the quality of the product or learning."
+    },
+    "Job applications": {
+      "focus": "Role requirements, specific evidence and clear communication of impact.",
+      "practice": "Match one job requirement to a brief example describing what you did and the result.",
+      "check": "Check the example is accurate, concrete and useful to the reader."
+    },
+    "Research": {
+      "focus": "Questions, credible sources, methods and a reproducible record of evidence.",
+      "practice": "Turn a broad question into a bounded one, then record which source answers which part.",
+      "check": "Check whether each source fits the claim and document one alternative interpretation or gap."
+    },
+    "Journaling": {
+      "focus": "Observation, reflection and a concrete next action.",
+      "practice": "Describe one moment using specific details, then write what it showed you and one thing to try next.",
+      "check": "Distinguish observations from interpretations. Revisit the entry to test whether the next action helped."
+    },
+    "Memory and revision": {
+      "focus": "Retrieval, spaced review, feedback and mixing similar tasks.",
+      "practice": "Close your notes and try three prompts from memory. Correct errors and retry a new version later.",
+      "check": "Check whether you can explain the idea and apply it unaided, then schedule the highest-priority miss."
+    },
+    "Coding": {
+      "focus": "Variables, control flow, functions, input and useful tests.",
+      "practice": "Predict the output of a short function, then change one requirement and implement the revised behaviour.",
+      "check": "Test normal, empty and boundary values. Explain which variable changes at each step."
+    },
+    "Python": {
+      "focus": "Types, iteration, data structures, functions, errors and tests.",
+      "practice": "Trace a short function, then build your own version with a boundary test.",
+      "check": "Check mutation, truthiness and exception behaviour against expected output."
+    },
+    "Web development": {
+      "focus": "Document structure, accessibility, layout and client interactions.",
+      "practice": "Build one accessible form or component and test its behaviour with a keyboard and narrow screen.",
+      "check": "Check semantics, focus and error states in addition to the happy path."
+    },
+    "App development": {
+      "focus": "State, navigation, input validation and user-interface feedback.",
+      "practice": "Build one small screen with a complete input, success and error flow.",
+      "check": "Check state after retry or back navigation and assess accessibility with the platform tools."
+    },
+    "Data analysis": {
+      "focus": "Question framing, data quality, summaries, visuals and uncertainty.",
+      "practice": "Create a small analysis from a table and justify the measure and chart used.",
+      "check": "Check missing values, denominators, outliers and whether a different grouping alters the result."
+    },
+    "AI and machine learning": {
+      "focus": "Features, baselines, generalisation, validation and evaluation metrics.",
+      "practice": "Compare a simple baseline with a model on a toy problem, and justify the metric from the cost of errors.",
+      "check": "Check data leakage, train and test splits, class balance and whether the conclusion extends beyond the evaluation data."
+    },
+    "Game development": {
+      "focus": "Rules, game loops, input, state and feedback in an original small prototype.",
+      "practice": "Build one interaction, then watch a player attempt it or record a self-test.",
+      "check": "Check whether inputs and feedback are legible, and test at least one unexpected state."
+    },
+    "Drawing": {
+      "focus": "Observation, proportion, value, mark-making and composition.",
+      "practice": "Draw a still object twice, changing either angle or lighting, and compare the strongest shape and contrast.",
+      "check": "Check negative space, relative measurements and value groups before adding detail."
+    },
+    "Design": {
+      "focus": "User needs, specification, material and process choices, testing and iteration.",
+      "practice": "Write one measurable design requirement, sketch two options and describe how you would test them fairly.",
+      "check": "Compare against the specification and document what evidence justifies a revision."
+    },
+    "Photography": {
+      "focus": "Exposure, framing, light and image selection.",
+      "practice": "Shoot the same subject twice while changing one variable and compare the results.",
+      "check": "Check what changed at the intended focal point and what trade-off appeared elsewhere."
+    },
+    "Video editing": {
+      "focus": "Shot order, continuity, pacing and audio clarity.",
+      "practice": "Re-edit a short sequence with a different rhythm or point of view and compare the effect.",
+      "check": "Check transitions, speech intelligibility and whether the sequence supports the intended message."
+    },
+    "Creative writing": {
+      "focus": "Character, scene, voice, imagery and revision.",
+      "practice": "Rewrite a short scene from a different viewpoint or give its central action a clearer consequence.",
+      "check": "Check which details show character or advance tension, then revise one weak passage."
+    },
+    "Music production": {
+      "focus": "Arrangement, signal flow, balance, dynamics and deliberate listening.",
+      "practice": "Mix a small section two ways with volume matched and compare the role of one element.",
+      "check": "Check clipping, intelligibility and how the balance translates to a second listening setup."
+    },
+    "Piano": {
+      "focus": "Rhythm, fingering, articulation and coordination.",
+      "practice": "Practise a short passage hands separately at a comfortable tempo, then combine and record it.",
+      "check": "Check steady pulse, comfortable movement and whether the target phrase comes through."
+    },
+    "Guitar": {
+      "focus": "Chord changes, fretting, rhythm and articulation.",
+      "practice": "Practise a short transition slowly and listen for rings or dead notes before increasing tempo.",
+      "check": "Check rhythm and clean release. Change one fingering or practice constraint at a time."
+    },
+    "Violin": {
+      "focus": "Intonation, tone, bow use and phrasing.",
+      "practice": "Repeat a short phrase slowly using an audio reference or open strings for comparison.",
+      "check": "Check pitch, bow contact and pulse; give each repeat one specific goal."
+    },
+    "Singing": {
+      "focus": "Pitch, rhythm, diction and phrase shape within comfortable practice.",
+      "practice": "Record one short phrase and compare the pitch and rhythm to a reference, then adjust one choice.",
+      "check": "Listen for clarity and ease. If a phrase causes strain, pause and use teacher guidance."
+    },
+    "Learn {language}": {
+      "focus": "Useful phrases, sound or writing patterns and comprehension in {language} at a chosen level.",
+      "practice": "Learn a short exchange for a real situation. Recall it tomorrow with one changed person, place or request.",
+      "check": "Check whether the intended meaning is clear and compare sound or spelling to a trusted native example."
+    },
+    "Public speaking": {
+      "focus": "Audience, evidence, structure, pace and delivery.",
+      "practice": "Rehearse a one-minute explanation with one concrete example and record the result.",
+      "check": "Check whether a listener could restate the main idea and identify the intended next step."
+    },
+    "Personal finance": {
+      "focus": "Budgeting, fees, compounding, risk and trade-offs in educational examples.",
+      "practice": "Compare two hypothetical budgets or saving scenarios with a small table of assumptions.",
+      "check": "Check timing, units and sensitivity to an assumption. Avoid treating the example as a personal recommendation."
+    },
+    "Marketing": {
+      "focus": "Audience segments, positioning, channels and outcome measurement.",
+      "practice": "Write competing value propositions for two segments and choose a metric to compare them.",
+      "check": "Tie the metric to the objective and distinguish reach, response and conversion."
+    },
+    "Starting a business": {
+      "focus": "Customer problems, demand evidence, costs and small experiments.",
+      "practice": "Write a problem statement and design a low-cost test that could disconfirm it.",
+      "check": "Choose an observable signal and distinguish interest from behaviour or payment."
+    },
+    "Typing": {
+      "focus": "Accurate touch typing, common error patterns and steady rhythm.",
+      "practice": "Type a short passage at a comfortable pace, then practise the three most error-prone combinations.",
+      "check": "Track speed and accuracy separately and compare using passages of similar difficulty."
+    },
+    "Chess": {
+      "focus": "Candidate moves, threats, tactics, position evaluation and review.",
+      "practice": "Pick three candidate moves for a position and calculate the most forcing reply to each.",
+      "check": "Check legality and opponent resources. Explain the decision before consulting an engine."
+    },
+    "Cooking": {
+      "focus": "Recipe reading, measurement, timing and sensory comparison.",
+      "practice": "Compare two versions of a familiar recipe with one changed ingredient ratio or technique within basic food safety.",
+      "check": "Record quantities and timings and connect an observed change to the tested variable."
+    },
+    "Fitness": {
+      "focus": "Skill practice, consistency and reflection on a comfortable personal routine.",
+      "practice": "Use a familiar activity within your usual limits and note one technique or pacing observation.",
+      "check": "Compare like sessions and change one variable at a time. Use qualified guidance for injuries or new strenuous work."
+    },
+    "Meditation": {
+      "focus": "Attention, conditions that support a routine and brief reflective practice.",
+      "practice": "Try a short ordinary attention exercise and note when and how attention shifts.",
+      "check": "Review what helped you return attention and modify one condition next time."
+    }
+  }
+}

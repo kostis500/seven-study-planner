@@ -1,0 +1,115 @@
+{
+  "title": "HSC and VCE subjects",
+  "track": "national",
+  "group": "HSC and VCE subjects",
+  "priority": 109,
+  "match": "\\b(?:hsc(?!\\s*\\(bangladesh\\))|vce)\\b",
+  "summary": "Distinguish NSW HSC and Victorian VCE. Use the current NESA or VCAA subject materials, respectively.",
+  "coaching": [
+    "Distinguish NSW HSC from Victorian VCE. Identify the subject, component and current specification or study design.",
+    "Use a matching official sample or examiner report to work on one reasoning or assessment criterion. Ask for an independent attempt before discussing the report.",
+    "Check one missing feature, then repeat with a similar question from the appropriate system."
+  ],
+  "example": "Help me use a VCE examiner report to repair one mistake and test it again.",
+  "sources": [
+    "https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/examination-specifications-past-examinations-and-external-assessment-reports",
+    "https://www.nsw.gov.au/education-and-training/nesa"
+  ],
+  "subjects": {
+    "Year 12 English Advanced": {
+      "focus": "Reading comprehension, evidence, argument, grammar and clear revision.",
+      "practice": "Write a short response with one claim and one precise quotation or textual detail. Revise one sentence for clarity.",
+      "check": "Check that the evidence supports the claim and that the paragraph explains the connection."
+    },
+    "Year 12 English Standard": {
+      "focus": "Reading comprehension, evidence, argument, grammar and clear revision.",
+      "practice": "Write a short response with one claim and one precise quotation or textual detail. Revise one sentence for clarity.",
+      "check": "Check that the evidence supports the claim and that the paragraph explains the connection."
+    },
+    "Year 12 Mathematics Advanced": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Year 12 Mathematics Extension 1": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Year 12 Mathematics Extension 2": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Year 12 Mathematical Methods": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Year 12 Specialist Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Year 12 General Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Year 12 Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Year 12 Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Year 12 Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Year 12 Psychology": {
+      "focus": "Behaviour, research design, operationalisation and competing explanations.",
+      "practice": "Describe a study and apply one relevant explanation to a new fictional example.",
+      "check": "Identify bias or confounds and distinguish the study's evidence from claims it cannot support."
+    },
+    "Year 12 Modern History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Year 12 Ancient History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Year 12 Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Year 12 Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Year 12 Business Studies": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "Year 12 Legal Studies": {
+      "focus": "Rule, authority, application to facts and counterargument in a stated jurisdiction.",
+      "practice": "Use a fictional problem to identify an issue, state the course rule and compare how two facts affect application.",
+      "check": "Identify missing facts and cite relevant course authority. Keep practice educational."
+    },
+    "Year 12 PDHPE": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "CFA Program",
+  "track": "pro",
+  "summary": "Confirm the level and exam window. Use the current learning outcomes and candidate practice materials. Try a question or case, explain your decision, and check which assumption or calculation changed the result.",
+  "priority": 37,
+  "match": "\\bcfa\\b",
+  "coaching": [
+    "Confirm the level and current exam curriculum. Match a learning outcome and task to the appropriate level and explain any assumptions in the example.",
+    "For quantitative tasks, review method and interpretation. For ethics or portfolio casework, have the student justify the decision with the relevant principle or constraint.",
+    "Use official candidate resources for timed mocks, eligible materials and scoring guidance."
+  ],
+  "example": "Give me a CFA practice case about an ethics decision and ask which principle applies.",
+  "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/mock-exam-and-practice-questions"
+  ],
+  "subjects": {
+    "CFA": {
+      "focus": "Choose the exam level and applicable learning outcomes. Separate quantitative calculation, interpretation and ethics.",
+      "practice": "Work a short fictional valuation or ethics problem and explain why the next-best choice fails.",
+      "check": "Check cash-flow timing, assumptions or the applicable standard. Use the issuer’s rubric for format."
+    }
+  }
+}

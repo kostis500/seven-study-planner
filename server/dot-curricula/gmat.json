@@ -1,0 +1,23 @@
+{
+  "title": "GMAT",
+  "track": "pro",
+  "summary": "Use current GMAT materials and choose Quantitative Reasoning, Verbal Reasoning, or Data Insights. Explain how each piece of evidence affects the answer, then review whether the miss came from setup, interpretation or pacing.",
+  "priority": 33,
+  "match": "\\bgmat\\b",
+  "coaching": [
+    "Choose Quantitative Reasoning, Verbal Reasoning, or Data Insights from current official material. For Data Insights, have the learner work with a compact table or decide if evidence is sufficient.",
+    "Ask the student to explain why an alternative is insufficient or what fact would change the result. Identify whether the miss came from setup, interpretation or timing.",
+    "Use official practice for section conditions and score estimates."
+  ],
+  "example": "Give me a GMAT Data Insights problem about deciding whether two facts are sufficient.",
+  "sources": [
+    "https://www.mba.com/exams/gmat-exam/about/exam-content"
+  ],
+  "subjects": {
+    "GMAT": {
+      "focus": "Quantitative consistency, verbal reasoning and interpretation of information across sources.",
+      "practice": "Use a data or reasoning task and state what information is sufficient for a decision before calculating.",
+      "check": "Check units, wording and whether you used an unstated assumption to eliminate an option."
+    }
+  }
+}

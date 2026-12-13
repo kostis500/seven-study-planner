@@ -1,0 +1,86 @@
+{
+  "title": "PSAT",
+  "track": "us",
+  "priority": 8,
+  "match": "\\bpsat(?:\\b|\\/)",
+  "summary": "Choose PSAT/NMSQT, PSAT 10, or PSAT 8/9 before using Bluebook or the Student Question Bank. Use the matching results to identify one skill to practise next.",
+  "coaching": [
+    "Keep PSAT/NMSQT, PSAT 10 and PSAT 8/9 distinct for practice selection and result interpretation. Match the student’s version in the Question Bank.",
+    "Use one Reading and Writing or Math item at a suitable level. After the attempt, ask the learner to identify the clue, rule or mistake and repeat it with a fresh example.",
+    "Use Bluebook for a fuller check and the student’s report for domains. For scholarship eligibility or qualifying scores, refer to official program information for that administration."
+  ],
+  "example": "Give me one PSAT 8/9 algebra question that I can solve without seeing the answer first.",
+  "sources": [
+    "https://satsuite.collegeboard.org/help-center/how-psat-nmsqt-different-psat-10-and-psat-8-9",
+    "https://satsuite.collegeboard.org/practice/bluebook"
+  ],
+  "subjects": {
+    "PSAT/NMSQT": {
+      "focus": "Reading and Writing and Math practice at the PSAT/NMSQT level.",
+      "practice": "Use one official practice report to choose a domain and solve a closely matched question.",
+      "check": "Explain your reasoning and distinguish the official practice report from estimates or eligibility decisions."
+    },
+    "PSAT 10": {
+      "focus": "Core Reading and Writing and Math skills for the grade-level assessment.",
+      "practice": "Choose a weak domain and compare a worked solution with your independent attempt.",
+      "check": "Check which step caused the miss and retry a new item from that skill."
+    },
+    "PSAT 8/9": {
+      "focus": "Foundational text evidence, conventions, proportional reasoning and algebra at the matching level.",
+      "practice": "Pick one official sample and explain both the correct approach and a tempting mistake.",
+      "check": "Confirm the practice set is for PSAT 8/9 and revise the first place your reasoning diverged."
+    }
+  },
+  "sections": {
+    "Information and ideas": {
+      "focus": "Central ideas, precise inference and evidence from short texts and graphics.",
+      "practice": "State the conclusion in your own words and choose the detail that best supports it.",
+      "check": "Rule out a distractor that is plausible but broader or stronger than the passage supports."
+    },
+    "Craft and structure": {
+      "focus": "Words in context, text function, purpose and relationships between texts.",
+      "practice": "Give a plain-language role for a sentence, then compare it with the role named in each option.",
+      "check": "Check the sentence against what precedes and follows it. A common dictionary meaning may fail in context."
+    },
+    "Expression of ideas": {
+      "focus": "Transitions, rhetorical synthesis and selecting details for a stated goal.",
+      "practice": "Name the relationship between the ideas or the writer’s goal before looking at the options.",
+      "check": "Explain why plausible facts or transitions still fail if they do not serve the requested goal or relationship."
+    },
+    "Standard English conventions": {
+      "focus": "Sentence boundaries, punctuation, agreement and usage.",
+      "practice": "Mark subject and finite verb, then identify independent clauses before choosing punctuation.",
+      "check": "Determine the rule at the blank and read the complete revised sentence for agreement, tense and unintended fragments."
+    },
+    "Algebra": {
+      "focus": "Linear equations, inequalities, systems and the interpretation of linear models.",
+      "practice": "Translate constraints into variables and equations, then explain the meaning of the solution.",
+      "check": "Substitute in the original statements and check what the slope, intercept and units represent."
+    },
+    "Advanced math": {
+      "focus": "Equivalent expressions, nonlinear equations, functions and systems.",
+      "practice": "Choose between factoring, substitution, completing the square or graphing for a nonlinear problem, then justify the choice.",
+      "check": "Verify the permitted domain and substitute candidates into the original problem."
+    },
+    "Problem-solving and data analysis": {
+      "focus": "Ratios, rates, units, percentages, data displays and inference.",
+      "practice": "Build a table or diagram for a percentage or sample question and explain what the comparison uses as its base.",
+      "check": "Inspect the denominator and units. Distinguish percent from percentage points or association from causation."
+    },
+    "Geometry and trigonometry": {
+      "focus": "Figures, measurement, similarity, circles and right-triangle reasoning.",
+      "practice": "Sketch the figure, label given lengths and angles, then justify which relationship gives the unknown.",
+      "check": "Check that you used a stated relationship, the correct angle unit and the correct scale for area or volume."
+    },
+    "Reading and Writing": {
+      "focus": "Passage evidence, rhetorical choices, revision and grammar.",
+      "practice": "Identify the exact task, solve one short official practice item and explain the clue that decides the answer.",
+      "check": "Explain why the nearest distractor fails and log whether your error was evidence, conventions or misreading."
+    },
+    "Math": {
+      "focus": "Algebra, nonlinear functions, data interpretation, geometry and trigonometry.",
+      "practice": "Write the setup before calculating, then compare the result with your estimate or the graph.",
+      "check": "Check domain, units and whether you answered the requested quantity."
+    }
+  }
+}

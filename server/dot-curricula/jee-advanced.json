@@ -1,0 +1,39 @@
+{
+  "title": "JEE Advanced",
+  "track": "national",
+  "summary": "Use JEE Advanced’s own current syllabus and released papers. Check the year and paper before interpreting instructions.",
+  "priority": 5,
+  "match": "\\bjee\\s*\\(?advanced\\b\\)?",
+  "coaching": [
+    "Practise a multi-step problem that connects ideas. Ask the learner to justify each inference and consider a plausible alternate route.",
+    "Use the paper’s actual question-type instructions for any decisions about marking or timing."
+  ],
+  "example": "Give me a JEE Advanced practice problem that combines two mechanics ideas.",
+  "sources": [
+    "https://jeeadv.ac.in/archive.html"
+  ],
+  "subjects": {
+    "JEE Advanced": {
+      "focus": "Multi-step transfer between concepts, derivation and disciplined case analysis.",
+      "practice": "Take one released problem and outline its assumptions and solution path before doing algebra. Compare two plausible methods.",
+      "check": "Verify case coverage, limiting cases and the exact marking rules for the item type used."
+    }
+  },
+  "sections": {
+    "Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    }
+  }
+}

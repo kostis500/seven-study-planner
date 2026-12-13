@@ -1,0 +1,124 @@
+{
+  "title": "Leaving Cert subjects",
+  "track": "national",
+  "group": "Leaving Cert subjects",
+  "priority": 100,
+  "match": "leaving cert",
+  "summary": "Use the Irish State Examinations Commission material for the exact subject and level, including the matching marking scheme.",
+  "coaching": [
+    "Confirm the Irish qualification, exact subject and level. Use the matching official paper and marking scheme.",
+    "For an extended answer, build a response around one criterion or a justified conclusion. For quantitative work, make the steps and interpretation explicit.",
+    "Check the matching session and component before using official timing, criteria or choices."
+  ],
+  "example": "Give me a Leaving Cert Higher Level practice question on a topic I name.",
+  "sources": [
+    "https://www.scoilnet.ie/go-to-post-primary/maths/pdstmaths/student/exams/"
+  ],
+  "subjects": {
+    "Leaving Cert": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Leaving Cert Maths": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Leaving Cert English": {
+      "focus": "Reading comprehension, evidence, argument, grammar and clear revision.",
+      "practice": "Write a short response with one claim and one precise quotation or textual detail. Revise one sentence for clarity.",
+      "check": "Check that the evidence supports the claim and that the paragraph explains the connection."
+    },
+    "Leaving Cert Irish": {
+      "focus": "Gaeilge comprehension, idiomatic connected writing and spoken interaction around familiar themes.",
+      "practice": "Respond to a short prompt in Gaeilge, then strengthen one answer with a relevant example or description.",
+      "check": "Check verb forms, mutations where relevant and whether the response is understood without translation."
+    },
+    "Leaving Cert Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Leaving Cert Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Leaving Cert Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Leaving Cert Agricultural science": {
+      "focus": "Soils, organisms, production systems and evidence from investigations.",
+      "practice": "Interpret a small comparison of plant growth under two conditions and propose one improvement to the investigation.",
+      "check": "Check the fair comparison, environmental conditions and what the sample can establish."
+    },
+    "Leaving Cert Business": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "Leaving Cert Accounting": {
+      "focus": "Transactions, classifications, adjustments and relationships between statements.",
+      "practice": "Post two example transactions, prepare one adjustment and trace it through the relevant statements.",
+      "check": "Check that debits equal credits and explain why timing changes income or cash differently."
+    },
+    "Leaving Cert Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Leaving Cert Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Leaving Cert History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Leaving Cert Home economics": {
+      "focus": "Household resources, nutrition, consumer decisions and practical planning.",
+      "practice": "Compare two household choices against a budget and one stated health or sustainability objective.",
+      "check": "Check quantities, costs and the assumptions that affect the trade-off."
+    },
+    "Leaving Cert French": {
+      "focus": "Sound and spelling patterns, agreement, verbs and register in context.",
+      "practice": "Read a short message and write an appropriately formal or informal reply with one reason for a decision.",
+      "check": "Check agreement and pronoun placement, then read the sentence using an audio reference if useful."
+    },
+    "Leaving Cert German": {
+      "focus": "Case, verb position, word order and meaning in context.",
+      "practice": "Turn two short main clauses into a main clause with a reason or contrast, then use it in a real message.",
+      "check": "Check finite verb position and whether article changes match case and gender."
+    },
+    "Leaving Cert Spanish": {
+      "focus": "Agreement, verb time and aspect, interaction and writing for audience.",
+      "practice": "Retell a short event and then rewrite one sentence to contrast its background with the event itself.",
+      "check": "Check noun and adjective agreement, time reference and whether the verb choice matches the meaning."
+    },
+    "Leaving Cert Art": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    },
+    "Leaving Cert Music": {
+      "focus": "Listening, performance, composition and links between musical choices and effects.",
+      "practice": "Mark a motif or phrase, perform or explain two versions and compare the effect of one change.",
+      "check": "Check rhythm, pitch, dynamics or phrasing against a recording or score. Focus on one change at a time."
+    },
+    "Leaving Cert Physical education": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    },
+    "Leaving Cert Computer science": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    }
+  }
+}

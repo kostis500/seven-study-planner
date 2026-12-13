@@ -1,0 +1,94 @@
+{
+  "title": "Bac, spécialités et épreuves",
+  "track": "national",
+  "group": "Bac, spécialités et épreuves",
+  "priority": 102,
+  "match": "\\bbac\\b|baccalaureat",
+  "summary": "Use the matching Éduscol annales for the voie, spécialité, component and session.",
+  "coaching": [
+    "Identify the voie, spécialité, component and session for the French baccalauréat.",
+    "Use the matching annales to choose analysis, problem solving, structured writing or an oral rehearsal. Coach one rubric-relevant element per attempt.",
+    "Ask the learner to justify a claim or method and redo one step in a new example."
+  ],
+  "example": "Fais-moi travailler une courte justification dans ma spécialité du bac.",
+  "sources": [
+    "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+  ],
+  "subjects": {
+    "French Baccalauréat": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "European Baccalaureate": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    },
+    "Bac Français": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "Bac Philosophie": {
+      "focus": "Argument structure, distinctions, counterexamples and evaluation.",
+      "practice": "Write premises and a conclusion for an assigned argument, then give one objection that targets a premise or inference.",
+      "check": "Distinguish validity or support from truth. Explain whether a revision answers the objection."
+    },
+    "Bac Grand oral": {
+      "focus": "Clear explanation of a prepared question, transitions, justified choices and follow-up reasoning.",
+      "practice": "Rehearse a short answer in French with one example from your subject, then answer a probing follow-up without notes.",
+      "check": "Check clarity for a listener outside the subject and confirm current assessment conditions."
+    },
+    "Bac Mathématiques": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Bac Physique-chimie": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Bac SVT": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Bac NSI": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "Bac SES": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Bac Histoire-géographie, géopolitique et sciences politiques": {
+      "focus": "Political institutions, ideas, participation and comparative reasoning.",
+      "practice": "Compare two institutions on a defined question and use one current or course example for each.",
+      "check": "Tie each example to the question and explain a condition under which the comparison changes."
+    },
+    "Bac Humanités, littérature et philosophie": {
+      "focus": "Interpretation, form, language and comparison across texts.",
+      "practice": "Build an interpretation of a short passage from a pattern of two or three details. Compare how another text handles the idea.",
+      "check": "Explain the relationship between technique and meaning. Test the reading against a detail that complicates it."
+    },
+    "Bac Langues, littératures et cultures étrangères": {
+      "focus": "Vocabulary in context, comprehension, interaction and clear output for a particular purpose.",
+      "practice": "Read a short passage or use class audio, then respond to a specific person with two or three sentences at your level.",
+      "check": "Check you completed the task, selected an appropriate register and corrected one recurring grammar or word-choice error."
+    },
+    "Bac Sciences de l’ingénieur": {
+      "focus": "User needs, specification, material and process choices, testing and iteration.",
+      "practice": "Write one measurable design requirement, sketch two options and describe how you would test them fairly.",
+      "check": "Compare against the specification and document what evidence justifies a revision."
+    },
+    "Bac Arts": {
+      "focus": "Visual intention, composition, material choice, process and critique.",
+      "practice": "Make two small studies with one controlled change, then annotate how it affects the intended result.",
+      "check": "Use visual evidence and specific vocabulary. Identify one change to test next."
+    }
+  }
+}

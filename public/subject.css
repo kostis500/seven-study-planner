@@ -1,0 +1,99 @@
+/* Seven's subject pages: a world for each subject, built out of its topics (worlds.js), standing in the same blue field as the
+   Dot page. subject.js draws it on a canvas; names and buttons are real elements over it. Tokens come from hero.css. */
+
+.sj { --sj-a: #fff; --sj-b: var(--hx-g2); --sj-c: var(--hx-g3); --sj-on: #fff; --sj-soft: #dbe2ff; --sj-dot: #111; --sj-eyes: #fff; }
+[data-theme="dark"] .sj { --sj-a: #e6e5de; --sj-b: #c3c8cc; --sj-c: #93a3b5; --sj-on: #e6e5de; --sj-soft: #c9ccd0; --sj-dot: #131312; --sj-eyes: #e6e5de; }
+
+/* assets/system.css makes every section in main a full screen tall, for the landing page; not this one */
+main.db__main > section.sj.sj { height: auto; min-height: 0; margin: -28px -40px 0 -24px; padding: 0; }
+main.db__main > section.sj.sj[hidden], .sj [hidden] { display: none; }
+/* the subject's name is written on the field, so the page's own title is only read out */
+.db__main:has(> .sj:not([hidden])) > .db__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.db__main:has(> .sj:not([hidden])) > .sj.sj { margin-top: -20px; }
+.sj { container: sj / inline-size; font-family: var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-ink); }
+.sj :is(p, h2, ul) { margin: 0; padding: 0; list-style: none; }
+.sj button { border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sj :focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 0; }
+
+/* ---------------------------------------------------------------- the world */
+.sj__field { position: relative; min-height: 480px; overflow: hidden; color: var(--sj-on); }
+.sj__field canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sj__top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px 48px; padding: 64px 40px 0 24px; pointer-events: none; }
+.sj__top > * { pointer-events: auto; }
+.sj .sj__name { font: 500 clamp(44px, 7cqi, 84px) / .96 var(--font-display); letter-spacing: -.05em; }
+.sj .sj__how { max-width: 80ch; margin-top: 14px; font: 400 17px / 1.45 var(--font-text); color: var(--sj-soft); text-wrap: pretty; }
+.sj__facts { flex: none; display: flex; gap: 32px; padding-top: 6px; }
+.sj__facts a { display: grid; align-content: start; gap: 6px; max-width: 12ch; color: inherit; text-decoration: none; font: 400 15px / 1.3 var(--font-text); }
+.sj__facts b { font: 500 40px / 1 var(--font-display); letter-spacing: -.04em; }
+.sj__facts span { color: var(--sj-soft); }
+.sj .sj__field :focus-visible { outline-color: var(--sj-on); }
+@media (hover: hover) { .sj__facts a:hover span { text-decoration: underline; text-underline-offset: 3px; } }
+
+.sj__scroll { position: absolute; inset: auto 0 0; overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.sj__scroll::-webkit-scrollbar { display: none; }
+.sj__row { box-sizing: content-box; display: flex; margin: 0 auto; padding: 0 32px 14px; }
+.sj__piece { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; min-width: 0; height: calc(var(--up, 260px) + var(--foot, 70px)); margin: 0; padding: calc(var(--up, 260px) + 12px) 3px 0; border: 0; background: none; color: var(--sj-on); font: 400 14px / 1.3 var(--font-text); text-align: center; }
+.sj__label { display: grid; align-content: start; justify-items: center; gap: 2px; padding: 7px 4px 8px; }
+.sj__label b { font-size: 15px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+.sj__label > span { color: var(--sj-soft); }
+.sj__piece[aria-pressed="true"] .sj__label { background: var(--sj-on); color: var(--hx-field-g7); }
+.sj__piece[aria-pressed="true"] .sj__label > span { color: inherit; }
+.sj .sj__piece:focus-visible { outline-offset: -2px; }
+@media (hover: hover) { .sj__piece:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } }
+
+/* ---------------------------------------------------------------- the one you picked, and what's next for it */
+.sj__card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 56px; align-items: start; max-width: 1240px; padding: 28px 40px 0 24px; }
+.sj .sj__topic { font: 500 32px / 1.08 var(--font-display); letter-spacing: -.04em; text-wrap: balance; overflow-wrap: anywhere; }
+.sj .sj__why { max-width: 52ch; margin-top: 10px; font: 400 16px / 1.5 var(--font-text); color: var(--hx-muted); text-wrap: pretty; }
+.sj__do { min-width: 290px; }
+.sj .sj__next { display: flex; flex-wrap: wrap; gap: 0 8px; font: 400 15px / 1.4 var(--font-text); }
+.sj__next span { color: var(--hx-muted); }
+.sj__next b { font-weight: 500; }
+.sj__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.sj__go, .sj__done {
+  height: 48px; margin: 0; padding: 0 20px; border: 1px solid var(--hx-ink); font: 500 15.5px / 1 var(--font-text); white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.sj__go { background: var(--hx-ink); color: var(--hx-on-ink); }
+.sj__done, .sj__go.is-quiet { background: var(--hx-bg); color: var(--hx-ink); }
+@media (hover: hover) {
+  .sj__go:hover { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); }
+  .sj__done:hover, .sj__go.is-quiet:hover { background: var(--hx-g1); border-color: var(--hx-ink); color: var(--hx-ink); }
+}
+.sj__left { margin-left: 6px; font: 400 15px / 1.3 var(--font-text); color: var(--hx-muted); }
+.sj__left:empty { display: none; }
+.sj .sj__note { margin-top: 14px; font: 400 15px / 1.45 var(--font-text); }
+.sj__note button { margin: 0 0 0 6px; padding: 4px 2px; border: 0; background: none; font: 500 15px / 1.2 var(--font-text); color: var(--hx-blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- coming up, and the grades */
+.sj__two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; padding: 44px 40px 0 24px; max-width: 1240px; }
+.sj .sj__two h2 { padding-bottom: 10px; border-bottom: 1px solid var(--hx-line); font: 500 15px / 1.4 var(--font-text); letter-spacing: 0; }
+.sj__two li { display: grid; align-items: baseline; column-gap: 12px; padding-block: 11px; border-bottom: 1px solid var(--hx-line); font: 400 15px / 1.4 var(--font-text); }
+.sj__two li span { color: var(--hx-muted); }
+.sj__soon li { grid-template-columns: 13px minmax(0, 1fr) auto; }
+.sj__soon i { width: 13px; height: 13px; align-self: center; background: var(--hx-blue); }
+.sj__soon .is-test i { background: var(--hx-ink); }
+.sj__soon b { font-weight: 500; overflow-wrap: anywhere; }
+.sj .sj__two p { margin-top: 12px; font: 400 14.5px / 1.45 var(--font-text); color: var(--hx-muted); }
+.sj__grades li { grid-template-columns: 24px minmax(0, 1fr) auto; }
+.sj__grades.is-wide li { grid-template-columns: 58px minmax(0, 1fr) auto; }
+.sj__grades b { font: 500 22px / 1 var(--font-display); color: var(--hx-blue); }
+.sj__what { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.sj__two .sj__what span:first-child { color: var(--hx-ink); }
+.sj__what span + span, .sj__day { font-size: 14px; }
+
+/* ---------------------------------------------------------------- less room: the world runs off the side and scrolls */
+@container sj (max-width: 720px) {
+  .sj__top { flex-direction: column; padding: 52px 16px 0; }
+  .sj .sj__how { font-size: 16px; }
+  .sj__facts { gap: 28px; padding: 0; }
+  .sj__facts a { max-width: none; grid-template-columns: auto auto; align-items: baseline; gap: 8px; }
+  .sj__facts b { font-size: 24px; }
+  .sj__card { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 0; }
+  .sj .sj__topic { font-size: 28px; }
+  .sj__do { min-width: 0; }
+  .sj__two { grid-template-columns: minmax(0, 1fr); padding: 40px 16px 0; }
+}
+@media (max-width: 899px) { main.db__main > section.sj.sj, .db__main:has(> .sj:not([hidden])) > .sj.sj { margin: -16px -16px 0; } }
+@media (prefers-reduced-motion: reduce) { .sj button { transition: none; } }
+@media (forced-colors: active) { .sj__soon i, .sj__field { forced-color-adjust: none; } }

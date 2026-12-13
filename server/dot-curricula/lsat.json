@@ -1,0 +1,23 @@
+{
+  "title": "LSAT",
+  "track": "pro",
+  "summary": "Use current LawHub material. Practise Logical Reasoning or Reading Comprehension by identifying the conclusion or locating exact passage evidence. Treat Argumentative Writing as a separate task and verify its current directions.",
+  "priority": 34,
+  "match": "\\blsat\\b",
+  "coaching": [
+    "Check the current administration and use LawHub materials for exact format. Practise argument structure, question stems, and passage-based reasoning.",
+    "Ask the student to locate the conclusion or evidence and explain why a close distractor is unsupported. In writing, compare positions and justify a choice using the supplied evidence.",
+    "Separate Argumentative Writing from the scored multiple-choice practice. For official timing or transition rules, use current LSAC guidance."
+  ],
+  "example": "Give me an original Logical Reasoning question and let me rule out a close distractor.",
+  "sources": [
+    "https://www.lsac.org/lsat/prepare"
+  ],
+  "subjects": {
+    "LSAT": {
+      "focus": "Conclusions, assumptions, argument roles and precise passage evidence.",
+      "practice": "Identify the conclusion of an official-sample argument and explain why one answer helps or fails to address the task.",
+      "check": "Track scope changes, quantifiers and whether the answer needs to be true or merely supported."
+    }
+  }
+}

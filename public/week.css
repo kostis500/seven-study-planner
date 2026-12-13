@@ -1,0 +1,168 @@
+/* Seven's week: "Your week, built from your grades"
+   The same system as the hero (hero.css holds the tokens): white ground, hairline frame, the seven
+   grade blues. Left, each subject's average as seven squares, the empty ones its distance from a 7.
+   Right, the week those distances become: every session a strip of seven squares, five minutes a
+   square, shaded by the subject's grade. week.js picks out one subject's sessions. */
+
+.wk { overflow: clip; background: var(--hx-bg); }
+
+/* the subject tones: each subject wears the blue of its rounded average */
+.wk [data-s="gr"] { --t: var(--hx-g3); }
+.wk [data-s="ma"], .wk [data-s="cs"], .wk [data-s="ph"] { --t: var(--hx-g4); }
+.wk [data-s="bm"], .wk [data-s="en"] { --t: var(--hx-g5); }
+
+/* the frame carries on from the hero: the two column hairlines, full height */
+main > section.wk > .wrap.wk__wrap::before {
+  content: ""; position: absolute; inset: -100vh -1px; pointer-events: none;
+  border-inline: 1px solid var(--hx-line);
+}
+
+/* ---------------------------------------------------------------- the words */
+.wk__head {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  align-items: end;
+  padding-inline: 16px;
+}
+.wk__title {
+  grid-column: 1 / span 7; margin: 0; max-width: 13ch;
+  font: 500 clamp(36px, 4.2vw, 60px) / .98 var(--font-display);
+  letter-spacing: -.045em; color: var(--hx-ink); text-wrap: balance;
+}
+.wk__aside { grid-column: 9 / -1; }
+.wk__lead {
+  margin: 0 0 18px; max-width: 42ch;
+  font: 400 16px / 1.5 var(--font-text); color: var(--hx-muted); text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- the board */
+main > section.wk > .wrap > .wk__board {
+  flex: 1 0 auto;                 /* fills what the screen leaves, never less than its rows */
+  position: relative;
+  margin-top: clamp(28px, 4.4vh, 48px);
+  display: grid; grid-template-columns: minmax(248px, 3fr) minmax(0, 9fr);
+}
+/* the rules across the page at the board's top and foot, crossed at the column edges */
+.wk__board::before, .wk__board::after {
+  content: ""; position: absolute; left: -100vw; right: -100vw; height: 1px;
+  background: var(--hx-line); pointer-events: none;
+}
+.wk__board::before { top: -1px; }
+.wk__board::after { bottom: 0; }
+.wk__board > .hx__plus.wk__foot { top: auto; bottom: -5px; }
+
+.wk__cap {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: 44px; margin: 0; padding-inline: 16px;
+  border-bottom: 1px solid var(--hx-line);
+  font: 400 13px / 1 var(--font-text); color: var(--hx-muted); white-space: nowrap;
+}
+
+/* the subjects */
+.wk__rail { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--hx-line); }
+.wk__subjects { list-style: none; margin: 0; padding: 0; }
+.wk__subj {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; row-gap: 2px;
+  align-items: center; width: 100%; padding: 11px 16px;
+  border: 0; border-bottom: 1px solid var(--hx-line); background: transparent;
+  font: inherit; color: var(--hx-ink); text-align: left; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.wk__subj > .wk__meter { grid-row: span 2; }
+.wk__subj > b { font: 500 14px / 1.3 var(--font-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk__avg { font: 500 13px / 1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.wk__n { grid-column: 2 / -1; font: 400 12.5px / 1.3 var(--font-text); color: var(--hx-muted); }
+.wk__subj:hover, .wk__subj.is-lit { background: var(--hx-g1); }
+.wk__subj[aria-pressed="true"] { background: var(--hx-g1); box-shadow: inset 2px 0 0 var(--hx-blue); }
+.wk__subj:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: -2px; }
+
+/* an average as seven squares: filled in the subject's blue, the empty ones its distance from a 7 */
+.wk__meter { display: grid; grid-template-columns: repeat(7, 10px); gap: 2px; }
+.wk__meter i { height: 10px; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #cdd2df); }
+.wk__meter i.on { background: linear-gradient(90deg, var(--t) var(--p, 100%), transparent 0); box-shadow: none; }
+.wk__meter i.on[style] { box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #cdd2df); }
+
+.wk__legend {
+  list-style: none; margin: auto 0 0; padding: 20px 16px 18px;
+  display: grid; gap: 10px;
+  font: 400 12.5px / 1.35 var(--font-text); color: var(--hx-muted);
+}
+.wk__legend li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: start; }
+.wk__legend li:first-child { --t: var(--hx-g4); }
+.wk__legend .wk__strip { margin-top: 3px; }
+
+/* a session: seven squares, five minutes each */
+.wk__strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 96px; }
+.wk__strip i { aspect-ratio: 1; background: var(--t, var(--hx-g4)); }
+.is-event > .wk__strip i { background: transparent; box-shadow: inset 0 0 0 1px var(--hx-cell-edge, #c3c9d6); }
+.is-test > .wk__strip i { background: var(--hx-ink); }
+
+/* the week */
+.wk__plan { display: flex; flex-direction: column; min-width: 0; }
+.wk__days {
+  flex: 1 0 auto; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.wk__day { min-width: 0; }
+.wk__day + .wk__day { border-left: 1px solid var(--hx-line); }
+.wk__day.is-today { background: linear-gradient(var(--hx-g1), var(--hx-bg) 85%); }
+.wk__day-h {
+  display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 14px 12px 10px;
+  font: 400 13px / 1 var(--font-text); color: var(--hx-muted); white-space: nowrap;
+}
+.wk__day-h b { font: 500 20px / 1 var(--font-display); letter-spacing: -.02em; color: var(--hx-ink); }
+.wk__day-h em { margin-left: auto; font: 500 12px / 1 var(--font-text); font-style: normal; color: var(--hx-blue); }
+.wk__day-h em::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; background: var(--hx-blue); vertical-align: 1px; }
+.is-today .wk__day-h b { color: var(--hx-blue); }
+.wk__day > ul { list-style: none; margin: 0; padding: 0 6px 12px; display: grid; gap: 2px; }
+
+.wk__s {
+  display: grid; gap: 3px; padding: 8px 6px 9px;
+  transition: opacity .2s ease;
+}
+.wk__s > b {
+  font: 500 12.5px / 1.3 var(--font-text); color: var(--hx-ink); margin-top: 4px;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.wk__s > span:not(.wk__strip) { font: 400 11.5px / 1.3 var(--font-text); color: var(--hx-muted); }
+.wk__s.is-event > b { font-weight: 400; color: var(--hx-muted); }
+.wk__s.is-done { opacity: .42; }
+.wk__s.is-done > b { text-decoration: line-through; text-decoration-thickness: 1px; }
+.wk__s.is-off { opacity: .12; }
+
+/* ---------------------------------------------------------------- smaller screens */
+/* under 1280 the subjects become a band over the week, so the seven days keep the full width */
+@media (max-width: 1279px) {
+  main > section.wk > .wrap > .wk__board { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .wk__rail { border-right: 0; border-bottom: 1px solid var(--hx-line); }
+  .wk__subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wk__subjects li:not(:nth-child(3n)) { border-right: 1px solid var(--hx-line); }
+  .wk__legend { margin-top: 0; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 32px; padding-block: 14px; }
+  .wk__legend li { grid-template-columns: 54px auto; align-items: center; }
+  .wk__legend .wk__strip { margin-top: 0; }
+  .wk__day-h em { display: none; }
+  /* the week scrolls sideways once a day would be narrower than its titles */
+  .wk__days { grid-template-columns: repeat(7, minmax(120px, 1fr)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+  .wk__day { scroll-snap-align: start; }
+}
+@media (max-width: 1023px) {
+  .wk__head { row-gap: 18px; }
+  .wk__title, .wk__aside { grid-column: 1 / -1; }
+  .wk__subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk__subjects li:not(:nth-child(3n)) { border-right: 0; }
+  .wk__subjects li:nth-child(odd) { border-right: 1px solid var(--hx-line); }
+  .wk__legend { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .wk__head { padding-inline: 0; }
+  .wk__title { font-size: clamp(34px, 9.6vw, 42px); }
+  .wk__lead { font-size: 15px; }
+  .wk__subjects { grid-template-columns: minmax(0, 1fr); }
+  .wk__subjects li:nth-child(odd) { border-right: 0; }
+  .wk__subj { padding-block: 9px; }
+  .wk__days { grid-template-columns: repeat(7, minmax(44%, 1fr)); }
+  .wk__cap > span:last-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk__subj, .wk__s { transition: none; }
+}

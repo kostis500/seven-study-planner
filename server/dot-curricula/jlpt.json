@@ -1,0 +1,23 @@
+{
+  "title": "JLPT",
+  "track": "lang",
+  "summary": "Choose N5 through N1 and use a matching sample. Practise vocabulary or grammar in context, reading, or listening. Revisit misses and try another receptive task at that level.",
+  "priority": 30,
+  "match": "\\bjlpt\\b",
+  "coaching": [
+    "Confirm the target N-level and choose vocabulary, grammar, reading or listening as appropriate. Use official samples to calibrate difficulty.",
+    "Use a short receptive task with context. Ask the learner to explain the clue for their answer or why nearby vocabulary or grammar options fail.",
+    "Keep extra conversation drills separate from the scored JLPT activities. Use official audio for listening and revisit missed forms later in a different sentence."
+  ],
+  "example": "Give me an original JLPT N4 grammar-in-context question and wait for my answer.",
+  "sources": [
+    "https://www.jlpt.jp/e/samples/forlearners.html"
+  ],
+  "subjects": {
+    "JLPT": {
+      "focus": "Vocabulary, kanji and grammar in context, plus reading and listening at your N-level.",
+      "practice": "Try an official short sample. Explain which expression or cue fixes the meaning, then retrieve it in a new sentence.",
+      "check": "Check whether the difficulty was character recognition, grammar or comprehension. Use official audio for listening."
+    }
+  }
+}

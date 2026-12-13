@@ -1,0 +1,22 @@
+{
+  "title": "CISCE ISC",
+  "track": "national",
+  "summary": "Use the CISCE ISC Class XII subject syllabus and current specimen. Confirm the component when there is practical or project work.",
+  "priority": 5,
+  "match": "\\b(?:cisce|isc)\\b",
+  "coaching": [
+    "Practise a task that matches the actual subject and have the student show the reasoning or evidence used.",
+    "Check the matching marking guidance and choose one weakness for a fresh attempt."
+  ],
+  "example": "Give me an ISC Class XII maths question that checks my method and explanation.",
+  "sources": [
+    "https://cisce.org/"
+  ],
+  "subjects": {
+    "ISC": {
+      "focus": "Use the exact qualification, local syllabus, class year and a specific subject. Separate recall, source analysis, problem-solving and extended response as appropriate.",
+      "practice": "Choose one officially released task from the relevant subject and level, annotate its command word, then write or solve a comparable fresh item.",
+      "check": "Use the matching rubric or solution to identify the first gap. Check mode, permitted tools and qualification level before repeating under time."
+    }
+  }
+}

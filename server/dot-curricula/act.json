@@ -1,0 +1,50 @@
+{
+  "title": "ACT",
+  "track": "us",
+  "summary": "Check which ACT sections apply to your administration before planning a mock. Choose English, Math, Reading or an applicable optional section, then review the reasoning for each missed item.",
+  "priority": 24,
+  "match": "\\bact\\b",
+  "coaching": [
+    "Use the current materials for the student’s administration. Confirm the relevant sections and mode before proposing a timed exercise.",
+    "For English, ask which edit makes the sentence both correct and appropriate. For Reading, locate passage evidence. For Math, identify the setup. For an applicable Science task, interpret a figure or compare results.",
+    "Sort mistakes into skill gaps and pacing issues. Start with one untimed question and use official practice for a timed baseline."
+  ],
+  "example": "Give me an ACT English sentence-level edit and ask why the best option is clearer.",
+  "sources": [
+    "https://www.act.org/content/act/en/products-and-services/the-act-educator/the-act-test/enhancements-k12/faqs.html"
+  ],
+  "subjects": {
+    "ACT": {
+      "focus": "English revision, math workflows and passage evidence. Check optional section selections for your sitting.",
+      "practice": "Try a short official set by section, identify which item type consumes time and practise it again untimed.",
+      "check": "Separate pace, reading and reasoning errors. Check the current form before comparing timings."
+    }
+  },
+  "sections": {
+    "English": {
+      "focus": "Language choices, purpose, audience and writing under constraints.",
+      "practice": "Compare how two short texts address their audiences, then rewrite one passage in a clearly different register.",
+      "check": "Name a feature, quote it accurately and explain its effect in context. Keep analysis separate from summary."
+    },
+    "Math": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Reading": {
+      "focus": "Comprehension, attention to claims, inference and recall.",
+      "practice": "Read a short section, close it and summarise the main idea and one supporting detail.",
+      "check": "Reopen the text to find one important omission or misinterpretation and make a retrieval question."
+    },
+    "Science": {
+      "focus": "Observation, measurement and testable explanations across living systems, matter and forces.",
+      "practice": "Predict an outcome for one variable, then sketch how you would measure it in a classroom investigation.",
+      "check": "Identify the variable changed, the one measured and a fair comparison. Explain uncertainty in your readings."
+    },
+    "Writing": {
+      "focus": "Researchable claims, paragraph logic, evidence and citation.",
+      "practice": "Outline a paragraph from one claim, one source and an explanation of how it supports the claim.",
+      "check": "Check citation conventions and which statements are your interpretation or a source's argument."
+    }
+  }
+}

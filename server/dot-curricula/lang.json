@@ -1,0 +1,136 @@
+{
+  "title": "Language exams",
+  "track": "lang",
+  "summary": "Choose the exam, version, level and skill. Use the provider’s sample task, answer in the target language at your level, and revise one thing using the matching criteria. Check which skills your exam actually includes.",
+  "coaching": [
+    "Identify the provider, credential, level, audience version and skill. Keep activity in the target language at the right level and work on one task at a time.",
+    "For reading, show the location of evidence after an attempt. For writing, comment on task fulfilment and one language or organization issue. For speaking, use a short role prompt or review a transcript.",
+    "Use official recordings for realistic listening practice. Text feedback can address a transcript or speaking plan, and pronunciation feedback requires audio evidence."
+  ],
+  "example": "Give me a level-appropriate role-play and correct one language issue after I answer.",
+  "sources": [
+    "https://www.coe.int/en/web/common-european-framework-reference-languages"
+  ],
+  "subjects": {
+    "TOEIC": {
+      "focus": "Workplace communication, main ideas, details and purposeful written or spoken responses in the selected product.",
+      "practice": "Read or listen to a short workplace message and identify the action, deadline and implied request.",
+      "check": "Locate the clue for each answer and confirm which TOEIC product you are preparing for."
+    },
+    "Duolingo English Test": {
+      "focus": "English comprehension and production across the current official task types.",
+      "practice": "Use the official practice experience, then review one answer to see where meaning, detail or accuracy broke down.",
+      "check": "Use current samples for timing and format. Keep a log by task and error type."
+    },
+    "PTE Academic": {
+      "focus": "Current item types, academic comprehension and connected, intelligible output.",
+      "practice": "Try one official sample and revise your response for meaning, structure or pronunciation using the relevant criteria.",
+      "check": "Check which skills the task draws on and compare against the official practice format."
+    },
+    "Michigan ECCE": {
+      "focus": "Level-specific reading or listening evidence and clear writing or speaking for the target exam.",
+      "practice": "Choose ECCE or ECPE, work through an official sample and identify one reusable improvement.",
+      "check": "Use the matching official level and scoring guide and avoid drawing level conclusions from one exercise."
+    },
+    "Michigan ECPE": {
+      "focus": "Level-specific reading or listening evidence and clear writing or speaking for the target exam.",
+      "practice": "Choose ECCE or ECPE, work through an official sample and identify one reusable improvement.",
+      "check": "Use the matching official level and scoring guide and avoid drawing level conclusions from one exercise."
+    },
+    "TCF": {
+      "focus": "French comprehension and communication matched to the specific version required for your purpose.",
+      "practice": "Choose the required version and use an official task to practise identifying a speaker's goal or communicating a request.",
+      "check": "Check task type, audience and time only against that version. Track one recurring accuracy issue."
+    },
+    "TEF": {
+      "focus": "French comprehension and communication matched to the specific version required for your purpose.",
+      "practice": "Choose the required version and use an official task to practise identifying a speaker's goal or communicating a request.",
+      "check": "Check task type, audience and time only against that version. Track one recurring accuracy issue."
+    },
+    "Goethe-Zertifikat": {
+      "focus": "German comprehension, word order, register and task completion at the required level.",
+      "practice": "Try a level-matched official sample and revise a response so its structure and purpose are clear.",
+      "check": "Check which exam and version applies, then compare task coverage and recurring syntax errors."
+    },
+    "TestDaF": {
+      "focus": "Academic German comprehension and responses built around ideas, evidence and a clear line of reasoning.",
+      "practice": "Practise with an official sample and turn the main points of a short academic source into a structured response.",
+      "check": "Check what the task asks you to reuse from the source and verify the administration format."
+    },
+    "DSH": {
+      "focus": "Academic German comprehension, source-based writing and language structures for the administering institution.",
+      "practice": "Select a university sample, map the key ideas of a short source and respond in the required format.",
+      "check": "Verify local task and scoring guidance before comparing practice results."
+    },
+    "telc Deutsch": {
+      "focus": "German comprehension, word order, register and task completion at the required level.",
+      "practice": "Try a level-matched official sample and revise a response so its structure and purpose are clear.",
+      "check": "Check which exam and version applies, then compare task coverage and recurring syntax errors."
+    },
+    "DELE": {
+      "focus": "Spanish comprehension, interaction and written or oral production at the selected level.",
+      "practice": "Use a level-matched official task and rewrite the response for an appropriate audience.",
+      "check": "Check task completion and register, then revise one tense or agreement pattern."
+    },
+    "SIELE": {
+      "focus": "Spanish communication skills in the selected SIELE modality or module.",
+      "practice": "Use one official exercise in the intended module, then explain one reading inference or improve one production response.",
+      "check": "Check the modality and scoring expectations and keep notes by skill."
+    },
+    "CILS": {
+      "focus": "Italian comprehension and communication at the chosen certification level.",
+      "practice": "Use an official sample for the chosen issuer and level, then revise a short response for audience and purpose.",
+      "check": "Check text type, agreement and pronoun use against that issuer's guidance."
+    },
+    "CELI": {
+      "focus": "Italian comprehension and communication at the chosen certification level.",
+      "practice": "Use an official sample for the chosen issuer and level, then revise a short response for audience and purpose.",
+      "check": "Check text type, agreement and pronoun use against that issuer's guidance."
+    },
+    "CELPE-Bras": {
+      "focus": "Portuguese language variety, communicative context and task completion at the required level.",
+      "practice": "Choose an official sample for the right exam and rewrite a short answer using the intended register.",
+      "check": "Check the variety, target audience and source details. Compare against the issuer's own task criteria."
+    },
+    "CAPLE": {
+      "focus": "Portuguese language variety, communicative context and task completion at the required level.",
+      "practice": "Choose an official sample for the right exam and rewrite a short answer using the intended register.",
+      "check": "Check the variety, target audience and source details. Compare against the issuer's own task criteria."
+    },
+    "HSK": {
+      "focus": "Level-specific reading or listening, word combinations and characters in context.",
+      "practice": "Use a sample for the required level and version, then reconstruct a key phrase from meaning or sound.",
+      "check": "Check the exam's script expectations and distinguish recognition, reading and production."
+    },
+    "TOCFL": {
+      "focus": "Level-specific reading or listening, word combinations and characters in context.",
+      "practice": "Use a sample for the required level and version, then reconstruct a key phrase from meaning or sound.",
+      "check": "Check the exam's script expectations and distinguish recognition, reading and production."
+    },
+    "TOPIK": {
+      "focus": "Korean comprehension, vocabulary and sentence patterns, with productive tasks matched to the chosen level.",
+      "practice": "Practise one official task and underline the wording that gives the relevant clue or supports your answer.",
+      "check": "Check whether the level and format call for written production. Review register and sentence cohesion."
+    },
+    "TORFL": {
+      "focus": "The tested language, level, certification task and audience-appropriate communication.",
+      "practice": "Find one official sample for your level and review a specific comprehension or production skill.",
+      "check": "Check the tested task and scoring criteria with the issuer, then practise a comparable fresh response."
+    },
+    "TÖMER": {
+      "focus": "The tested language, level, certification task and audience-appropriate communication.",
+      "practice": "Find one official sample for your level and review a specific comprehension or production skill.",
+      "check": "Check the tested task and scoring criteria with the issuer, then practise a comparable fresh response."
+    },
+    "NT2": {
+      "focus": "The tested language, level, certification task and audience-appropriate communication.",
+      "practice": "Find one official sample for your level and review a specific comprehension or production skill.",
+      "check": "Check the tested task and scoring criteria with the issuer, then practise a comparable fresh response."
+    },
+    "Swedex": {
+      "focus": "The tested language, level, certification task and audience-appropriate communication.",
+      "practice": "Find one official sample for your level and review a specific comprehension or production skill.",
+      "check": "Check the tested task and scoring criteria with the issuer, then practise a comparable fresh response."
+    }
+  }
+}

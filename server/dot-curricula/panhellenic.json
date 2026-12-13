@@ -1,0 +1,34 @@
+{
+  "title": "Πανελλαδικές",
+  "track": "national",
+  "summary": "Start by choosing ΓΕΛ, ΕΠΑΛ, or the special assessment you are preparing for. Match the year and subject in the Ministry’s official syllabus before choosing a released question.",
+  "priority": 13,
+  "match": "πανελλ|panhellenic|panellad|panellin",
+  "summaryEl": "Διάλεξε ΓΕΛ, ΕΠΑΛ ή ειδικό μάθημα. Χρησιμοποίησε την επίσημη ύλη για τη δική σου χρονιά και το μάθημά σου πριν διαλέξεις θέμα εξάσκησης.",
+  "coaching": [
+    "Establish whether the student means ΓΕΛ, ΕΠΑΛ, or a special subject. If only a general drill is requested, ask which subject or offer one short original task based on the named skill.",
+    "Use the Ministry’s εξεταστέα ύλη to plan coverage and the matching released materials to calibrate difficulty. Organize prep by confirmed topic and prioritize observed errors.",
+    "After a worked attempt, compare it with a source or teacher rubric and redo one part under light time pressure only if useful."
+  ],
+  "example": "Βοήθησέ με να οργανώσω επανάληψη για Πανελλαδικές με βάση την ύλη του μαθήματός μου.",
+  "sources": [
+    "https://www.minedu.gov.gr/panelladikes-eksetaseis-pistopoiitika/anakoinwseis-ell-ex?id=2072&view=category"
+  ],
+  "sections": {
+    "ΓΕΛ": {
+      "focus": "Ύλη, μάθημα και Ομάδα Προσανατολισμού στη σωστή χρονιά.",
+      "practice": "Επίλεξε μια υποερώτηση από επίσημο θέμα ΓΕΛ, γράψε τη μέθοδο ή το βασικό τεκμήριο και λύσε μια παραλλαγή.",
+      "check": "Βρες το πρώτο σημείο όπου χάθηκε η αιτιολόγηση και δούλεψέ το σε άλλη άσκηση."
+    },
+    "ΕΠΑΛ": {
+      "focus": "Τα κοινά μαθήματα και η συγκεκριμένη ειδικότητα με την επίσημη ύλη.",
+      "practice": "Δούλεψε μία σχολική εφαρμογή με αιτιολόγηση βήμα προς βήμα.",
+      "check": "Έλεγξε τη ζητούμενη ορολογία, τα δεδομένα και αν η απάντηση καλύπτει όλα τα μέρη."
+    },
+    "Ειδικά μαθήματα": {
+      "focus": "Το συγκεκριμένο ειδικό μάθημα, όπως γλώσσα, σχέδιο ή μουσική, με τις ισχύουσες οδηγίες.",
+      "practice": "Κάνε μία σύντομη δοκιμή στην αντίστοιχη δεξιότητα και σημείωσε ένα σημείο για επανάληψη.",
+      "check": "Χρησιμοποίησε το σχετικό επίσημο θέμα ή κριτήριο για σύγκριση."
+    }
+  }
+}

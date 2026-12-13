@@ -1,0 +1,95 @@
+{
+  "title": "CBSE and ISC, Class 12",
+  "track": "national",
+  "group": "CBSE and ISC, Class 12",
+  "priority": 105,
+  "match": "\\bcbse\\b|\\bisc class\\b",
+  "summary": "Distinguish CBSE from CISCE/ISC. Use the current board’s Class 12 subject syllabus, sample and marks scheme where provided.",
+  "coaching": [
+    "Distinguish CBSE from CISCE/ISC, and confirm Class 12 subject and current session. Use the matching syllabus and sample.",
+    "For problem solving, show assumptions, steps and units. For essays or sources, match response structure to the task. For practical work, ask the learner to interpret their own observations.",
+    "Use the matching marking guidance to isolate one missed skill, and rerun it with a fresh context."
+  ],
+  "example": "Give me one CBSE Class 12 style question on my current unit and check my working.",
+  "sources": [
+    "https://cbseacademic.nic.in/",
+    "https://cisce.org/"
+  ],
+  "subjects": {
+    "Class 12 Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Class 12 Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Class 12 Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    },
+    "Class 12 Biology": {
+      "focus": "Structure and function, mechanisms, inheritance and evidence at different scales.",
+      "practice": "Predict a change when one variable is altered and explain the result with a short causal chain or annotated diagram.",
+      "check": "Check whether the explanation identifies the process at the correct scale and uses the data provided."
+    },
+    "Class 12 English": {
+      "focus": "Reading comprehension, evidence, argument, grammar and clear revision.",
+      "practice": "Write a short response with one claim and one precise quotation or textual detail. Revise one sentence for clarity.",
+      "check": "Check that the evidence supports the claim and that the paragraph explains the connection."
+    },
+    "Class 12 Hindi": {
+      "focus": "Vocabulary in context, comprehension, interaction and clear output for a particular purpose.",
+      "practice": "Read a short passage or use class audio, then respond to a specific person with two or three sentences at your level.",
+      "check": "Check you completed the task, selected an appropriate register and corrected one recurring grammar or word-choice error."
+    },
+    "Class 12 Accountancy": {
+      "focus": "Transactions, classifications, adjustments and relationships between statements.",
+      "practice": "Post two example transactions, prepare one adjustment and trace it through the relevant statements.",
+      "check": "Check that debits equal credits and explain why timing changes income or cash differently."
+    },
+    "Class 12 Business studies": {
+      "focus": "Operations, finance, marketing, objectives and decisions under constraints.",
+      "practice": "Compare two choices for a fictional firm using a numerical fact and one qualitative factor from the case.",
+      "check": "Connect the recommendation to the firm's objective, include a trade-off and state what would change your answer."
+    },
+    "Class 12 Economics": {
+      "focus": "Scarcity, incentives, graphical models and interpretation in context.",
+      "practice": "Draw a labelled graph for a scenario, predict the change, then justify the direction from the assumptions.",
+      "check": "Distinguish a movement along a curve from a shift and state what stayed fixed."
+    },
+    "Class 12 Computer science": {
+      "focus": "Decomposition, data representation, algorithms, invariants and test design.",
+      "practice": "Trace an algorithm on a normal input and an edge case, then implement or revise one small function.",
+      "check": "Predict results before running it. Check boundary conditions, index changes and whether tests exercise distinct behaviour."
+    },
+    "Class 12 History": {
+      "focus": "Chronology, causation, continuity and evidence from sources.",
+      "practice": "Outline a claim about a turning point, then corroborate or qualify it with two different sources.",
+      "check": "Identify what each source supports and connect the evidence back to the exact claim."
+    },
+    "Class 12 Geography": {
+      "focus": "Spatial patterns, scale, processes, case evidence and map interpretation.",
+      "practice": "Read a map or graph, describe its pattern and explain a mechanism using a named example.",
+      "check": "Check scale, direction, units and exceptions. Use evidence from the source when asked."
+    },
+    "Class 12 Political science": {
+      "focus": "Institutions, political behaviour, concepts and evidence from comparison.",
+      "practice": "Define a political concept, choose two cases and apply the same comparison criterion to both.",
+      "check": "Check measurement, alternative explanations and whether the cases support the generalisation."
+    },
+    "Class 12 Psychology": {
+      "focus": "Behaviour, research design, operationalisation and competing explanations.",
+      "practice": "Describe a study and apply one relevant explanation to a new fictional example.",
+      "check": "Identify bias or confounds and distinguish the study's evidence from claims it cannot support."
+    },
+    "Class 12 Physical education": {
+      "focus": "Movement analysis, training principles, performance and reflection.",
+      "practice": "Analyse a teacher-approved exercise or clip and set one process goal with a measurable observation for the next practice.",
+      "check": "Check technique against the course criteria and compare like conditions when reviewing progress."
+    }
+  }
+}

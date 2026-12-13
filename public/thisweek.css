@@ -1,0 +1,187 @@
+/* Seven's week: seven strips of five-minute squares, one for each day. thisweek.js measures the strips here and
+   draws the squares on the canvas; --p is the size of a square with its gap. Tokens come from hero.css. */
+
+/* assets/system.css makes every section in main a full screen tall, for the landing page; not this one */
+main.db__main > section.tw.tw { height: auto; min-height: 0; padding: 0; }
+main.db__main > section.tw.tw[hidden], .tw [hidden] { display: none; }
+.tw { position: relative; max-width: 1280px; font-family: var(--font-text); color: var(--hx-ink); }
+.tw :is(p, h2, h3, ol, ul) { margin: 0; padding: 0; list-style: none; }
+.tw :is(h2, h3) { letter-spacing: 0; }
+.tw :is(a, button) { -webkit-tap-highlight-color: transparent; }
+.tw :focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 0; }
+.tw .tw__date { padding-top: 6px; font: 400 15px / 1.45 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-muted); }
+
+/* ---------------------------------------------------------------- how it's arranged, and what needs a place */
+.tw__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 40px; margin-block: 18px 14px; }
+.tw__views { flex: none; display: flex; border: 1px solid var(--hx-ink); }
+.tw__views button {
+  height: 38px; padding: 0 16px; border: 0; border-radius: 0; background: var(--hx-bg); cursor: pointer;
+  font: 500 14.5px / 1 var(--font-text); color: var(--hx-ink); transition: background-color .16s ease;
+}
+.tw__views button[aria-pressed="true"] { background: var(--hx-ink); color: var(--hx-on-ink); cursor: default; }
+@media (hover: hover) { .tw__views button[aria-pressed="false"]:hover { background: var(--hx-g1); } }
+.tw .tw__note { flex: none; max-width: 46%; display: flex; align-items: center; gap: 12px; font: 400 14.5px / 1.4 var(--font-text); color: var(--hx-muted); }
+.tw__note button {
+  flex: none; height: 40px; padding: 0 14px; border: 1px solid var(--hx-blue); border-radius: 0; background: var(--hx-bg); cursor: pointer;
+  font: 500 14.5px / 1 var(--font-text); color: var(--hx-blue); transition: background-color .16s ease, color .16s ease;
+}
+@media (hover: hover) { .tw__note button:hover { background: var(--hx-blue); color: var(--hx-on-blue); } }
+
+/* ---------------------------------------------------------------- the search: weeksearch.js */
+.tw__seek { position: relative; z-index: 12; flex: 1 1 200px; display: flex; align-items: center; min-width: 0; height: 40px; border: 1px solid var(--hx-line); background: var(--hx-panel); }
+.tw__seek:hover { border-color: var(--hx-control-edge, #8b91a0); }
+.tw__seek:focus-within { border-color: var(--hx-ink); }
+.tw__seek > .sb__glyph { margin-left: 6px; transform: scale(.82); color: var(--hx-muted); pointer-events: none; }
+.tw__seek input {
+  flex: 1; align-self: stretch; min-width: 0; margin: 0; padding: 0 8px; border: 0; border-radius: 0; outline: 0; background: none; text-overflow: ellipsis;
+  font: 400 14.5px / 1.3 var(--font-text); color: var(--hx-ink); caret-color: var(--hx-blue);
+}
+.tw .tw__seek input:focus-visible { outline: 0; }
+.tw__seek ::placeholder { color: var(--hx-muted); opacity: 1; }
+.tw__tally { flex: none; padding-right: 4px; font: 400 13px / 1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-blue); white-space: nowrap; }
+.tw__seek kbd { flex: none; margin-right: 12px; font: 400 12.5px / 1 var(--font-text); color: var(--hx-muted); }
+.tw__wipe { flex: none; height: 100%; padding: 0 12px 0 8px; border: 0; background: none; cursor: pointer; font: 400 13.5px / 1 var(--font-text); color: var(--hx-muted); }
+.tw__wipe:hover { color: var(--hx-ink); }
+.tw .tw__wipe:focus-visible { outline-offset: -4px; }
+.tw__drop { position: absolute; left: -1px; right: -1px; top: calc(100% + 5px); min-width: min(400px, calc(100vw - 32px)); padding: 6px 0; background: var(--hx-panel); border: 1px solid var(--hx-ink); -webkit-user-select: none; user-select: none; }
+.tw__drop ul { max-height: min(268px, 50vh); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hx-g3) transparent; }
+.tw__drop li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 5px 14px; cursor: pointer; font: 400 14.5px / 1.3 var(--font-text); font-variant-numeric: tabular-nums; }
+.tw__drop li > span:nth-child(2) { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw__drop li > span:last-child { flex: 0 1 auto; max-width: 58%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--hx-muted); }
+.tw__drop li[aria-selected="true"], .tw__drop li[aria-selected="true"] > span:last-child { background: var(--hx-blue); color: var(--hx-on-blue); }
+.tw .tw__none { padding: 12px 14px; font: 400 14.5px / 1.45 var(--font-text); color: var(--hx-muted); overflow-wrap: anywhere; }
+/* sessions the search isn't after step back */
+.tw .tw__s.is-off { color: #a3a9b8; font-weight: 400; }
+
+/* ---------------------------------------------------------------- the field */
+.tw__field { position: relative; }
+.tw__field > canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.tw__field > :not(canvas) { position: relative; transition: opacity .16s ease; }
+.tw__field.is-moving > :not(canvas) { opacity: 0; transition: none; pointer-events: none; }
+.tw__field.is-moving + .tw__after { visibility: hidden; }
+.tw__axis { height: 22px; }
+.tw__axis span { position: absolute; top: 0; font: 400 11px / 1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-muted); }
+.tw__strip { height: calc(var(--p, 16px) * 3); }
+
+.tw__day { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); min-height: calc(var(--p, 16px) * 3 + 24px); }
+.tw__day .tw__strip, .tw__day .tw__list { grid-area: 1 / 2; }
+.tw__day .tw__list { position: relative; height: calc(var(--p, 16px) * 3 + 20px); }
+.tw__name { padding-right: 12px; min-width: 0; }
+.tw .tw__name h2 { font: 500 15px / 1.25 var(--font-text); font-variant-numeric: tabular-nums; }
+.tw__under { display: block; margin-top: 3px; font: 400 13px / 1.3 var(--font-text); color: var(--hx-muted); overflow-wrap: anywhere; }
+.tw__under:empty { display: none; }
+.tw__day.is-today :is(h2, .tw__under) { color: var(--hx-blue); }
+
+.tw__s {
+  position: absolute; top: 0; height: 100%; margin: 0; padding: calc(var(--p, 16px) * 3 + 3px) 0 0; border: 0; border-radius: 0; background: none; cursor: grab;
+  font: 400 11.5px / 1.2 var(--font-text); letter-spacing: -.01em; color: var(--hx-ink); text-align: left; white-space: nowrap;
+  -webkit-user-select: none; user-select: none;
+}
+.tw__s.is-fixed { cursor: pointer; }
+.tw__s.is-done { color: var(--hx-muted); }
+.tw__s.is-missed { color: var(--hx-blue); font-weight: 500; }
+.tw .tw__s:focus-visible { outline-offset: 0; outline-color: var(--hx-ink); }
+.tw__s :is(.tw__t, b, .tw__sub, .tw__state) { display: none; }
+.tw.is-dragging, .tw.is-dragging .tw__s { cursor: grabbing; }
+.tw.is-dragging .tw__s:active { z-index: 2; font-weight: 500; }
+.tw__event {
+  position: absolute; top: calc(var(--p, 16px) * 3 + 5px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 400 11.5px / 1.2 var(--font-text); letter-spacing: -.01em; color: var(--hx-muted);
+}
+.tw__event .tw__t { display: none; }
+
+/* ---------------------------------------------------------------- by subject */
+.tw__group {
+  display: grid; grid-template-columns: 188px var(--bar) minmax(140px, auto) minmax(0, 1fr); align-items: center; column-gap: 28px;
+  min-height: calc(var(--p, 16px) * 3 + 28px);
+}
+.tw__group .tw__name { display: flex; align-items: center; gap: 12px; padding-right: 0; }
+.tw__group .tw__under { margin-top: 1px; }
+.tw .tw__sum { display: grid; gap: 2px; font: 400 13.5px / 1.35 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-muted); }
+.tw__sum b { font-size: 15.5px; font-weight: 500; color: var(--hx-ink); }
+.tw__because { font: 400 14px / 1.4 var(--font-text); color: var(--hx-muted); }
+
+.tw .tw__after { padding-top: 14px; font: 400 14.5px / 1.45 var(--font-text); color: var(--hx-muted); }
+.tw .tw__after:empty { display: none; }
+
+/* ---------------------------------------------------------------- a session's card */
+.tw__pop { position: absolute; z-index: 10; left: 0; top: 0; width: 320px; padding: 16px; background: var(--hx-panel); border: 1px solid var(--hx-ink); }
+.tw .tw__pop h3 { font: 500 17px / 1.25 var(--font-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.tw .tw__pop p { margin-top: 8px; font: 400 14px / 1.45 var(--font-text); color: var(--hx-muted); text-wrap: pretty; }
+.tw .tw__pop .tw__where { margin-top: 4px; color: var(--hx-ink); font-variant-numeric: tabular-nums; }
+.tw .tw__pop .tw__next-step { color: var(--hx-ink); overflow-wrap: anywhere; white-space: pre-wrap; }
+.tw__next-step strong { display: block; font-weight: 500; }
+.tw__pop > :is(a, button) {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 42px; margin-top: 8px; padding: 0 12px; border: 1px solid var(--hx-ink); border-radius: 0; background: var(--hx-bg); cursor: pointer;
+  font: 500 14.5px / 1 var(--font-text); color: var(--hx-ink); text-decoration: none;
+}
+.tw__pop > p + :is(a, button) { margin-top: 14px; }
+.tw__pop > a { background: var(--hx-ink); color: var(--hx-on-ink); }
+.tw .tw__pop .tw__cap { margin-top: 16px; }
+.tw__slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tw__slots button {
+  height: 38px; padding: 0 11px; border: 0; border-radius: 0; background: var(--hx-g1); cursor: pointer;
+  font: 400 14px / 1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--hx-ink);
+}
+@media (hover: hover) {
+  .tw__pop > a:hover, .tw__slots button:hover { background: var(--hx-blue); border-color: var(--hx-blue); color: var(--hx-on-blue); }
+  .tw__pop > button:hover { background: var(--hx-g1); }
+}
+
+/* ---------------------------------------------------------------- less room: each day is its strip, then its sessions in words */
+.is-agenda .tw__day { display: block; padding-bottom: 28px; }
+.is-agenda .tw__day .tw__name { display: flex; align-items: baseline; gap: 10px; padding: 0 0 8px; }
+.is-agenda .tw__under { margin: 0; }
+.is-agenda .tw__day .tw__list { height: auto; padding-top: 6px; }
+.is-agenda .tw__s, .is-agenda .tw__event {
+  position: static; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; width: 100%; height: auto; min-height: 48px; padding: 8px 0;
+  font: 400 15px / 1.35 var(--font-text); letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: normal; cursor: pointer;
+}
+.is-agenda .tw__event { min-height: 0; cursor: default; }
+.is-agenda :is(.tw__s, .tw__event) .tw__t { display: block; }
+.is-agenda .tw__s :is(b, .tw__sub, .tw__state) { display: block; }
+.is-agenda .tw__s b { font-weight: 500; overflow-wrap: anywhere; }
+.is-agenda .tw__s .tw__sub { grid-area: 2 / 2; font-size: 14px; font-weight: 400; color: var(--hx-muted); }
+.is-agenda .tw__s .tw__state { grid-area: 1 / 3; font-size: 13.5px; font-weight: 400; }
+.is-agenda .tw__s .tw__short { display: none; }
+.is-agenda.is-found :is(.tw__list > li:has(.is-off), .tw__event, .is-none) { display: none; }
+/* days gone by keep their strip and whatever is still to do, so today isn't a long way down */
+.is-agenda:not(.is-found) .is-past .tw__list > li:is(.tw__event, :has(.is-done)) { display: none; }
+.is-agenda .is-past.tw__day { padding-bottom: 16px; }
+.is-agenda .tw__list > li + li { border-top: 1px solid var(--hx-line); }
+.is-agenda .tw__group { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; padding-bottom: 28px; }
+.is-agenda .tw__group .tw__strip { grid-area: 2 / 1; min-width: var(--bar); }
+.is-agenda .tw__group .tw__sum { grid-area: 1 / 2; text-align: right; }
+.is-agenda .tw__group .tw__because { grid-area: 2 / 2; align-self: center; text-align: right; }
+@media (max-width: 899px) {
+  .tw__bar { flex-wrap: wrap; }
+  .tw .tw__note { max-width: none; }
+  .tw__views button { height: 44px; font-size: 15px; }
+  .tw__seek { order: -1; flex-basis: 100%; height: 48px; }
+  .tw__seek input { font-size: 16px; }
+  .tw__seek kbd { display: none; }
+  .tw__drop ul { max-height: min(338px, 46vh); }
+  .tw__drop li { display: grid; grid-template-columns: 27px minmax(0, 1fr); gap: 1px 12px; min-height: 56px; align-content: center; }
+  .tw__drop li > .sb__glyph { grid-row: 1 / 3; align-self: center; }
+  .tw__drop li > span:last-child { max-width: none; }
+  .tw__drop li > span:last-child:empty { display: none; }
+  .tw__note button, .tw__slots button { height: 44px; }
+  .tw__pop { position: fixed; z-index: 25; left: 12px; right: 12px; top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; max-height: calc(100dvh - 80px); overflow: auto; }
+  .tw__pop > :is(a, button) { height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw__field > :not(canvas), .tw__views button, .tw__note button { transition: none; }
+}
+@media (forced-colors: active) {
+  .tw__views button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
+}
+
+/* a week with nothing left in it: one tap fills it */
+.tw__plan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 18px; padding: 16px 18px; background: var(--hx-g1); }
+.tw__plan[hidden] { display: none; }
+.tw .tw__plan p { font: 400 16px / 1.45 var(--font-text); color: var(--hx-ink); }
+.tw__plan b { font-weight: 600; }
+.tw__plan div { display: flex; flex-wrap: wrap; gap: 6px; }
+.tw__plan button { min-height: 40px; margin: 0; padding: 8px 14px; border: 1px solid var(--hx-edge); background: var(--hx-bg); color: var(--hx-ink); font: 500 14px / 1.2 var(--font-text); cursor: pointer; }
+.tw__plan button:hover { border-color: var(--hx-blue); background: var(--hx-blue); color: var(--hx-on-blue); }

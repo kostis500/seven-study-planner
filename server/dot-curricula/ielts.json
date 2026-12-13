@@ -1,0 +1,24 @@
+{
+  "title": "IELTS",
+  "track": "lang",
+  "summary": "Confirm Academic or General Training. Choose Listening, Reading, Writing or Speaking, and use the matching version for Reading or Writing. Compare a short sample with the official task descriptors and revise one specific area.",
+  "priority": 26,
+  "match": "\\bielts\\b",
+  "coaching": [
+    "Confirm Academic or General Training and task type. For Academic Writing Task 1, use a visual or other appropriate information. For General Training Task 1, give a letter scenario and reader. For Task 2, test a clear position and developed support.",
+    "Use the public descriptors to pick one dimension to improve. Quote the learner’s relevant wording when giving feedback, and ask them to revise the same part.",
+    "For speaking, coach development, coherence or language from a response or transcript. For authentic listening, use official audio. Keep any band discussion provisional and tied to evidence."
+  ],
+  "example": "Give me a General Training Task 1 letter scenario and review how I address the reader.",
+  "sources": [
+    "https://ielts.org/take-a-test/preparation-resources/writing-test-resources",
+    "https://ielts.org/take-a-test/test-types"
+  ],
+  "subjects": {
+    "IELTS": {
+      "focus": "Task coverage, coherence, vocabulary and accuracy. Select Academic or General Training where it matters.",
+      "practice": "Use one official prompt, plan a response and revise one paragraph against the relevant public descriptors.",
+      "check": "Check whether you answered every part and evaluate your own response before comparing examples."
+    }
+  }
+}

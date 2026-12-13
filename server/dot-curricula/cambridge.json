@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge English",
+  "track": "lang",
+  "summary": "Choose the exact award, level, and whether it is a for Schools version. Use a matching sample task and public criteria to practise one skill and revise one part of your response.",
+  "priority": 28,
+  "match": "cambridge english|\\b(?:a2 key|b1 preliminary|b2 first|c1 advanced|c2 proficiency)\\b",
+  "coaching": [
+    "Confirm the exact Cambridge qualification, level, paper and for Schools variant where applicable. Use the matching candidate handbook or sample.",
+    "For writing, practise audience, purpose, organization, and language in the requested text type. For Reading and Use of English, ask what evidence or grammatical constraint decides the answer.",
+    "Use the exact task criteria before judging a response. Avoid moving a student to a different award’s format to increase difficulty."
+  ],
+  "example": "Give me a short B2 First writing checklist for an email task and review my opening.",
+  "sources": [
+    "https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/preparation/"
+  ],
+  "subjects": {
+    "Cambridge English": {
+      "focus": "Level-specific language, appropriate register, comprehension and communicative achievement.",
+      "practice": "Choose your award and try one official sample, then prioritise a revision based on the handbook criteria.",
+      "check": "Check text type, task coverage and whether your language fits the audience and level."
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "title": "Grad and pro exams",
+  "track": "pro",
+  "summary": "Identify the provider, credential, level and exam version. Use its current blueprint, attempt one realistic scenario or section, and track the reasoning behind each miss. Check current provider rules before simulating a timed exam.",
+  "coaching": [
+    "Confirm provider, credential level, exam version, and blueprint objective. Use official practice to check task format and permissible tools.",
+    "Run a short fictional scenario. Ask for the reason the selected action or diagnosis follows from evidence and for a plausible alternative the learner ruled out.",
+    "For professional or licensed practice, keep the focus on study scenarios and issuer rules. Use the learner’s error log to select the next topic."
+  ],
+  "example": "Use my exam’s blueprint to write a short case and ask what evidence matters most.",
+  "sources": [],
+  "subjects": {
+    "Executive Assessment": {
+      "focus": "Identify the institution, sitting, exact paper or subject track and prerequisites. Focus on the decision or reasoning each item requires.",
+      "practice": "Choose one official sample in a required domain, solve it untimed and write an explanation for one wrong option or method.",
+      "check": "Check current eligibility and version separately. Repeat with a fresh item and distinguish knowledge, reading and timing errors."
+    },
+    "DAT": {
+      "focus": "Select one science topic from the named admissions blueprint and link a relevant fact or model to a passage or quantitative question.",
+      "practice": "Attempt an official sample for the exact exam, then write one sentence explaining why the nearest distractor fails.",
+      "check": "Check evidence and units. Review knowledge and application errors separately before another official set."
+    },
+    "OAT": {
+      "focus": "Select one science topic from the named admissions blueprint and link a relevant fact or model to a passage or quantitative question.",
+      "practice": "Attempt an official sample for the exact exam, then write one sentence explaining why the nearest distractor fails.",
+      "check": "Check evidence and units. Review knowledge and application errors separately before another official set."
+    },
+    "GAMSAT": {
+      "focus": "Select one science topic from the named admissions blueprint and link a relevant fact or model to a passage or quantitative question.",
+      "practice": "Attempt an official sample for the exact exam, then write one sentence explaining why the nearest distractor fails.",
+      "check": "Check evidence and units. Review knowledge and application errors separately before another official set."
+    },
+    "COMLEX-USA": {
+      "focus": "The current blueprint and reasoning from fictional cases, with attention to the exact role, scope and setting.",
+      "practice": "Review one official or course vignette. Identify the most relevant observation, explain the educational priority and compare one alternative.",
+      "check": "Verify explanations against course or issuer material. Keep feedback about the fictional case and avoid personal clinical advice."
+    },
+    "PLAB": {
+      "focus": "The current blueprint and reasoning from fictional cases, with attention to the exact role, scope and setting.",
+      "practice": "Review one official or course vignette. Identify the most relevant observation, explain the educational priority and compare one alternative.",
+      "check": "Verify explanations against course or issuer material. Keep feedback about the fictional case and avoid personal clinical advice."
+    },
+    "NCLEX-RN": {
+      "focus": "The current blueprint and reasoning from fictional cases, with attention to the exact role, scope and setting.",
+      "practice": "Review one official or course vignette. Identify the most relevant observation, explain the educational priority and compare one alternative.",
+      "check": "Verify explanations against course or issuer material. Keep feedback about the fictional case and avoid personal clinical advice."
+    },
+    "NCLEX-PN": {
+      "focus": "The current blueprint and reasoning from fictional cases, with attention to the exact role, scope and setting.",
+      "practice": "Review one official or course vignette. Identify the most relevant observation, explain the educational priority and compare one alternative.",
+      "check": "Verify explanations against course or issuer material. Keep feedback about the fictional case and avoid personal clinical advice."
+    },
+    "NAPLEX": {
+      "focus": "The current blueprint and reasoning from fictional cases, with attention to the exact role, scope and setting.",
+      "practice": "Review one official or course vignette. Identify the most relevant observation, explain the educational priority and compare one alternative.",
+      "check": "Verify explanations against course or issuer material. Keep feedback about the fictional case and avoid personal clinical advice."
+    },
+    "PANCE": {
+      "focus": "The current blueprint and reasoning from fictional cases, with attention to the exact role, scope and setting.",
+      "practice": "Review one official or course vignette. Identify the most relevant observation, explain the educational priority and compare one alternative.",
+      "check": "Verify explanations against course or issuer material. Keep feedback about the fictional case and avoid personal clinical advice."
+    },
+    "EMT exam (NREMT)": {
+      "focus": "The current blueprint and reasoning from fictional cases, with attention to the exact role, scope and setting.",
+      "practice": "Review one official or course vignette. Identify the most relevant observation, explain the educational priority and compare one alternative.",
+      "check": "Verify explanations against course or issuer material. Keep feedback about the fictional case and avoid personal clinical advice."
+    },
+    "Bar exam": {
+      "focus": "Jurisdiction, current assessment part and applying course authority to supplied facts.",
+      "practice": "Write an issue outline for a fictional scenario, selecting one relevant rule and two facts that affect its application.",
+      "check": "Check jurisdiction, exact elements and whether a plausible competing interpretation changes the conclusion."
+    },
+    "MPRE": {
+      "focus": "Conflicts, duties and accountability within the applicable code and professional role.",
+      "practice": "Use a fictional scenario to identify the duty in conflict and justify the response under the cited course rule.",
+      "check": "Distinguish the relevant rule from personal preference, and verify any exceptions against the authority."
+    },
+    "SQE": {
+      "focus": "Jurisdiction, current assessment part and applying course authority to supplied facts.",
+      "practice": "Write an issue outline for a fictional scenario, selecting one relevant rule and two facts that affect its application.",
+      "check": "Check jurisdiction, exact elements and whether a plausible competing interpretation changes the conclusion."
+    },
+    "CPA": {
+      "focus": "Match the section and identify the applicable standards, rules and transactions.",
+      "practice": "Explain a fictional accounting adjustment or audit issue and trace its effect through a small example.",
+      "check": "Check framework, classification, notes and whether timing or measurement affects the conclusion."
+    },
+    "ACCA": {
+      "focus": "Match the section and identify the applicable standards, rules and transactions.",
+      "practice": "Explain a fictional accounting adjustment or audit issue and trace its effect through a small example.",
+      "check": "Check framework, classification, notes and whether timing or measurement affects the conclusion."
+    },
+    "CMA": {
+      "focus": "Match the section and identify the applicable standards, rules and transactions.",
+      "practice": "Explain a fictional accounting adjustment or audit issue and trace its effect through a small example.",
+      "check": "Check framework, classification, notes and whether timing or measurement affects the conclusion."
+    },
+    "FRM": {
+      "focus": "Choose the official module and connect analytical tools or conduct requirements to hypothetical facts.",
+      "practice": "Compare two fictional choices against a stated constraint and justify one using the issuer's learning outcome.",
+      "check": "Check units, assumptions, disclosures or relevant jurisdiction. Keep scenarios educational."
+    },
+    "CFP": {
+      "focus": "Choose the official module and connect analytical tools or conduct requirements to hypothetical facts.",
+      "practice": "Compare two fictional choices against a stated constraint and justify one using the issuer's learning outcome.",
+      "check": "Check units, assumptions, disclosures or relevant jurisdiction. Keep scenarios educational."
+    },
+    "SIE": {
+      "focus": "Choose the official module and connect analytical tools or conduct requirements to hypothetical facts.",
+      "practice": "Compare two fictional choices against a stated constraint and justify one using the issuer's learning outcome.",
+      "check": "Check units, assumptions, disclosures or relevant jurisdiction. Keep scenarios educational."
+    },
+    "Series 7": {
+      "focus": "Choose the official module and connect analytical tools or conduct requirements to hypothetical facts.",
+      "practice": "Compare two fictional choices against a stated constraint and justify one using the issuer's learning outcome.",
+      "check": "Check units, assumptions, disclosures or relevant jurisdiction. Keep scenarios educational."
+    },
+    "Actuarial Exam P": {
+      "focus": "Probability models, conditioning, distributions and expectation.",
+      "practice": "Use a labelled probability tree or distribution for an exam-style scenario and derive the requested quantity.",
+      "check": "Check the sample space and conditional denominator. Validate with a simple special case."
+    },
+    "Actuarial Exam FM": {
+      "focus": "Cash-flow timing, discounting, annuities and interest-rate conventions.",
+      "practice": "Draw a timeline before computing. Repeat after changing the payment timing or compounding period.",
+      "check": "Check rate conventions, period alignment and the direction of discounting or accumulation."
+    },
+    "AWS certification": {
+      "focus": "Match vendor and exam code, then practise identity, reliability, cost and service selection in fictional workloads.",
+      "practice": "Compare two candidate cloud services for a scenario with a clear constraint and explain the deciding requirement.",
+      "check": "Check the current vendor objectives and explain your choice in terms of requirements, availability or access control."
+    },
+    "Azure certification": {
+      "focus": "Match vendor and exam code, then practise identity, reliability, cost and service selection in fictional workloads.",
+      "practice": "Compare two candidate cloud services for a scenario with a clear constraint and explain the deciding requirement.",
+      "check": "Check the current vendor objectives and explain your choice in terms of requirements, availability or access control."
+    },
+    "Google Cloud certification": {
+      "focus": "Match vendor and exam code, then practise identity, reliability, cost and service selection in fictional workloads.",
+      "practice": "Compare two candidate cloud services for a scenario with a clear constraint and explain the deciding requirement.",
+      "check": "Check the current vendor objectives and explain your choice in terms of requirements, availability or access control."
+    },
+    "CompTIA A+": {
+      "focus": "Device and OS concepts, access controls and safe troubleshooting.",
+      "practice": "Given a fictional workstation symptom, write the least disruptive diagnostic sequence and define a normal result.",
+      "check": "Explain why each step narrows the cause. Check the current exam code and vendor-specific knowledge."
+    },
+    "CompTIA Network+": {
+      "focus": "Layers, addressing, roles of common devices and defensive troubleshooting.",
+      "practice": "Trace how a message moves through a fictional local network and choose one benign check for a stated connection problem.",
+      "check": "Keep frames, packets and application messages distinct. Explain what each observation can establish."
+    },
+    "CompTIA Security+": {
+      "focus": "Defensive architecture, access controls, monitoring, governance and response priorities at the named level.",
+      "practice": "Review a fictional role and asset matrix, then match risks to controls and identify a monitoring gap.",
+      "check": "Distinguish control objective and evidence. Check the issuer blueprint and use conceptual or defensive exercises."
+    },
+    "CCNA": {
+      "focus": "Layers, addressing, roles of common devices and defensive troubleshooting.",
+      "practice": "Trace how a message moves through a fictional local network and choose one benign check for a stated connection problem.",
+      "check": "Keep frames, packets and application messages distinct. Explain what each observation can establish."
+    },
+    "CISSP": {
+      "focus": "Defensive architecture, access controls, monitoring, governance and response priorities at the named level.",
+      "practice": "Review a fictional role and asset matrix, then match risks to controls and identify a monitoring gap.",
+      "check": "Distinguish control objective and evidence. Check the issuer blueprint and use conceptual or defensive exercises."
+    },
+    "PMP": {
+      "focus": "Stakeholders, planning, uncertainty, roles and delivery decisions under the named framework.",
+      "practice": "Choose a response to a fictional delivery conflict and explain how the framework guides next action.",
+      "check": "Check the correct role, dependency and timing. Confirm the provider's current terminology."
+    },
+    "CAPM": {
+      "focus": "Stakeholders, planning, uncertainty, roles and delivery decisions under the named framework.",
+      "practice": "Choose a response to a fictional delivery conflict and explain how the framework guides next action.",
+      "check": "Check the correct role, dependency and timing. Confirm the provider's current terminology."
+    },
+    "Scrum Master": {
+      "focus": "Stakeholders, planning, uncertainty, roles and delivery decisions under the named framework.",
+      "practice": "Choose a response to a fictional delivery conflict and explain how the framework guides next action.",
+      "check": "Check the correct role, dependency and timing. Confirm the provider's current terminology."
+    },
+    "FE exam": {
+      "focus": "Identify discipline and current specifications, then connect physical models and standards to bounded textbook problems.",
+      "practice": "Solve a released or official sample with stated assumptions, a diagram and unit checks.",
+      "check": "Verify the governing reference, allowed tools and boundary assumptions against the exact exam."
+    },
+    "PE exam": {
+      "focus": "Identify discipline and current specifications, then connect physical models and standards to bounded textbook problems.",
+      "practice": "Solve a released or official sample with stated assumptions, a diagram and unit checks.",
+      "check": "Verify the governing reference, allowed tools and boundary assumptions against the exact exam."
+    },
+    "ARE": {
+      "focus": "Identify discipline and current specifications, then connect physical models and standards to bounded textbook problems.",
+      "practice": "Solve a released or official sample with stated assumptions, a diagram and unit checks.",
+      "check": "Verify the governing reference, allowed tools and boundary assumptions against the exact exam."
+    },
+    "Praxis": {
+      "focus": "Choose the specific test code and practise the applicable subject or teaching competence.",
+      "practice": "Use one official sample to identify the teaching principle or content skill and justify the selected response.",
+      "check": "Compare with the correct study companion and state what evidence supports the reasoning."
+    },
+    "Real estate licence": {
+      "focus": "Match the jurisdiction and official handbook. Focus on recognition of rules and application in typical scenarios.",
+      "practice": "Use an official knowledge-test sample. Explain which condition in the question determines the answer.",
+      "check": "Check applicability and version of the rule. Use the issuing authority for formal requirements."
+    },
+    "Driving theory test": {
+      "focus": "Match the jurisdiction and official handbook. Focus on recognition of rules and application in typical scenarios.",
+      "practice": "Use an official knowledge-test sample. Explain which condition in the question determines the answer.",
+      "check": "Check applicability and version of the rule. Use the issuing authority for formal requirements."
+    },
+    "Private pilot written test": {
+      "focus": "Match the jurisdiction and official handbook. Focus on recognition of rules and application in typical scenarios.",
+      "practice": "Use an official knowledge-test sample. Explain which condition in the question determines the answer.",
+      "check": "Check applicability and version of the rule. Use the issuing authority for formal requirements."
+    },
+    "US citizenship test": {
+      "focus": "Use the government materials for the current route to review institutions, history and public responsibilities.",
+      "practice": "Explain one official practice answer in your own words and create a recall prompt for later.",
+      "check": "Check claims against the authority's current materials and practise the response format it specifies."
+    },
+    "Life in the UK test": {
+      "focus": "Use the government materials for the current route to review institutions, history and public responsibilities.",
+      "practice": "Explain one official practice answer in your own words and create a recall prompt for later.",
+      "check": "Check claims against the authority's current materials and practise the response format it specifies."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "title": "JEE",
+  "track": "national",
+  "summary": "Confirm Main or Advanced, the year and paper. Pick one chapter from that exam’s official syllabus, solve a representative problem with full reasoning, and check the paper’s instructions before timed mixed practice.",
+  "priority": 38,
+  "match": "\\bjee\\b",
+  "coaching": [
+    "Confirm Main versus Advanced and the paper or field. Use the current authority syllabus and released practice to identify the right topic and task type.",
+    "Have the learner solve a representative problem before asking for speed. Check equations, assumptions, units and any tempting alternative strategy, then give a fresh mixed problem.",
+    "Before a mock, check current paper-specific marking, question format and permitted tools with the authority."
+  ],
+  "example": "Give me a JEE Main mechanics question that requires selecting the right conservation principle.",
+  "sources": [
+    "https://www.nta.gov.in/exams/jee/",
+    "https://jeeadv.ac.in/"
+  ],
+  "sections": {
+    "Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    }
+  }
+}

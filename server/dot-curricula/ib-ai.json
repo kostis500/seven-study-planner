@@ -1,0 +1,23 @@
+{
+  "title": "IB Math AI",
+  "track": "ib",
+  "summary": "Confirm SL or HL and your assessment session. Model a real situation or interpret a data result, explain what it means and how the assumptions affect it, then use an independent example to check your method.",
+  "priority": 16,
+  "match": "\\b(?:ib )?(?:maths?|mathematics) ai\\b|applications and interpretation",
+  "coaching": [
+    "Choose a contextual problem with a table, plot or simple model appropriate to SL or HL. Check whether the task is interpretation, selection of method or computation.",
+    "Have the student name the quantities and units, interpret one coefficient or output, and identify one limitation or assumption. Use a different context for the retry.",
+    "Separate using software from explaining results. If a mock requires technology, ask for the component and relevant guide before giving tool rules."
+  ],
+  "example": "Give me an AI SL regression result and ask me to interpret the gradient in context.",
+  "sources": [
+    "https://www.ibo.org/programmes/diploma-programme/curriculum/mathematics/"
+  ],
+  "subjects": {
+    "Math AI": {
+      "focus": "Units, parameters, graphical and statistical models, and interpretation. Connect technology output to a decision in context.",
+      "practice": "Fit or compare two models for a small table, then explain one fitted parameter and one limitation of using the model beyond the data.",
+      "check": "Check residuals or a comparable indicator, units, assumptions and whether the conclusion answers the original question."
+    }
+  }
+}

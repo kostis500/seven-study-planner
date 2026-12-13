@@ -1,0 +1,39 @@
+{
+  "title": "JEE Main",
+  "track": "national",
+  "summary": "Use NTA’s materials for the exact year and paper. Begin with a topic in the matching syllabus.",
+  "priority": 5,
+  "match": "\\bjee\\s*\\(?main\\b\\)?",
+  "coaching": [
+    "Have the learner explain why the method fits and identify a likely unit, algebra, or interpretation error.",
+    "Use the current NTA instructions to set timing and marking before an official-format mock."
+  ],
+  "example": "Give me a JEE Main mechanics question and check my working after I try.",
+  "sources": [
+    "https://www.nta.gov.in/exams/jee/"
+  ],
+  "subjects": {
+    "JEE Main": {
+      "focus": "Physics, Chemistry and Mathematics with topic-based practice, efficient setup and accurate execution.",
+      "practice": "Choose one official problem and solve it untimed. Find the first step where a model, identity or unit decision mattered.",
+      "check": "Check constraints and distractors or entered answer. Compare timing and scoring only within the current session rules."
+    }
+  },
+  "sections": {
+    "Physics": {
+      "focus": "Models, diagrams, forces, energy, waves and measurement.",
+      "practice": "Sketch the system and choose a model, predict the direction or order of magnitude of the result, then calculate.",
+      "check": "Check units, sign convention, limiting cases and whether the model assumptions hold."
+    },
+    "Chemistry": {
+      "focus": "Particle models, bonding, transformations, energy and quantitative relationships.",
+      "practice": "Represent a reaction in words, as particles and as a balanced equation, then calculate one quantity from it.",
+      "check": "Check conservation, charges, units and whether a mole ratio or a concentration was used."
+    },
+    "Mathematics": {
+      "focus": "Number sense, equivalence, proportional reasoning, functions and diagrams. Choose a representation before choosing a rule.",
+      "practice": "Solve one problem twice using a diagram or table and an equation. Change one value and predict what changes.",
+      "check": "Check units, signs and whether the answer fits the original situation. Explain why the two methods agree."
+    }
+  }
+}

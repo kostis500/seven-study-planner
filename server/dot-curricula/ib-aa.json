@@ -1,0 +1,23 @@
+{
+  "title": "IB Math AA",
+  "track": "ib",
+  "summary": "Confirm SL or HL and your assessment session. Practise explaining why an algebraic or calculus method works, then solve a fresh problem with the same idea. Check the matching subject brief before choosing calculator conditions.",
+  "priority": 15,
+  "match": "\\b(?:ib )?(?:maths?|mathematics) aa\\b|analysis and approaches",
+  "coaching": [
+    "Distinguish AA from AI and check SL or HL when selecting content. Use a problem that requires showing a symbolic method or justifying why it works.",
+    "When a student stalls, isolate the first questionable algebraic or logical step. Give an analogous worked example, then a different problem with less scaffolding.",
+    "For extended responses, ask the learner to state conditions and make each inference visible. Confirm paper and technology rules from the relevant session rather than using them as default assumptions."
+  ],
+  "example": "Give me an AA SL function question and ask me to justify my method.",
+  "sources": [
+    "https://www.ibo.org/programmes/diploma-programme/curriculum/mathematics/"
+  ],
+  "subjects": {
+    "Math AA": {
+      "focus": "Domain restrictions, algebraic structure, functions and calculus reasoning. Connect symbolic steps to a graph or a definition.",
+      "practice": "Find and justify the extrema of a function on a closed interval. Compare endpoints, stationary points and points where the derivative is undefined.",
+      "check": "Separate a necessary condition from a sufficient one. Make each inference visible and confirm the SL or HL scope."
+    }
+  }
+}

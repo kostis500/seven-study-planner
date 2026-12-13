@@ -1,0 +1,121 @@
+{
+  "title": "US tests",
+  "track": "us",
+  "summary": "Identify the exact exam, variant, and section. Start with an official sample from that provider, log whether errors came from content, interpretation or pacing, then try another question of the same type.",
+  "coaching": [
+    "Ask for the exam name, version and section. Choose practice drills from the exact published provider format and match whether it is admission, high-school completion, placement or competition.",
+    "Track errors in content, reading, reasoning or pacing. Repair a content gap first, then test it in a fresh mixed sample, and only add time pressure when useful.",
+    "For state or school-administered tests, ask for the grade, state or district and exact test. For competitions, ask for division and season. Avoid assuming one scoring scale or tool policy."
+  ],
+  "example": "Help me pick one priority after I share the sections I missed on my practice test.",
+  "sources": [
+    "https://satsuite.collegeboard.org/practice/student-question-bank"
+  ],
+  "subjects": {
+    "CLT": {
+      "focus": "Passage reasoning, grammar decisions and quantitative translation.",
+      "practice": "Answer one item from the selected official section and justify why the nearest distractor fails.",
+      "check": "Check text evidence or mathematical setup and compare using the stated scoring rules."
+    },
+    "HiSET": {
+      "focus": "Reading, writing, quantitative reasoning and evidence from science or social studies passages.",
+      "practice": "Choose one subject and pair an official sample with an untimed retry of the same skill.",
+      "check": "Check your jurisdiction’s requirements and separate evidence errors from time errors."
+    },
+    "NY Regents": {
+      "focus": "Course-specific New York assessment content and response formats.",
+      "practice": "Find a released item for your Regents subject and reconstruct a response from the official scoring guidance.",
+      "check": "Check the course and administration before interpreting the rubric."
+    },
+    "Texas STAAR": {
+      "focus": "Texas grade or EOC subject, stimulus interpretation and response requirements.",
+      "practice": "Take a released item from your exact STAAR course and revise one part using the state guidance.",
+      "check": "Check stimulus evidence and answer format. Keep comparisons within the matching course and version."
+    },
+    "State test": {
+      "focus": "State, grade, subject and current standards or course blueprint.",
+      "practice": "Pick an official released question in your course and tag it by the skill and response type it requires.",
+      "check": "Check against the matching state reference and use the rubric or rationale to identify one next step."
+    },
+    "SSAT": {
+      "focus": "Level-specific verbal and quantitative reasoning, reading evidence and pace.",
+      "practice": "Identify the exact grade band or form, then rotate short official sets across the applicable skill areas.",
+      "check": "Compare the reasoning in your strongest and weakest answers. Include a writing sample only if your form uses one."
+    },
+    "ISEE": {
+      "focus": "Level-specific verbal and quantitative reasoning, reading evidence and pace.",
+      "practice": "Identify the exact grade band or form, then rotate short official sets across the applicable skill areas.",
+      "check": "Compare the reasoning in your strongest and weakest answers. Include a writing sample only if your form uses one."
+    },
+    "SHSAT": {
+      "focus": "Level-specific verbal and quantitative reasoning, reading evidence and pace.",
+      "practice": "Identify the exact grade band or form, then rotate short official sets across the applicable skill areas.",
+      "check": "Compare the reasoning in your strongest and weakest answers. Include a writing sample only if your form uses one."
+    },
+    "HSPT": {
+      "focus": "Level-specific verbal and quantitative reasoning, reading evidence and pace.",
+      "practice": "Identify the exact grade band or form, then rotate short official sets across the applicable skill areas.",
+      "check": "Compare the reasoning in your strongest and weakest answers. Include a writing sample only if your form uses one."
+    },
+    "CogAT": {
+      "focus": "Verbal, quantitative and nonverbal relationships using age-appropriate practice.",
+      "practice": "Explain the rule in a small set of analogies or figure patterns and apply it to a new pair.",
+      "check": "Test your proposed rule against all parts of the pattern before looking at choices."
+    },
+    "CLEP": {
+      "focus": "Credit exam content for the selected title and the institution's acceptance requirements.",
+      "practice": "Run one short practice set from the title's content outline and turn misses into a ranked review list.",
+      "check": "Verify recognition and credit policy with the institution. Keep the practice score tied to the actual test title."
+    },
+    "ACCUPLACER": {
+      "focus": "The institution's accepted test components and skill levels for placement.",
+      "practice": "Pick a relevant reading, writing or mathematics skill from the official prep materials and try a fresh sample.",
+      "check": "Check the school’s placement policy and use sample answers to identify a specific gap."
+    },
+    "TSIA2": {
+      "focus": "The institution's accepted test components and skill levels for placement.",
+      "practice": "Pick a relevant reading, writing or mathematics skill from the official prep materials and try a fresh sample.",
+      "check": "Check the school’s placement policy and use sample answers to identify a specific gap."
+    },
+    "ASVAB": {
+      "focus": "Subject-subtest routing, verbal evidence, quantitative setup and basic applied concepts.",
+      "practice": "Select one relevant subtest and explain the reasoning on an official illustrative item.",
+      "check": "Distinguish subtest performance from eligibility or career decisions, which depend on official rules."
+    },
+    "AMC 8": {
+      "focus": "Accessible contest problem solving through diagrams, counting and small cases.",
+      "practice": "Try a problem without a time limit and compare a systematic list with a shortcut.",
+      "check": "Check what cases were counted and whether any were counted twice."
+    },
+    "AMC 10": {
+      "focus": "Contest algebra, number sense, geometry and counting within the relevant level.",
+      "practice": "Solve a released problem, then find a second route or explain a key simplification.",
+      "check": "Identify the underlying idea and try it again without depending on the exact numbers."
+    },
+    "AMC 12": {
+      "focus": "Contest problem selection and solution strategies across the matching content areas.",
+      "practice": "Solve a released problem with a short proof or argument before comparing the official solution.",
+      "check": "Track the turning point in the solution and check case coverage and assumptions."
+    },
+    "AIME": {
+      "focus": "Multi-step contest reasoning, invariants, cases and precision in final results.",
+      "practice": "Outline a full solution before doing lengthy calculations. Look for an equivalent expression or symmetry.",
+      "check": "Check that each reduction preserves possibilities and verify the final result independently."
+    },
+    "USACO": {
+      "focus": "Algorithm selection, correctness, complexity and edge-case testing at the current division.",
+      "practice": "Trace an idea on a sample and an adversarial edge case, then justify its complexity before implementing.",
+      "check": "Check the weakest assumption in the proof and compare resource use with official constraints."
+    },
+    "Science Olympiad": {
+      "focus": "Current event rules, concept recall, data interpretation and practice with the applicable event format.",
+      "practice": "Select one event and use a timed station or an event-specific design review from official rules.",
+      "check": "Track rules constraints, evidence and errors under the same conditions across attempts."
+    },
+    "National Spelling Bee": {
+      "focus": "Pronunciation, roots, word origins and patterns that help recall spelling.",
+      "practice": "Hear a word and ask for contextual clues if allowed, then spell it and review unfamiliar patterns.",
+      "check": "Compare syllables and morphemes against the source, then retrieve the word later alongside a confusable one."
+    }
+  }
+}

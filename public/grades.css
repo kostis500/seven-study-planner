@@ -1,0 +1,210 @@
+/* Seven's grades: "Each grade tells Seven what to study"
+   The same system as the hero and the week (tokens on :root in hero.css). The picture is a topic
+   graph: one row per Math HL topic, one square per day, each square the blue of how that topic
+   stood that day (pale when Weak, deep when Solid). Grade days are ringed in ink, sessions carry a
+   white pip, planned sessions are hollow. The three rules underneath pick out the days they
+   changed (grades.js). */
+
+.gr { overflow: clip; background: var(--hx-bg); }
+/* this one takes the room it needs: at least a screen, taller when the graph wants air */
+main > section.gr { height: auto; min-height: 100vh; min-height: 100svh; }
+/* the pixel seam gets its own room on top, and the words start a clear gap under it */
+main > section.gr[data-px] { padding-top: calc(var(--px-h, 72px) + clamp(56px, 8vh, 96px)); }
+
+main > section.gr > .wrap.gr__wrap::before {
+  content: ""; position: absolute; inset: -100vh -1px; pointer-events: none;
+  border-inline: 1px solid var(--hx-line);
+}
+
+/* ---------------------------------------------------------------- the words */
+.gr__head {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  align-items: end; padding-inline: 16px;
+}
+.gr__title {
+  grid-column: 1 / span 7; margin: 0; max-width: 14ch;
+  font: 500 clamp(36px, 4.2vw, 60px) / .98 var(--font-display);
+  letter-spacing: -.045em; color: var(--hx-ink); text-wrap: balance;
+}
+/* the heading, a line at a time (each line rises out of its own slot once the seam has settled) */
+.gr__ln { display: block; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; }
+.gr__ln > span { display: block; }
+.gr.is-veiled .gr__ln > span { transform: translateY(110%); }
+.gr.is-veiled .gr__lead { opacity: 0; transform: translateY(14px); }
+.gr.is-shown .gr__ln > span { transition: transform 1s cubic-bezier(.16, .84, .24, 1) calc(var(--i, 0) * 110ms); }
+.gr.is-shown .gr__lead { transition: opacity .9s ease .32s, transform 1s cubic-bezier(.16, .84, .24, 1) .32s; }
+.gr__lead {
+  grid-column: 9 / -1; margin: 0; max-width: 42ch;
+  font: 400 16px / 1.5 var(--font-text); color: var(--hx-muted); text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- the board */
+main > section.gr > .wrap > .gr__board {
+  flex: 1 0 auto; position: relative;
+  margin-top: clamp(48px, 7vh, 80px);
+  display: flex; flex-direction: column;
+  --lab: 184px;        /* the topic names */
+  --gap: 3px;
+}
+.gr__board::before, .gr__board::after {
+  content: ""; position: absolute; left: -100vw; right: -100vw; height: 1px;
+  background: var(--hx-line); pointer-events: none;
+}
+.gr__board::before { top: -1px; }
+.gr__board::after { bottom: 0; }
+.gr__board > .hx__plus.gr__foot { top: auto; bottom: -5px; }
+
+.gr__cap {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: 44px; margin: 0; padding-inline: 16px; flex: none;
+  border-bottom: 1px solid var(--hx-line);
+  font: 400 13px / 1 var(--font-text); color: var(--hx-muted); white-space: nowrap;
+}
+.gr__cap b { font-weight: 500; color: var(--hx-ink); font-variant-numeric: tabular-nums; }
+
+/* the graph */
+.gr__scroll { margin-top: auto; padding: 44px 16px 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.gr__graph { position: relative; min-width: calc(var(--lab) + 70 * 11px); }
+.gr__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--gap) + 4px); }
+.gr__row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center; }
+.gr__t {
+  position: sticky; left: 0; z-index: 2; align-self: stretch;
+  display: flex; align-items: center; padding-right: 12px; background: var(--hx-bg); box-shadow: -16px 0 0 var(--hx-bg);
+  font: 400 13px / 1 var(--font-text); color: var(--hx-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color .2s ease;
+}
+.gr__cells { display: grid; grid-template-columns: repeat(70, minmax(0, 1fr)); gap: var(--gap); }
+.gr__cells > i { aspect-ratio: 1; transition: opacity .22s ease; }
+/* a rule's highlight runs across the term, October to December (--col is set by grades.js) */
+.gr__graph[data-r] .gr__cells > i { transition-delay: calc(var(--col, 0) * 6ms); }
+
+/* the months over the columns, and today */
+.gr__row--months { margin-bottom: 14px; }
+.gr__row--months b {
+  grid-column: var(--c) / span 8; grid-row: 1;
+  font: 400 12px / 1 var(--font-text); color: var(--hx-muted); white-space: nowrap;
+}
+.gr__row--months b.is-today { grid-column: var(--c) / span 5; padding-left: 10px; font-weight: 500; color: var(--hx-blue); }
+
+/* the grades, one ink square each, the grade inside */
+.gr__row--grades { margin-bottom: 12px; }
+.gr__row--grades .gr__t { color: var(--hx-muted); }
+.gr__row--grades i.q {
+  display: grid; place-items: center; background: var(--hx-ink); color: var(--hx-on-ink);
+  font: 500 clamp(8px, .7vw, 10.5px) / 1 var(--font-text); font-style: normal; font-variant-numeric: tabular-nums;
+}
+
+/* how a topic stood that day */
+.gr i.n { background: var(--hx-cell-fill, #eceff4); }
+.gr i.w { background: var(--hx-g3); }
+.gr i.m { background: var(--hx-g5); }
+.gr i.s { background: var(--hx-g7); }
+.gr i.f { box-shadow: inset 0 0 0 1px var(--hx-line); }
+/* graded that day: an ink ring */
+.gr i.g { box-shadow: inset 0 0 0 1.5px var(--hx-ink); }
+.gr i.s.g { box-shadow: inset 0 0 0 1.5px var(--hx-ink), inset 0 0 0 2.5px #fff; }
+/* a finished session: a white pip */
+.gr i.x { background-image: linear-gradient(#fff, #fff); background-size: 36% 36%; background-position: center; background-repeat: no-repeat; }
+/* a planned session: hollow, in blue */
+.gr i.o { box-shadow: inset 0 0 0 1.5px var(--hx-blue); }
+.gr i.o:not(.f) { box-shadow: inset 0 0 0 1.5px var(--hx-blue), inset 0 0 0 3px #fff; }
+
+/* a rule picks out the days it changed */
+.gr__graph[data-r] .gr__row:not(.gr__row--grades) i { opacity: .13; }
+.gr__graph[data-r="g"] .gr__row:not(.gr__row--grades) i.g,
+.gr__graph[data-r="x"] .gr__row:not(.gr__row--grades) i:is(.x, .o),
+.gr__graph[data-r="k"] .gr__row:not(.gr__row--grades) i.k { opacity: 1; }
+.gr__graph[data-r="x"] .gr__row--grades i.q,
+.gr__graph[data-r="k"] .gr__row--grades i.q { opacity: .13; }
+
+/* the key */
+.gr__key {
+  list-style: none; margin: 0 0 auto; padding: 28px 16px 48px; flex: none;
+  display: flex; flex-wrap: wrap; gap: 10px 24px;
+  font: 400 12.5px / 1 var(--font-text); color: var(--hx-muted);
+}
+.gr__key li { display: flex; align-items: center; gap: 8px; }
+.gr__key i { width: 12px; height: 12px; }
+.gr__key li:nth-child(5) { margin-left: 10px; padding-left: 22px; border-left: 1px solid var(--hx-line); }
+
+/* the rules */
+.gr__rules {
+  list-style: none; margin: 0; padding: 0; flex: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hx-line);
+}
+.gr__rules li + li { border-left: 1px solid var(--hx-line); }
+.gr__rule {
+  display: grid; align-content: start; gap: 8px; width: 100%; height: 100%;
+  padding: 30px 16px 34px; border: 0; background: transparent; cursor: pointer;
+  font: 400 14px / 1.45 var(--font-text); color: var(--hx-muted); text-align: left;
+  transition: background-color .2s ease;
+}
+.gr__rule > b { font: 500 19px / 1.2 var(--font-display); letter-spacing: -.015em; color: var(--hx-ink); }
+.gr__eg { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--hx-line); font-size: 13px; color: var(--hx-ink); font-variant-numeric: tabular-nums; }
+.gr__rule:hover, .gr__rule.is-lit { background: var(--hx-g1); }
+.gr__rule[aria-pressed="true"] { background: var(--hx-g1); box-shadow: inset 0 2px 0 var(--hx-blue); }
+.gr__rule:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: -2px; }
+
+/* the note that follows the mouse over the graph */
+.gr__tip {
+  position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 7px 10px; background: var(--hx-ink); color: var(--hx-on-ink);
+  font: 400 12px / 1.35 var(--font-text); white-space: nowrap;
+}
+.gr__tip b { font-weight: 500; }
+
+/* ---------------------------------------------------------------- today
+   A blue line down the middle of today's column (grades.js adds it). */
+.gr__now {
+  position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px;
+  background: var(--hx-blue); box-shadow: 0 0 0 1px #fff; pointer-events: none;
+  /* the centre of day --c */
+  left: calc(var(--lab) + (var(--c) + .5) * (100% - var(--lab) + var(--gap)) / 70 - var(--gap) / 2);
+}
+
+/* pointing at a topic brings its row forward */
+.gr__graph:not([data-r]) .gr__rows:has(.gr__row:not(.gr__row--grades):hover) .gr__row:not(.gr__row--grades):not(:hover) .gr__cells > i { opacity: .3; }
+.gr__row:not(.gr__row--grades):hover .gr__t { color: var(--hx-blue); }
+
+/* ---------------------------------------------------------------- the graph resolves
+   Once, as the curtain lifts off it: every square lands at its own moment, flashing ink or a
+   bright blue for a beat before it shows how its topic stood that day. grades.js sets --d and
+   --flash per square and swaps .is-waiting for .is-in. */
+.gr__graph.is-waiting .gr__cells > i { opacity: 0; transition: none; }
+/* no fades while it resolves (a transition would outrank the animation and bring every square in at once) */
+.gr__graph.is-in .gr__cells > i { transition: none; animation: gr-px .26s steps(1, end) var(--d, 0ms) backwards; }
+@keyframes gr-px {
+  from { opacity: 0; }
+  1%, to { opacity: 1; background-color: var(--flash, var(--hx-ink)); box-shadow: none; }
+}
+
+/* ---------------------------------------------------------------- smaller screens */
+@media (max-width: 1279px) {
+  main > section.gr > .wrap > .gr__board { --lab: 140px; --gap: 2px; }
+  .gr__graph { min-width: calc(var(--lab) + 70 * 9px); }
+}
+@media (max-width: 1023px) {
+  .gr__head { row-gap: 18px; }
+  .gr__title, .gr__lead { grid-column: 1 / -1; }
+  .gr__rules { grid-template-columns: minmax(0, 1fr); }
+  .gr__rules li + li { border-left: 0; border-top: 1px solid var(--hx-line); }
+  .gr__key li:nth-child(5) { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+@media (max-width: 639px) {
+  main > section.gr > .wrap > .gr__board { --lab: 118px; }
+  .gr__head { padding-inline: 0; }
+  .gr__title { font-size: clamp(34px, 9.6vw, 42px); }
+  .gr__lead { font-size: 15px; }
+  .gr__graph { min-width: calc(var(--lab) + 70 * 12px); }
+  .gr__cap > span:last-child { display: none; }
+  .gr__rule { padding-block: 16px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr__cells > i, .gr__rule, .gr__t { transition: none; }
+  .gr__graph.is-waiting .gr__cells > i { opacity: 1; }
+  .gr__graph.is-in .gr__cells > i { animation: none; }
+  .gr.is-veiled .gr__ln > span, .gr.is-veiled .gr__lead { transform: none; opacity: 1; }
+}

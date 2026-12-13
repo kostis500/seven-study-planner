@@ -1,0 +1,23 @@
+{
+  "title": "USMLE",
+  "track": "pro",
+  "summary": "Confirm the Step and use its official content outline and sample items. Work through one practice vignette by explaining which findings matter, what alternatives you considered, and which details would change your conclusion.",
+  "priority": 36,
+  "match": "\\busmle\\b",
+  "coaching": [
+    "Confirm the Step and current exam outline. Use isolated educational vignettes or official samples tied to that Step.",
+    "Ask which findings change the student’s reasoning and what competing explanation remains possible. Give feedback on the decision point, then change one relevant vignette detail.",
+    "Keep the exercise educational and separate from advice about an actual patient."
+  ],
+  "example": "Give me a fictional USMLE study vignette and ask me to explain the strongest clue.",
+  "sources": [
+    "https://www.usmle.org/prepare-your-exam"
+  ],
+  "subjects": {
+    "USMLE": {
+      "focus": "Step-specific reasoning from patient vignettes, mechanisms and patient-care principles in educational contexts.",
+      "practice": "Use a fictional or official sample and explain which clue supports the first branch in your reasoning.",
+      "check": "Separate relevant details from distractors and compare against a current source for your Step."
+    }
+  }
+}
