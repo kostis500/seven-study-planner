@@ -8,8 +8,10 @@
     <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/SQLite-local-2453D4?style=flat-square&amp;logo=sqlite&amp;logoColor=white" alt="Local SQLite storage"></a>
     <a href="#data-and-ai-access"><img src="https://img.shields.io/badge/AI-off%20by%20default-243CF1?style=flat-square" alt="External AI off by default"></a>
   </p>
-  <p><a href="#run-seven">Run Seven</a> · <a href="#try-it">Try it</a> · <a href="#project-map">Project map</a></p>
-  <img src="./docs/assets/seven-week.png" alt="Seven's weekly calendar showing study blocks and a math homework session split into two parts." width="960">
+  <p><a href="https://youtu.be/CNWee_l4TIE">Watch the 3-minute demo</a> · <a href="#run-seven">Run Seven</a> · <a href="#try-it">Try it</a> · <a href="#project-map">Project map</a></p>
+  <a href="https://youtu.be/CNWee_l4TIE">
+    <img src="./docs/assets/seven-demo-thumbnail.jpg" alt="Watch the Seven demo for Ryze Hacks 2026 on YouTube" width="960">
+  </a>
 </div>
 
 ## Run Seven
