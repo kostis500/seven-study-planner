@@ -23,6 +23,70 @@
   const over = (s) => s.day < weekday() || (s.day === weekday() && s.to <= nowMinutes());
   const missed = (s) => !s.done && over(s) && study.under() !== s.id;
 
+  function recommendation(todayOnly = false) {
+    const active = all.find((s) => !s.done && s.id === study.under() && s.day === weekday());
+    const ready = all.filter((s) => !s.done && !over(s) && (!todayOnly || s.day === weekday()));
+    function testDate(s) {
+      const test = testFor(s);
+      return test && test.date >= SevenData.day(dateOf(s.day)) ? ahead(test.date) : 99;
+    }
+    return active ?? ready.sort((a, b) => a.day - b.day || testDate(a) - testDate(b)
+      || Number(b.topic === 'weak') - Number(a.topic === 'weak') || a.from - b.from)[0];
+  }
+
+  const personal = $('.tw__personal'), focusText = $('.tw__focus-text'), focusOpen = $('.tw__focus-open'), focusShort = $('.tw__focus-short');
+  const preference = $('.tw__preference'), preferenceStatus = $('.tw__preference-status');
+  const dismissed = new Set();
+  let focusSession, earlier;
+  const preferenceKey = (suggestion) => `${suggestion.subject}:${suggestion.time}`;
+  function writePersonal() {
+    focusSession = recommendation();
+    personal.hidden = !focusSession;
+    if (focusSession) {
+      const s = focusSession, test = testFor(s), next = s.nextStep || SevenData.resumeNote(s.subject, s.id);
+      const reason = test && test.date >= SevenData.day(dateOf(s.day)) ? `Your ${nameOf(test)} is ${inDays(ahead(test.date))}.`
+        : s.topic === 'weak' ? 'You marked this topic weak.' : '';
+      set(focusText, [`${s.title} · ${s.name} · ${dayName(s.day, 'long')} at ${clock(s.from)} · ${s.minutes} min.`,
+        reason, next && `Pick up here: ${next}`].filter(Boolean).join(' '));
+      set(focusOpen, s.day !== weekday() ? 'See session' : study.under() === s.id ? 'Open timer' : 'Start session');
+      focusShort.hidden = s.day !== weekday() || !study.own(s) || s.minutes <= 10
+        || !SevenPlanner.eligible(s) || study.stateOf(s).state !== 'idle';
+      set(focusShort, `Make it ${Math.max(10, s.minutes - 10)} min`);
+    }
+    earlier = SevenPlanner.earlierSuggestion(SevenData.state);
+    preference.hidden = !earlier || dismissed.has(preferenceKey(earlier));
+    if (!preference.hidden) {
+      set($('p', preference), `You moved ${earlier.count} ${subjectOf(earlier.subject).name} sessions to around ${clock(minutes(earlier.time))}. Suggest that time when there’s room?`);
+    }
+  }
+  focusOpen.addEventListener('click', () => {
+    const s = focusSession;
+    if (!s || s.done) return;
+    if (s.day !== weekday()) { window.Seven.week.card(s); return; }
+    if (study.under() !== s.id) study.toggle(s);
+    window.Seven.openTodaySession(s);
+    location.hash = '#today';
+  });
+  focusShort.addEventListener('click', () => {
+    const s = focusSession;
+    if (!s || focusShort.hidden) return;
+    study.update(s, { minutes: Math.max(10, s.minutes - 10) });
+  });
+  $('.tw__pref-accept').addEventListener('click', async () => {
+    if (!earlier || preference.hidden) return;
+    SevenData.state.subjects.find((s) => s.id === earlier.subject).preferredStart = earlier.time;
+    document.dispatchEvent(new Event('seven:preferences'));
+    if (await SevenData.save()) {
+      preferenceStatus.hidden = false;
+      set(preferenceStatus, 'Preference saved. You can change it in Settings under Study profile.');
+    }
+  });
+  $('.tw__pref-dismiss').addEventListener('click', () => {
+    if (!earlier) return;
+    dismissed.add(preferenceKey(earlier));
+    writePersonal();
+  });
+
   let view = 'day', held = null;                                  // by day or by subject; the session whose card is open
   let drag = null, dragged = false;
   let last = null, fading = 0;                                    // { text, back } after a change, until the next one
@@ -169,19 +233,21 @@
   }
 
   /* ================================================================ sessions that didn't happen, and what just moved */
-  const noteText = $('span', note), noteButton = $('button', note), plan = $('.tw__plan', page);
+  const noteText = $('span', note), noteButton = $('button', note), plan = $('.tw__fill', page);
   // an empty week, filled in one go: planner.js decides what goes where, and Undo takes it all out again
-  plan.addEventListener('click', (e) => {
-    const perDay = Number(e.target.closest('[data-pace]')?.dataset.pace);
-    if (!perDay) return;
+  function draftWeek() {
     const exam = (s) => Boolean(window.SevenCatalog.find(s.name)?.item.exam);
-    const made = window.SevenPlanner.plan(SevenData.state, { perDay, days: 7 - weekday(), ends: exam, need: (s) => (s.gap ?? 1) / 2 }).map(({ session }) => study.add(session));
+    return SevenPlanner.plan(SevenData.state, { days: 7 - weekday(), ends: exam, need: (s) => (s.gap ?? 1) / 2 });
+  }
+  $('button', plan).addEventListener('click', () => {
+    const made = draftWeek().map(({ session }) => study.add(session));
     if (made.length) tell(`${some(made.length)} planned`, () => made.forEach((s) => study.remove(s)));
     field.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
   });
   function writeNote() {
-    const coming = all.some((s) => !s.done && !over(s)), length = SevenData.estimateMinutes();
-    plan.hidden = !PLAN.subjects.length || coming || !openings({ subject: PLAN.subjects[0].id, minutes: length, day: -1, from: 0, to: 0 }).length;
+    writePersonal();
+    const coming = all.some((s) => !s.done && !over(s));
+    plan.hidden = coming || !draftWeek().length;
     if (!plan.hidden) set($('b', plan), all.length ? 'Nothing left this week.' : 'Nothing planned yet.');
     const late = all.filter(missed);
     const room = late.some((s) => openings(s).length);
@@ -499,7 +565,7 @@
   document.addEventListener('seven:pick', (e) => { picked = e.detail; run(); });
   let seen = '';
   document.addEventListener('seven:study', () => {                 // twice a second while a session runs, so only redraw for a change
-    const key = JSON.stringify([nowMinutes(), weekday(), study.under(), SevenData.estimateMinutes(), PLAN.upcoming, PLAN.week.events, ...all.map((s) => [s.id, s.day, s.from, s.title, s.subject, s.minutes, s.done])]);
+    const key = JSON.stringify([nowMinutes(), weekday(), study.under(), SevenData.estimateMinutes(), PLAN.upcoming, PLAN.week.events, SevenData.state.weeks[SevenData.monday()]?.moves, ...all.map((s) => [s.id, s.day, s.from, s.title, s.subject, s.minutes, s.done, s.nextStep])]);
     if (key === seen || drag) return;
     seen = key; write(); refresh();
   });
@@ -507,6 +573,7 @@
     ranked.sort(byNeed);
     write();
   });
+  document.addEventListener('seven:preferences', writeNote);
   addEventListener('hashchange', () => { close(); drop(false); last = null; writeNote(); });
   let width = 0;
   new ResizeObserver(() => { if (field.clientWidth !== width) { width = field.clientWidth; close(); refresh({ jump: true }); } }).observe(field);
@@ -515,7 +582,7 @@
 
   // what weeksearch.js works with
   window.Seven.week = {
-    all, events, windows, ranked, fits, nearest, openings, place, dayName, dateOf, over, missed, shift, undo, tell, drawOut,
+    all, events, windows, ranked, fits, nearest, openings, place, dayName, dateOf, over, missed, shift, undo, tell, drawOut, recommendation,
     canUndo: () => Boolean(last?.back), view: () => view, turn,
     // open a session's card wherever it is, turning back to the days first
     card: (s) => turn('day', () => { if (agenda) buttonOf(s).scrollIntoView({ block: 'center' }); open(s); }),

@@ -205,19 +205,23 @@
       const gap = gaps({ ...f, minutes: null })[0];
       if (!gap) return say(`${upper(span(f))} isn’t free.`);
       const start = Math.ceil(Math.max(gap.from, f.at) / 5) * 5, room = gap.to - start, spot = { day: gap.day, from: start };
-      const rows = [...all.filter((s) => week.missed(s) && week.fits(s, spot.day, spot.from)).map((s) => moveRow(s, spot)), ...(room >= 10 ? ranked.map((x) => addRow(x, 'Extra practice', spot, Math.min(f.minutes ?? estimateMinutes(), room))) : [])];
+      const rows = [...all.filter((s) => week.missed(s) && week.fits(s, spot.day, spot.from)).map((s) => moveRow(s, spot)), ...(room >= 10 ? ranked.map((x) => addRow(x, 'Extra practice', spot, Math.min(f.minutes ?? estimateMinutes(x.id), room))) : [])];
       return { found: () => false, rows };
     }
 
     if (verb === 'add') {
-      const subject = subjectIn(f.words), mine = subject ? wordsOf(subject) : [], minutes = Math.min(120, Math.max(10, f.minutes ?? estimateMinutes()));
+      const subject = subjectIn(f.words), mine = subject ? wordsOf(subject) : [];
+      const length = (id) => Math.min(120, Math.max(10, f.minutes ?? estimateMinutes(id)));
       const rest = { days: f.days, at: f.at, from: f.from, to: f.to };
-      const row = (x, title) => { const to = seat({ subject: x.id, minutes, day: -1, from: 0, to: 0 }, rest); return to && addRow(x, title, to, minutes); };
-      if (!subject) { const rows = ranked.map((x) => row(x, 'Extra practice')).filter(Boolean); return rows.length ? { found: () => false, rows } : say(`No room for ${minutes} minutes ${span(rest) || 'this week'}.`); }
+      const row = (x, title) => {
+        const minutes = length(x.id), to = seat({ subject: x.id, minutes, day: -1, from: 0, to: 0 }, rest);
+        return to && addRow(x, title, to, minutes);
+      };
+      if (!subject) { const rows = ranked.map((x) => row(x, 'Extra practice')).filter(Boolean); return rows.length ? { found: () => false, rows } : say(`No room for another session ${span(rest) || 'this week'}.`); }
       // any words left over are its title, as you typed them
       const extra = f.words.filter((w) => !mine.some((m) => m.startsWith(w)) && !LEVEL.has(w)), asTyped = typed.split(/\s+/).filter((w) => extra.includes(plain(w).replace(/[^\p{L}\p{N}.]/gu, ''))).join(' ') || extra.join(' ');
       const made = row(subject, asTyped ? upper(asTyped).slice(0, 60) : 'Extra practice');
-      return made ? { found: () => false, rows: [made] } : say(`No room for ${minutes} minutes${span(rest) ? `, ${span(rest)}` : ' this week'}.`);
+      return made ? { found: () => false, rows: [made] } : say(`No room for ${length(subject.id)} minutes${span(rest) ? `, ${span(rest)}` : ' this week'}.`);
     }
 
     const hits = match(f);
@@ -286,7 +290,7 @@
       tests && fillRow('Left before tests', some(tests), 'tests'),
       fillRow('Free time', 'Gaps you can fill', 'week'),
       away && { ...fillRow(`Move ${away.title} to Sunday`, away.name, 'week'), icon: icon.go },
-      low && fillRow(`Add ${estimateMinutes()} min ${subjectOf(low.id).short ?? low.name}`, 'A session of your own', 'plus'),
+      low && fillRow(`Add ${estimateMinutes(low.id)} min ${subjectOf(low.id).short ?? low.name}`, 'A session of your own', 'plus'),
       busy != null && { ...fillRow(`Busy ${week.dayName(busy, 'long')}`, 'Moves that day’s sessions', 'week'), icon: icon.go },
       fillRow(week.view() === 'day' ? 'By subject' : 'By day', 'Rearrange the week', 'grades'),
     ].filter(Boolean);

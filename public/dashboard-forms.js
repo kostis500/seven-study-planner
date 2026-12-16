@@ -62,7 +62,7 @@
   let editingWeekItem = null, customWeekMinutes = false;
   function suggestWeekMinutes() {
     if (editingWeekItem || customWeekMinutes) return;
-    const suggested = String(wf.kind.value === 'event' ? sessionMinutes() : estimateMinutes());
+    const suggested = String(wf.kind.value === 'event' ? sessionMinutes() : estimateMinutes(wf.subject.value));
     if (wf.minutes.value !== suggested) wf.minutes.value = suggested;
   }
   function editWeek(item) {
@@ -110,6 +110,7 @@
         }, `Remove busy time ${event.title}`)))));
   }
   wf.kind.addEventListener('change', weekFields);
+  wf.subject.addEventListener('change', suggestWeekMinutes);
   wf.minutes.addEventListener('input', () => { customWeekMinutes = true; });
   weekDays(); weekFields(); showEvents();
   let currentWeek = SevenData.monday(), events = JSON.stringify(PLAN.week.events);
@@ -159,7 +160,11 @@
     return scale;
   }
   gf.subject.addEventListener('change', gradeField);
-  gradeForm.addEventListener('reset', () => setTimeout(gradeField));
+  // tests, exams and term grades all count; the example name follows the type
+  const EXAMPLES = { test: 'Unit 3 test', exam: 'Mock exam, Paper 1', term: 'Autumn term' };
+  const kindField = () => { gf.what.placeholder = EXAMPLES[gf.kind.value] ?? EXAMPLES.test; };
+  gf.kind.addEventListener('change', kindField);
+  gradeForm.addEventListener('reset', () => setTimeout(() => { gradeField(); kindField(); }));
   function gradesChanged() {
     document.dispatchEvent(new Event('seven:grades'));
     return save();
@@ -179,6 +184,7 @@
       gradeBeingEdited = grade;
       location.hash = 'new-grade';
       gf.subject.value = grade.subject; gf.what.value = grade.what; gf.date.value = grade.date;
+      gf.kind.value = grade.kind ?? 'test'; kindField();
       const scale = gradeField();
       (scale.letters ? gf.letter : gf.grade).value = scale.show(grade.grade).replace('%', ''); gf.topics.value = grade.topics.join('\n');
       tell(gradeForm, 'Editing a saved grade.');
@@ -186,8 +192,13 @@
     },
   };
   window.Seven.grades = grades;
-  addEventListener('hashchange', () => {
-    if (location.hash === '#new-grade') return;
+  addEventListener('hashchange', (e) => {
+    if (location.hash === '#new-grade') {
+      // from a subject's page, the grade is for that subject
+      const from = new URL(e.oldURL).hash;
+      if (!gradeBeingEdited && from.startsWith('#subject/') && subjectOf(from.slice(9))) { gf.subject.value = from.slice(9); gradeField(); }
+      return;
+    }
     gradeBeingEdited = null; gradeForm.reset(); gf.date.value = day(); tell(gradeForm, '');
   });
   gradeForm.addEventListener('submit', (e) => {
@@ -196,7 +207,7 @@
     if (!subjectOf(gf.subject.value) || !what || !gf.date.value || grade == null || !validTopics(topics)) {
       return tell(gradeForm, !gf.subject.value ? 'Choose a subject.' : grade == null ? `Enter a grade from ${scale.range}${scale.step < 1 || scale.step > 1 ? `, in steps of ${scale.step}` : ''}.` : 'Enter an assessment and a date. Use up to 60 topics of 80 characters each.');
     }
-    const values = { subject: gf.subject.value, what, date: gf.date.value, grade, topics };
+    const values = { subject: gf.subject.value, kind: gf.kind.value, what, date: gf.date.value, grade, topics };
     if (gradeBeingEdited) { Object.assign(gradeBeingEdited, values); gradesChanged(); }
     else grades.add(values);
     location.hash = 'grades';
@@ -289,6 +300,31 @@
   showSubjects();
   sf.scale.value = usualScale(); targets();
 
+  const preferences = $('#study-preferences-form'), pf = fields(preferences);
+  options(pf.subject, 'Choose a subject');
+  preferences.hidden = !state.subjects.length;
+  const preferenceSubject = () => state.subjects.find((s) => s.id === pf.subject.value);
+  function showPreferences() {
+    const subject = preferenceSubject();
+    pf.preferredStart.value = subject?.preferredStart ?? '';
+    pf.preferredMinutes.value = subject?.preferredMinutes ?? '';
+    tell(preferences, '');
+    suggestWeekMinutes();
+  }
+  pf.subject.addEventListener('change', showPreferences);
+  document.addEventListener('seven:preferences', showPreferences);
+  preferences.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const subject = preferenceSubject();
+    if (!subject) return;
+    submit(preferences, () => {
+      subject.preferredStart = pf.preferredStart.value || undefined;
+      subject.preferredMinutes = pf.preferredMinutes.value ? Number(pf.preferredMinutes.value) : undefined;
+      document.dispatchEvent(new Event('seven:preferences'));
+      return save();
+    }, () => tell(preferences, 'Subject preferences saved.'));
+  });
+
   const profileForm = $('#profile-form');
   const profileFields = fields(profileForm);
   for (const key of ['name', 'level', 'goal']) profileFields.namedItem(key).value = state.profile?.[key] ?? '';
@@ -316,6 +352,118 @@
       suggestWeekMinutes();
       return save();
     }, () => tell(profileForm, 'Study profile saved.'));
+  });
+
+  const programForm = $('#study-program-form');
+  const { mode, sessionsPerDay, sessionMinutes: programMinutes } = fields(programForm);
+  const savedProgram = state.studyProgram;
+  mode.value = savedProgram?.mode ?? 'normal';
+  sessionsPerDay.value = savedProgram?.custom?.sessionsPerDay ?? SevenPlanner.programPaces.normal;
+  programMinutes.value = savedProgram?.custom?.sessionMinutes ?? sessionMinutes();
+  function showProgramFields() {
+    for (const input of [sessionsPerDay, programMinutes]) {
+      input.closest('label').hidden = input.disabled = mode.value !== 'custom';
+    }
+  }
+  showProgramFields();
+  programForm.addEventListener('input', () => tell(programForm, ''));
+  mode.addEventListener('change', showProgramFields);
+  programForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    tell(programForm, '');
+    submit(programForm, () => {
+      const program = { ...state.studyProgram, mode: mode.value };
+      if (mode.value === 'custom') {
+        program.custom = { sessionsPerDay: sessionsPerDay.valueAsNumber, sessionMinutes: programMinutes.valueAsNumber };
+      }
+      state.studyProgram = program;
+      return save();
+    }, () => tell(programForm, 'Study program saved.'));
+  });
+
+  /* dream university: pick one, see what it would change, save it. Goals and pace only ever go up, and
+     removing it leaves them as they are. universities.js knows the places and what each asks for. */
+  const universities = window.SevenUniversities;
+  const dreamForm = $('#dream-form'), dreamSearch = $('#dream-search'), dreamTier = fields(dreamForm).tier;
+  const dreamChanges = $('.df__dream-changes', dreamForm), dreamRemove = $('.df__dream-remove', dreamForm);
+  let dream = state.profile?.dream ?? null;
+  // what's in the box: the place picked, or a name typed that isn't on the list
+  const dreamTyped = () => {
+    const name = dreamSearch.value.trim().replace(/\s+/g, ' ');
+    if (!name) return null;
+    if (dream && name === dream.name) return dream;
+    const country = state.profile?.country;
+    return { name, ...(country ? { country } : {}), tier: dreamTier.value || 'standard' };
+  };
+  function writeDream() {
+    const chosen = dreamTyped(), saved = state.profile?.dream;
+    dreamTier.closest('label').hidden = !chosen;
+    if (chosen) dreamTier.value = chosen.tier;
+    dreamRemove.hidden = !saved;
+    const list = chosen ? universities.changes(state, chosen) : [];
+    const same = saved && chosen && saved.name === chosen.name && saved.tier === chosen.tier;
+    dreamChanges.hidden = !chosen || (same && !list.length);
+    $('ul', dreamChanges).replaceChildren(...list.map(({ text }) => make('li', { textContent: text })));
+    $('ul', dreamChanges).hidden = !list.length;
+    let note = $('p', dreamChanges);
+    if (!note) { note = make('p'); dreamChanges.append(note); }
+    note.hidden = list.length > 0;
+    note.textContent = 'Your goals and pace already match. Nothing else changes.';
+  }
+  dreamSearch.value = dream?.name ?? '';
+  universities.picker({
+    input: dreamSearch,
+    list: $('#dream-options'),
+    country: () => state.profile?.country ?? '',
+    pick(place) { dream = place; tell(dreamForm, ''); writeDream(); },
+  });
+  // typing a new name starts it again from standard entry, until one is picked from the list
+  dreamSearch.addEventListener('input', () => {
+    if (dream && dreamSearch.value.trim() !== dream.name) { dream = null; dreamTier.value = 'standard'; }
+    tell(dreamForm, ''); writeDream();
+  });
+  dreamTier.addEventListener('change', () => {
+    const chosen = dreamTyped();
+    if (chosen) dream = { ...chosen, tier: dreamTier.value };
+    writeDream();
+  });
+  writeDream();
+  dreamForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    tell(dreamForm, '');
+    const chosen = dreamTyped();
+    if (!chosen) { tell(dreamForm, 'Search for a university first, or choose Remove.'); dreamSearch.focus(); return; }
+    const list = universities.changes(state, chosen);
+    submit(dreamForm, () => {
+      for (const { run } of list) run(state);
+      dream = chosen;
+      state.profile = { ...state.profile, dream: chosen };
+      document.dispatchEvent(new Event('seven:grades'));
+      mode.value = state.studyProgram?.mode ?? 'normal';
+      sessionsPerDay.value = state.studyProgram?.custom?.sessionsPerDay ?? sessionsPerDay.value;
+      showProgramFields();
+      return save();
+    }, () => {
+      writeDream();
+      const goals = list.filter(({ kind }) => kind === 'goal').length, pace = list.some(({ kind }) => kind === 'pace');
+      const did = [goals ? `${goals} ${goals === 1 ? 'goal' : 'goals'} raised` : '', pace ? `pace set to ${SevenPlanner.sessionsPerDay(state)} sessions a day` : ''].filter(Boolean).join(' and ');
+      tell(dreamForm, `${chosen.name} saved.${did ? ` ${did[0].toUpperCase()}${did.slice(1)}.` : ''}`);
+    });
+  });
+  dreamRemove.addEventListener('click', () => {
+    if (!state.profile?.dream) return;
+    submit(dreamForm, () => {
+      const { dream: _, ...rest } = state.profile;
+      state.profile = rest;
+      dream = null;
+      dreamSearch.value = '';
+      document.dispatchEvent(new Event('seven:grades'));
+      return save();
+    }, () => {
+      writeDream();
+      tell(dreamForm, 'Dream university removed. Your goals and pace stay as they are.');
+      dreamSearch.focus();
+    });
   });
 
   const hoursForm = $('#availability-form');

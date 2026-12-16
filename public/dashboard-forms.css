@@ -224,3 +224,9 @@
 .df__looks input:hover + span { border-color: var(--hx-blue); }
 .df__looks input:focus-visible + span { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
 .df__looks small { font-size: .78rem; opacity: .8; }
+/* Dream university: what saving it would change */
+.df__dream-changes { padding: .75rem .875rem; border: 1px solid var(--hx-grid); }
+.df__dream-changes h3 { margin: 0 0 .4rem; font-size: .875rem; font-weight: 600; }
+.df__dream-changes ul { display: grid; gap: .3rem; margin: 0; padding-inline-start: 1.1rem; font-size: .875rem; }
+.df__dream-changes p { margin: 0; color: var(--hx-muted); font-size: .875rem; }
+.df__dream-changes[hidden] { display: none; }

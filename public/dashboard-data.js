@@ -2,7 +2,8 @@ const SevenData = (() => {
   const { account, email, demo, revision: initialRevision, state } = JSON.parse(document.getElementById('dashboard-data').textContent);
   const id = () => crypto.randomUUID();
   const sessionMinutes = () => state.profile?.sessionMinutes ?? 35;
-  const estimateMinutes = () => SevenPlanner.estimateMinutes(state);
+  const estimateMinutes = (subject) => state.subjects.find((s) => s.id === subject)?.preferredMinutes ?? SevenPlanner.estimateMinutes(state);
+  const resumeNote = (subject, sessionId) => SevenPlanner.resumeNote(state, subject, sessionId);
   const day = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   function monday() {
     const date = new Date();
@@ -34,7 +35,9 @@ const SevenData = (() => {
   }
   function serialize() {
     // A computed average belongs to the dashboard view, and is rebuilt from the stored grades.
-    return JSON.stringify({ ...state, subjects: state.subjects.map(({ id, name, short, topics, scale, target, track }) => ({ id, name, short, topics, scale, target, track })) });
+    return JSON.stringify({ ...state, subjects: state.subjects.map(({ id, name, short, topics, scale, target, track, preferredStart, preferredMinutes }) => ({
+      id, name, short, topics, scale, target, track, preferredStart, preferredMinutes,
+    })) });
   }
   async function send() {
     while (serialize() !== committed) {
@@ -151,7 +154,7 @@ const SevenData = (() => {
   addEventListener('pageshow', (event) => {
     if (event.persisted && serialize() === committed) location.reload();
   });
-  return { account, email, demo, state, id, day, monday, blankWeek, save, importLegacy, sessionMinutes, estimateMinutes, dashboardJSON: serialize };
+  return { account, email, demo, state, id, day, monday, blankWeek, save, importLegacy, sessionMinutes, estimateMinutes, resumeNote, dashboardJSON: serialize };
 })();
 
 const LEGACY_SUBJECTS = [

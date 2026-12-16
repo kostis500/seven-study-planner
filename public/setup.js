@@ -465,6 +465,44 @@
   ].sort((a, b) => a.n - b.n);
   function datesChanged() { scene.days(upcoming().map(({ n }) => n)); narrate(); }
 
+  /* the dream university: picking one fills in the goals it asks for and the pace for the first week. Only upwards,
+     so a goal you already set higher stays, and "I'll plan it myself" stays yours. universities.js knows the places. */
+  const universities = window.SevenUniversities, dreamSearch = find('#dream-search'), dreamTier = field('dreamTier');
+  const dreamPicked = find('.dream__picked'), dreamNote = find('.dream__note');
+  let dream = initialProfile.dream ?? null, dreamLine = '';
+  dreamSearch.value = dream?.name ?? '';
+  function useDream() {
+    dreamPicked.hidden = !dream;
+    if (!dream) return;
+    dreamTier.value = dream.tier;
+    const list = universities.changes({ subjects: selected(), studyProgram: { mode: field('pace').value || 'normal' } }, dream);
+    let goals = 0, pace = '';
+    for (const change of list) {
+      if (change.kind === 'goal') { const subject = selected().find(({ id }) => id === change.subject); if (subject) { subject.target = change.aim; goals += 1; } }
+      else if (change.kind === 'pace' && field('pace').value) { field('pace').value = universities.TIERS[dream.tier].pace; pace = universities.TIERS[dream.tier].pace; }
+    }
+    showGoals();
+    const done = [goals && `${count(goals, 'goal')} raised to match`, pace && `your first week set to ${pace === 'strict' ? 'Strict, 3 sessions a day' : 'Normal, 2 sessions a day'}`].filter(Boolean);
+    dreamNote.textContent = done.length ? `${done.join(', and ')}. Change any of it below.` : selected().length ? 'Your goals already fit. Nice.' : 'Add subjects and their goals will follow.';
+    dreamLine = `${dream.name}. Let’s get you there.`;
+    narrate();
+  }
+  universities.picker({ input: dreamSearch, list: find('#dream-options'), country: () => country, pick(place) { dream = place; useDream(); } });
+  dreamSearch.addEventListener('input', () => {
+    const typed = dreamSearch.value.trim().replace(/\s+/g, ' ');
+    if (!typed) { dream = null; useDream(); }
+  });
+  dreamTier.addEventListener('change', () => { if (dream) { dream = { ...dream, tier: dreamTier.value }; useDream(); } });
+  // a name typed but never picked from the list still counts
+  function dreamToSave() {
+    const typed = dreamSearch.value.trim().replace(/\s+/g, ' ').slice(0, 160);
+    if (!typed) return null;
+    if (dream?.name === typed) return dream;
+    return { name: typed, ...(country ? { country } : {}), tier: 'standard' };
+  }
+  dreamPicked.hidden = !dream;
+  if (dream) dreamTier.value = dream.tier;
+
   /* ================================================================ 5. your first week */
   const focus = new Set();
   const focusList = find('.focus__list');
@@ -483,11 +521,11 @@
   }
   let planned = [];
   function showPlan() {
-    const perDay = Number(field('pace').value || 0);
-    planned = perDay ? window.SevenPlanner.plan(saved, { perDay, focus: [...focus], ends: isExam }) : [];
+    const mode = field('pace').value;
+    planned = mode ? SevenPlanner.plan({ ...saved, studyProgram: { mode } }, { focus: [...focus], ends: isExam }) : [];
     const day = (date) => { const n = daysTo(date); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : new Date(`${date}T12:00`).toLocaleDateString('en-GB', { weekday: 'long' }); };
     const first = planned.slice(0, 6), days = [...new Set(first.map(({ date }) => date))];
-    find('.focus').hidden = !perDay || saved.subjects.length < 2;
+    find('.focus').hidden = !mode || saved.subjects.length < 2;
     find('.preview').hidden = !planned.length;
     find('.preview__list').replaceChildren(...days.map((date) => make('li', {}, make('b', { textContent: day(date) }), make('ul', {}, ...first.filter((one) => one.date === date).map(({ session }) =>
       make('li', {}, make('span', { textContent: session.start.replace(/^0/, '') }), make('span', { textContent: session.title }), make('span', { textContent: saved.subjects.find(({ id }) => id === session.subject).name })))))));
@@ -528,10 +566,11 @@
     }
     if (step === 4) {
       if (!selected().length) return 'Nothing to plan yet. Add a subject any time.';
-      if (!Number(field('pace').value)) return 'Your call. I’m here if you need me.';
+      if (!field('pace').value) return 'Your call. I’m here if you need me.';
       const total = planned.reduce((sum, { session }) => sum + session.minutes, 0);
       return planned.length ? `${count(planned.length, 'session')}, about ${count(Math.max(1, Math.round(total / 60)), 'hour')}. Ready when you are.` : 'There’s no study time to fill. Go back and open up a day.';
     }
+    if (dreamLine) { const said = dreamLine; dreamLine = ''; return said; }
     const ib = selected().filter((subject) => subject.scale === 'ib' && entryOf(subject)?.item.path.id === 'ib'), aims = ib.filter(({ target }) => target);
     if (aims.length) return aims.length === ib.length ? `Aiming for ${aims.reduce((sum, { target }) => sum + target, 0)} of ${ib.length * 7}. I like it.` : `${count(aims.length, 'goal')} set, ${ib.length - aims.length} to go.`;
     const next = upcoming()[0];
@@ -600,10 +639,14 @@
       next.profile.sessionMinutes = Number(field('sessionMinutes').value) || initialProfile.sessionMinutes;
     } else if (step === 3) {
       next.profile.goal = field('goal').value;
+      const chosen = dreamToSave();
+      if (chosen) next.profile.dream = chosen; else delete next.profile.dream;
       next.subjects = selected();
       return stepDates(next);
     } else {
       next.profile.step = null;
+      const mode = field('pace').value;
+      if (mode) next.studyProgram = { mode };
       for (const { week, session } of planned) {
         next.weeks[week] ??= { added: [], events: [], done: [], moves: {}, rest: {}, timer: null };
         next.weeks[week].added.push({ id: crypto.randomUUID(), ...session });

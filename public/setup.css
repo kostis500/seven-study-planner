@@ -267,3 +267,8 @@ body { background: var(--hx-bg); color: var(--hx-ink); }
   .dates__test > button { grid-column: 1 / -1; justify-self: start; min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .paths__tile { transition: none; } }
+/* the dream university, on the goals step */
+.dream__picked { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 10px 18px; align-items: end; }
+.dream__picked[hidden] { display: none; }
+.dream__note { margin: 0; padding-bottom: 12px; color: var(--hx-muted); font: 400 15px / 1.4 var(--font-text); }
+@media (max-width: 640px) { .dream__picked { grid-template-columns: minmax(0, 1fr); } .dream__note { padding-bottom: 0; } }

@@ -65,9 +65,10 @@
   const words = $('.td__words'), when = $('.td__when'), title = $('.td__title'), subject = $('.td__subject'), why = $('.td__why');
   const go = $('.td__go'), done = $('.td__done'), left = $('.td__left');
   const resume = $('.td__resume'), nextStep = resume.elements.nextStep, resumeStatus = $('.td__resume-status');
+  const finishNote = $('.td__finish-note'), pickup = $('.td__pickup');
   let chosen = null, shown = null, wasDone = false, under = study.under(), leaving = null;
   const feedbackArea = $('.td__feedback');
-  let feedbackKey, feedback;
+  let feedbackKey, feedback, completedSession;
 
   function drawFeedback() {
     const completed = SevenData.state.weeks[SevenData.monday()]?.done ?? [];
@@ -77,9 +78,14 @@
     const key = session ? JSON.stringify([session.id, session.title, session.minutes]) : '';
     if (key !== feedbackKey) {
       feedbackKey = key;
+      completedSession = session;
       feedback = session ? study.timeFeedback(session) : null;
       feedbackArea.replaceChildren(...(feedback ? [feedback.element] : []));
       feedbackArea.hidden = !feedback;
+      finishNote.hidden = !session;
+      set($('label', finishNote), session ? `Next step after ${session.title}` : '');
+      finishNote.elements.nextStep.value = session?.nextStep ?? '';
+      set($('.td__resume-status', finishNote), '');
     }
     feedback?.refresh();
   }
@@ -99,6 +105,9 @@
       set(resumeStatus, '');
     }
     resume.hidden = resumeHidden;
+    const previous = !resumeHidden && !s.nextStep ? SevenData.resumeNote(s.subject, s.id) : '';
+    pickup.hidden = !previous;
+    set(pickup, previous ? `Pick up here: ${previous}` : '');
     shown = s; wasDone = Boolean(s?.done);
     drawFeedback();
     subject.hidden = !s; go.hidden = !s;
@@ -145,17 +154,22 @@
     else study.toggle(shown);
   });
   done.addEventListener('click', () => { go.focus({ focusVisible: done.matches(':focus-visible') }); study.mark(shown, true); });
-  nextStep.addEventListener('input', () => set(resumeStatus, ''));
-  resume.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const session = shown, value = nextStep.value.trim() ? nextStep.value : '';
-    if (!session || session.done) return;
-    nextStep.value = value;
-    set(resumeStatus, '');
-    if (await study.saveNextStep(session, value) && shown === session && !resume.hidden && nextStep.value === value) {
-      set(resumeStatus, value ? 'Next step saved.' : 'Next step cleared.');
-    }
-  });
+  function bindNextStep(form, sessionOf) {
+    const input = form.elements.nextStep, status = $('.td__resume-status', form);
+    input.addEventListener('input', () => set(status, ''));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const session = sessionOf(), value = input.value.trim();
+      if (!session || form.hidden) return;
+      input.value = value;
+      set(status, '');
+      if (await study.saveNextStep(session, value) && sessionOf() === session && !form.hidden && input.value === value) {
+        set(status, value ? 'Next step saved.' : 'Next step cleared.');
+      }
+    });
+  }
+  bindNextStep(resume, () => shown);
+  bindNextStep(finishNote, () => completedSession);
 
   function openSession(session) {
     if (leaving) { clearTimeout(leaving.wait); leaving = null; }

@@ -283,17 +283,19 @@
     const source = own.added.find((entry) => entry.id === session.id);
     if (!source) return false;
     settle();
-    if (own.timer?.id === source.id && (values.day !== session.day || values.start !== session.start)) {
+    const placementChanged = (values.day !== undefined && values.day !== session.day)
+      || (values.start !== undefined && values.start !== session.start);
+    if (own.timer?.id === source.id && placementChanged) {
       own.rest[source.id] = spent(); own.timer = null;
     }
     Object.assign(source, values);
-    delete own.moves[source.id];
+    if (values.day !== undefined && values.start !== undefined) delete own.moves[source.id];
     save();
     return true;
   }
   function saveNextStep(session, nextStep) {
     const source = own.added.find((entry) => entry.id === session.id);
-    if (!source || session.done) return Promise.resolve(false);
+    if (!source) return Promise.resolve(false);
     source.nextStep = nextStep;
     return save();
   }

@@ -76,6 +76,7 @@ const pageAssets = {
       <link rel="stylesheet" href="/hero.css" />
       <link rel="stylesheet" href="/theme.css" />
       <link rel="stylesheet" href="/setup.css" />
+      <link rel="stylesheet" href="/universities.css" />
     </>
   ),
   '/dashboard': (
@@ -95,6 +96,7 @@ const pageAssets = {
       <link rel="stylesheet" href="/community.css" />
       <link rel="stylesheet" href="/theme.css" />
       <link rel="stylesheet" href="/dashboard-forms.css" />
+      <link rel="stylesheet" href="/universities.css" />
       <link rel="stylesheet" href="/inbox.css" />
       <link rel="stylesheet" href="/friends.css" />
       <script

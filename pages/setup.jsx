@@ -161,6 +161,38 @@ export default function Setup({ admin, data, forbidden }) {
                   </h1>
                   <p>Fill the squares up to the grade you want. Leave any of it for later.</p>
                 </header>
+                <div className="setup__part dream">
+                  <h2 id="setup-dream">Got a dream university?</h2>
+                  <p id="setup-dream-help">Optional. Pick one and Seven sets your goals and pace to match.</p>
+                  <div className="uni">
+                    <input
+                      id="dream-search"
+                      type="text"
+                      role="combobox"
+                      aria-labelledby="setup-dream"
+                      aria-describedby="setup-dream-help"
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                      aria-controls="dream-options"
+                      autoComplete="off"
+                      spellCheck="false"
+                      maxLength="160"
+                      placeholder="Search about 10,000 universities"
+                    />
+                    <ul className="uni__list" id="dream-options" role="listbox" aria-label="Universities" hidden />
+                  </div>
+                  <div className="dream__picked" hidden>
+                    <label className="setup__field">
+                      How hard is it to get in?
+                      <select name="dreamTier">
+                        <option value="top">Very selective</option>
+                        <option value="high">Selective</option>
+                        <option value="standard">Standard entry</option>
+                      </select>
+                    </label>
+                    <p className="dream__note" role="status" />
+                  </div>
+                </div>
                 <p className="setup__no-subjects" hidden>
                   Add a subject in the Subjects step to set a goal here.
                 </p>
@@ -205,19 +237,19 @@ export default function Setup({ admin, data, forbidden }) {
                   <legend>How much each day?</legend>
                   <div className="setup__choices">
                     <label>
-                      <input type="radio" name="pace" defaultValue="1" />
+                      <input type="radio" name="pace" defaultValue="easy" />
                       <span>Easy, 1 session</span>
                     </label>
                     <label>
-                      <input type="radio" name="pace" defaultValue="2" defaultChecked />
-                      <span>Steady, 2 sessions</span>
+                      <input type="radio" name="pace" defaultValue="normal" defaultChecked />
+                      <span>Normal, 2 sessions</span>
                     </label>
                     <label>
-                      <input type="radio" name="pace" defaultValue="3" />
-                      <span>Full on, 3 sessions</span>
+                      <input type="radio" name="pace" defaultValue="strict" />
+                      <span>Strict, 3 sessions</span>
                     </label>
                     <label>
-                      <input type="radio" name="pace" defaultValue="0" />
+                      <input type="radio" name="pace" defaultValue="" />
                       <span>I’ll plan it myself</span>
                     </label>
                   </div>

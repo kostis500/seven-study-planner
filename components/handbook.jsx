@@ -44,7 +44,8 @@ export const handbook = [
                     <strong>Goals.</strong> Fill the squares up to the grade you want in each subject. Each
                     one uses its own scale, such as 1 to 7 for the IB, 400 to 1600 for the SAT, or 0 to 20 in
                     Greek school. Add the dates of your exams. Where Seven knows the official dates, pick one
-                    with a tap.
+                    with a tap. If you have a dream university, search for it here. Seven raises your goals and
+                    the pace of your first week to match. It never lowers a goal you set higher.
                   </li>
                   <li>
                     <strong>First week.</strong> Choose how many sessions a day and up to three subjects that
@@ -212,7 +213,9 @@ export const handbook = [
                     Choose <strong>New grade</strong> in the dashboard sidebar.
                   </li>
                   <li>
-                    Select a subject and enter the assessment name, date, and grade. The grade uses the
+                    Select a subject and choose whether it was a <strong>Test</strong>, an{' '}
+                    <strong>Exam</strong> or a <strong>Term grade</strong>. Then enter the assessment name, date,
+                    and grade. The grade uses the
                     subject’s own scale, shown next to the field: 1 to 7 for the IB, 1 to 5 for AP, 400 to
                     1600 for the SAT, letters such as B+ for US classes, and so on.
                   </li>
@@ -239,8 +242,13 @@ export const handbook = [
                   for a closer look at its topics, upcoming work, and recorded grades.
                 </p>
                 <p>
-                  To change how a subject is graded or set a goal, edit the subject in{' '}
-                  <a href={'/docs/settings#manage-subjects'}>Settings</a>.
+                  To set or change a goal, open the subject in the sidebar and pick a grade under{' '}
+                  <strong>Your goal</strong>. Choose <strong>Remove goal</strong> to clear it. To change how a
+                  subject is graded, edit the subject in <a href={'/docs/settings#manage-subjects'}>Settings</a>.
+                </p>
+                <p>
+                  With a dream university set, a small mark under one square shows the grade Seven suggests for
+                  it.
                 </p>
               </>
             ),
@@ -467,6 +475,13 @@ export const handbook = [
                   looks under <strong>Dot’s look</strong>, and choose <strong>Save study profile</strong>.
                   Under <strong>Appearance</strong>, choose Light, Dark, or System to follow your device’s
                   setting. The theme is stored in this browser.
+                </p>
+                <p>
+                  Under <strong>Dream university</strong>, search about 10,000 universities and pick yours.
+                  Seven shows how hard it usually is to get in, which you can change, since it often depends on
+                  the course. Before you save, you’ll see which goals and how much study pace it raises. Seven
+                  never lowers anything you’ve set. Choose <strong>Remove</strong> to drop it. Your goals stay
+                  as they are.
                 </p>
               </>
             ),

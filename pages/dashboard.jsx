@@ -53,6 +53,7 @@ export default function Dashboard({ admin, data, forbidden }) {
                 <span />
               </p>
               <p className="td__why" />
+              <p className="td__pickup" hidden />
               <form className="td__resume" hidden>
                 <label htmlFor="study-next-step">Next step</label>
                 <textarea id="study-next-step" name="nextStep" rows="2" maxLength={240} placeholder="Start question 5" />
@@ -73,6 +74,12 @@ export default function Dashboard({ admin, data, forbidden }) {
             <div className="td__clock" aria-hidden="true" />
           </div>
           <div className="td__feedback" hidden />
+          <form className="td__resume td__finish-note" hidden>
+            <label htmlFor="study-finish-note" />
+            <textarea id="study-finish-note" name="nextStep" rows="2" maxLength={240} placeholder="What should you do when you come back?" />
+            <button type="submit">Save next step</button>
+            <span className="td__resume-status" role="status" />
+          </form>
           <div className="td__plan">
             <h2 className="td__cap">All sessions</h2>
             <ol className="td__list" />
@@ -106,8 +113,16 @@ export default function Dashboard({ admin, data, forbidden }) {
               <select name="subject" required />
             </label>
             <label>
+              Type
+              <select name="kind" defaultValue="test">
+                <option value="test">Test</option>
+                <option value="exam">Exam</option>
+                <option value="term">Term grade</option>
+              </select>
+            </label>
+            <label>
               Assessment
-              <input name="what" maxLength="120" required />
+              <input name="what" maxLength="120" placeholder="Unit 3 test" required />
             </label>
             <label>
               Date
@@ -160,6 +175,10 @@ export default function Dashboard({ admin, data, forbidden }) {
                   <b />
                   <span>average</span>
                 </a>
+                <button className="sj__goal-fact" type="button" aria-controls="sj-goal">
+                  <b />
+                  <span />
+                </button>
                 <a href="#tests">
                   <b />
                   <span />
@@ -170,6 +189,7 @@ export default function Dashboard({ admin, data, forbidden }) {
               <div className="sj__row" role="group" aria-label="Topics" />
             </div>
           </div>
+          <p className="sj__pickup" hidden />
           <div className="sj__card" id="sj-card">
             <div>
               <h2 className="sj__topic" />
@@ -193,6 +213,25 @@ export default function Dashboard({ admin, data, forbidden }) {
               </p>
             </div>
           </div>
+          <section className="sj__goal" id="sj-goal" aria-labelledby="sj-goal-title">
+            <div>
+              <h2 id="sj-goal-title">Your goal</h2>
+              <p className="sj__goal-how" />
+            </div>
+            <div className="sj__aims" role="group" aria-labelledby="sj-goal-title" />
+            <div className="sj__goal-more">
+              <form className="sj__other" hidden>
+                <label>
+                  <span>Another goal</span>
+                  <input name="goal" inputMode="decimal" autoComplete="off" />
+                </label>
+                <button type="submit">Set</button>
+              </form>
+              <button className="sj__clear" type="button" hidden>
+                Remove goal
+              </button>
+            </div>
+          </section>
           <div className="sj__two">
             <div>
               <h2>Coming up</h2>
@@ -203,6 +242,11 @@ export default function Dashboard({ admin, data, forbidden }) {
               <h2>Your grades</h2>
               <ul className="sj__grades" />
               <p className="sj__none">Your first grade will show up here.</p>
+              <p>
+                <a className="sj__add" href="#new-grade">
+                  Add a test, exam or term grade
+                </a>
+              </p>
             </div>
           </div>
         </section>

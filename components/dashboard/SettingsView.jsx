@@ -18,6 +18,80 @@ export default function SettingsView() {
       </figure>
       <div className="df__settings-body">
         <div className="df__study-settings">
+          <section className="df__panel" aria-labelledby="settings-dream">
+            <h2 id="settings-dream">Dream university</h2>
+            <p className="df__description" id="settings-dream-help">
+              Pick where you’d love to study. Seven raises your goals and study pace to match. It never lowers
+              anything you’ve set.
+            </p>
+            <form className="df__form" id="dream-form" aria-labelledby="settings-dream">
+              <div className="df__full uni">
+                <label htmlFor="dream-search">University</label>
+                <input
+                  id="dream-search"
+                  type="text"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="dream-options"
+                  aria-describedby="settings-dream-help"
+                  autoComplete="off"
+                  spellCheck="false"
+                  maxLength="160"
+                  placeholder="Search about 10,000 universities"
+                />
+                <ul className="uni__list" id="dream-options" role="listbox" aria-label="Universities" hidden />
+              </div>
+              <label className="df__full" hidden>
+                How hard is it to get in?
+                <select name="tier">
+                  <option value="top">Very selective</option>
+                  <option value="high">Selective</option>
+                  <option value="standard">Standard entry</option>
+                </select>
+              </label>
+              <div className="df__full df__dream-changes" hidden>
+                <h3>What changes when you save</h3>
+                <ul />
+              </div>
+              <div className="df__actions">
+                <button type="submit">Save dream university</button>
+                <button type="button" className="df__dream-remove" hidden>
+                  Remove
+                </button>
+              </div>
+              <p className="df__message" role="status" hidden />
+            </form>
+          </section>
+          <section className="df__panel" aria-labelledby="settings-program">
+            <h2 id="settings-program">Study program</h2>
+            <p className="df__description" id="settings-program-help">
+              Choose how many new sessions Dot can add per day when planning your week.
+            </p>
+            <form className="df__form" id="study-program-form" aria-labelledby="settings-program">
+              <label className="df__full">
+                Pace
+                <select name="mode" defaultValue="normal" aria-describedby="settings-program-help">
+                  <option value="strict">Strict · up to 3 sessions per day</option>
+                  <option value="normal">Normal · up to 2 sessions per day</option>
+                  <option value="easy">Easy · up to 1 session per day</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+              <label hidden>
+                Sessions per day
+                <input name="sessionsPerDay" type="number" min="1" max="6" required disabled />
+              </label>
+              <label hidden>
+                Minutes per session
+                <input name="sessionMinutes" type="number" min="10" max="120" step="5" required disabled />
+              </label>
+              <div className="df__actions">
+                <button type="submit">Save study program</button>
+              </div>
+              <p className="df__message" role="status" hidden />
+            </form>
+          </section>
           <section className="df__panel" aria-labelledby="settings-hours">
             <h2 id="settings-hours">Study hours</h2>
             <p className="df__description" id="settings-hours-hint">
@@ -129,6 +203,27 @@ export default function SettingsView() {
               </p>
               <div className="df__actions">
                 <button type="submit">Save study profile</button>
+              </div>
+              <p className="df__message" role="status" hidden />
+            </form>
+            <form className="df__form" id="study-preferences-form">
+              <label>
+                Subject
+                <select name="subject" required />
+              </label>
+              <label>
+                Preferred start time
+                <input name="preferredStart" type="time" step="300" />
+              </label>
+              <label>
+                Preferred session length (minutes)
+                <input name="preferredMinutes" type="number" min="10" max="120" step="5" />
+              </label>
+              <p className="df__description df__full">
+                Automatic plans use your preferred time when it fits. Clear either field to go back to your usual settings.
+              </p>
+              <div className="df__actions">
+                <button type="submit">Save subject preferences</button>
               </div>
               <p className="df__message" role="status" hidden />
             </form>

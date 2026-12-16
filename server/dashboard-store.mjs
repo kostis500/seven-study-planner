@@ -1,5 +1,7 @@
 import '../public/scales.js';
 import '../public/catalog.js';
+import '../public/planner.js';
+import '../public/universities.js';
 
 const scales = globalThis.SevenScales;
 const tracks = new Set(globalThis.SevenCatalog.paths.map(({ id }) => id));
@@ -12,7 +14,7 @@ export const emptyDashboard = () => ({
   subjects: [], grades: [], tests: [], tasks: [], weeks: {},
   availability: defaultAvailability(), legacyImported: false,
 });
-const dashboardKeys = new Set([...Object.keys(emptyDashboard()), 'profile']);
+const dashboardKeys = new Set([...Object.keys(emptyDashboard()), 'profile', 'studyProgram', 'schoolTimetable']);
 
 export const initialStudyProfile = () => ({
   step: 0, name: '', level: '', goal: '', sessionMinutes: 35,
@@ -20,6 +22,7 @@ export const initialStudyProfile = () => ({
 
 const profileKeys = Object.keys(initialStudyProfile());
 const LOOKS = ['classic', 'glasses', 'shades', 'wide', 'sleepy', 'lashes'];   // the eyes in dot-looks.js
+const GRADE_KINDS = ['test', 'exam', 'term'];                                  // GRADE_KINDS in sidebar.js
 
 export const initialDashboard = () => ({ ...emptyDashboard(), profile: initialStudyProfile() });
 
@@ -42,6 +45,24 @@ const duration = (row) => integer(row.minutes, 1, 1440)
 const placement = (row) => record(row) && integer(row.day, 0, 6) && time(row.start);
 const elapsed = (value) => integer(value, 0, Number.MAX_SAFE_INTEGER);
 const topic = (value) => value == null || ['weak', 'improving', 'solid'].includes(value);
+
+// where you'd love to study: a name from the list or typed, its country when known, and how selective it is
+function validDream(dream) {
+  return record(dream) && Object.keys(dream).every((key) => ['name', 'country', 'tier'].includes(key))
+    && text(dream.name, 160) && (dream.country == null || /^[A-Z]{2}$/.test(dream.country))
+    && Object.hasOwn(globalThis.SevenUniversities.TIERS, dream.tier);
+}
+
+function validStudyProgram(program) {
+  if (!record(program) || Object.keys(program).some((key) => key !== 'mode' && key !== 'custom')) return false;
+  if (typeof program.mode !== 'string'
+    || (program.mode !== 'custom' && !Object.hasOwn(globalThis.SevenPlanner.programPaces, program.mode))) return false;
+  if (!Object.hasOwn(program, 'custom')) return program.mode !== 'custom';
+  const { custom } = program;
+  return record(custom) && Object.keys(custom).length === 2
+    && integer(custom.sessionsPerDay, 1, 6)
+    && integer(custom.sessionMinutes, 10, 120) && custom.sessionMinutes % 5 === 0;
+}
 
 function validWeek(week, subjects) {
   if (!record(week) || !rows(week.added, 300, (s) => placement(s) && duration(s)
@@ -67,22 +88,36 @@ function validWeek(week, subjects) {
 export function validDashboard(state) {
   if (!record(state) || Object.keys(state).some((key) => !dashboardKeys.has(key))
     || typeof state.legacyImported !== 'boolean') return false;
+  if (Object.hasOwn(state, 'studyProgram') && !validStudyProgram(state.studyProgram)) return false;
+  if (Object.hasOwn(state, 'schoolTimetable')) {
+    const timetable = state.schoolTimetable;
+    if (!Array.isArray(timetable) || timetable.length !== 7
+      || !timetable.every((day) => Array.isArray(day) && day.length <= 16 && day.every((period) =>
+        record(period) && Object.keys(period).every((key) => ['title', 'room', 'start', 'end'].includes(key))
+        && text(period.title, 80) && (period.room === undefined || text(period.room, 40))
+        && ((period.start === undefined && period.end === undefined)
+          || (time(period.start) && time(period.end) && period.start < period.end))))) return false;
+  }
   if (Object.hasOwn(state, 'profile')) {
     const p = state.profile;
-    if (!record(p) || !profileKeys.every((key) => Object.hasOwn(p, key)) || Object.keys(p).some((key) => !profileKeys.includes(key) && !['country', 'look'].includes(key))
+    if (!record(p) || !profileKeys.every((key) => Object.hasOwn(p, key)) || Object.keys(p).some((key) => !profileKeys.includes(key) && !['country', 'look', 'dream'].includes(key))
       || (p.step !== null && !integer(p.step, 0, 4))
       || (p.country != null && !/^[A-Z]{2}$/.test(p.country)) || (p.look != null && !LOOKS.includes(p.look))
+      || (p.dream != null && !validDream(p.dream))
       || ![[p.name, 80], [p.level, 160], [p.goal, 80]].every(([value, limit]) => value === '' || text(value, limit))
       || !integer(p.sessionMinutes, 10, 120) || p.sessionMinutes % 5 !== 0) return false;
   }
   if (!rows(state.subjects, 24, (s) => text(s.name, 60) && text(s.short, 60)
+    && (s.preferredStart === undefined || time(s.preferredStart))
+    && (s.preferredMinutes === undefined || (integer(s.preferredMinutes, 10, 120) && s.preferredMinutes % 5 === 0))
     && (s.track == null || tracks.has(s.track))
     && (s.scale == null || Object.hasOwn(scales.ALL, s.scale)) && (s.target == null || scales.of(s).valid(s.target))
     && Array.isArray(s.topics) && s.topics.length <= 60 && s.topics.every((t) => Array.isArray(t) && text(t[0], 80) && t.length <= 2 && topic(t[1])))) return false;
   const subjects = new Map(state.subjects.map((s) => [s.id, s]));
   const owned = (entry) => subjects.has(entry.subject) && text(entry.what, 120) && date(entry.date);
   if (!rows(state.tests, 1500, (t) => owned(t) && (t.time == null || time(t.time)))) return false;
-  if (!rows(state.grades, 3000, (g) => owned(g) && scales.of(subjects.get(g.subject)).valid(g.grade) && Array.isArray(g.topics)
+  if (!rows(state.grades, 3000, (g) => owned(g) && scales.of(subjects.get(g.subject)).valid(g.grade)
+    && (g.kind == null || GRADE_KINDS.includes(g.kind)) && Array.isArray(g.topics)
     && g.topics.length <= 60 && g.topics.every((t) => text(t, 80)))) return false;
   if (!rows(state.tasks, 1500, (t) => text(t.title, 120) && typeof t.done === 'boolean'
     && (t.subject === null || subjects.has(t.subject)) && (t.date === null || date(t.date)))) return false;

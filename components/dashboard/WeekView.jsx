@@ -2,6 +2,24 @@ export default function WeekView() {
   return (
     <section className="tw" data-page="week" aria-label="This week's plan" hidden>
       <p className="tw__date" />
+      <section className="tw__plan tw__personal" aria-labelledby="week-focus" hidden>
+        <div>
+          <h2 id="week-focus">Dot’s pick</h2>
+          <p className="tw__focus-text" />
+        </div>
+        <div className="tw__personal-actions">
+          <button type="button" className="tw__focus-open" />
+          <button type="button" className="tw__focus-short" hidden />
+        </div>
+      </section>
+      <section className="tw__plan tw__preference" aria-label="Suggested study preference" hidden>
+        <p />
+        <div className="tw__personal-actions">
+          <button type="button" className="tw__pref-accept">Save preference</button>
+          <button type="button" className="tw__pref-dismiss">Dismiss</button>
+        </div>
+      </section>
+      <p className="tw__preference-status" role="status" hidden />
       <details className="df" id="week-entry">
         <summary>Plan a session or block time</summary>
         <form className="df__form" id="week-form">
@@ -42,21 +60,11 @@ export default function WeekView() {
         </form>
         <ul className="df__list" id="event-list" />
       </details>
-      <div className="tw__plan" hidden>
+      <div className="tw__plan tw__fill" hidden>
         <p>
-          <b>Nothing left this week.</b> Want Dot to fill your free study time?
+          <b>Nothing left this week.</b> Dot can fill your free study time using your <a href="#settings">study program</a>.
         </p>
-        <div>
-          <button type="button" data-pace="1">
-            Easy, 1 a day
-          </button>
-          <button type="button" data-pace="2">
-            Steady, 2 a day
-          </button>
-          <button type="button" data-pace="3">
-            Full on, 3 a day
-          </button>
-        </div>
+        <button type="button">Plan the rest of the week</button>
       </div>
       <div className="tw__bar">
         <div className="tw__views" role="group" aria-label="Arrange the week">

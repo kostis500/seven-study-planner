@@ -39,7 +39,6 @@
   const rows = (items) => make('ul', { className: 'dk__list' }, ...items.map(([when, name, more, done]) => make('li', { className: done ? 'is-done' : '' }, make('span', { textContent: when }), make('b', { textContent: name }), make('span', { textContent: more ?? '' }))));
   const listOf = (items) => rows([...items].sort((a, b) => a.day - b.day || a.from - b.from).map((s) => [upper(`${week.dayName(s.day)} ${clock(s.from)}`), s.title, s.subject ? (s.done ? `${short(s)}, done` : short(s)) : 'In your calendar', s.done]));
   const open = (id, textContent) => ({ text: textContent, href: `#${id}` });
-
   const viewProgram = open('week', 'View your program');
 
   /* ================================================================ a change: worked out first, done only on OK */
@@ -141,7 +140,7 @@
       say: `${upper(inDays(ahead(date)))}. ${ready} Shall I add it?`, 
       card: { title: nameOf(test), lines: [[long(new Date(`${date}T12:00`)), time ? `At ${time.replace(/^0/, '')}` : 'No time set']], picture: daysTo(test)[0],
         ok() { if (date < isoDay(new Date())) return null; const saved = tests.put(test); return did('Added to your tests', () => tests.remove(saved)); } },
-      more: n || !ahead(date) ? [] : [`Add ${estimateMinutes()} min ${subject.short ?? subject.name}`],
+      more: n || !ahead(date) ? [] : [`Add ${estimateMinutes(subject.id)} min ${subject.short ?? subject.name}`],
     };
   }
   // what to aim for next: your goal if it's still ahead, or else the next step up
@@ -177,7 +176,7 @@
     let n = 2; while (single == null && n < 12 && !reach(Array(n).fill(scale.max))) n++;
     const top = scale.id === 'ib' ? 'sevens' : 'top marks', next = scale.aims.find((aim) => subject.mean != null && aim > scale.round(subject.mean) && aim < target);
     return { say: `${subject.name} ${subject.mean == null ? 'has no grades yet' : `averages ${subject.shown}`}. ${single != null ? `${start(a(single))}${single === scale.max ? '' : ' or better'} next time gets you to ${a(target)}.` : `It takes about ${n} ${top} in a row to get to ${a(target)}.${next ? ` Let’s aim for ${a(next)} first.` : ''}`}`,
-      show: subject.average == null ? [] : [seven(subject.average)], more: [single != null || !next ? `Add ${estimateMinutes()} min ${subject.short}` : ask(subject, next)] };
+      show: subject.average == null ? [] : [seven(subject.average)], more: [single != null || !next ? `Add ${estimateMinutes(subject.id)} min ${subject.short}` : ask(subject, next)] };
   }
   function weakReply(subject) {
     const list = all.filter((s) => s.topic === 'weak' && !s.done && (!subject || s.subject === subject.id)), seen = new Set();
@@ -201,13 +200,18 @@
     return { say: `${subject.name} gets ${some(mine.length)} this week. ${subject.average == null ? 'It has no grades yet.' : place === 0 && subject.gap > 0 ? `It averages ${subject.shown}, the furthest from ${farFrom(subject)}, so it needs the most time.` : `It averages ${subject.shown}.`}${soon ? ` ${place === 0 ? 'And your' : 'Your'} ${nameOf(t)} is ${inDays(ahead(t.date))}.` : ''}`, show: subject.average == null ? [] : [seven(subject.average)], more: [`When is ${subject.short} this week?`] };
   }
   function nowReply() {
-    const s = study.current(), late = all.filter(week.missed);
+    const s = week.recommendation(true), late = all.filter(week.missed);
     if (!s) return room(late) ? { say: `Nothing left for today. You still have ${some(late.length)} from earlier, if you feel like it.`, more: ['Fit in what I missed'] } : { say: 'You’re done for today. Go and do something fun.', mood: 'happy', more: weekday() < 6 ? ['What’s on tomorrow?'] : [] };
     const { state: is, left: ms } = study.stateOf(s);
     if (is === 'run') return { say: `You’re in the middle of ${s.title}, ${one(Math.ceil(ms / 60000), 'minute')} left. Keep going!`, more: [open('today', 'Open Today')] };
-    return { say: `${s.from <= nowMinutes() ? `${s.title}, it’s on now.` : `Next is ${s.title}, at ${clock(s.from)}.`} ${why(s)}`, more: [begin(s)] };
+    const next = s.nextStep || SevenData.resumeNote(s.subject, s.id);
+    return { say: `I’d start with ${s.title}, ${hours(s.minutes)}. ${next ? `Pick up here: ${next}` : why(s)}`, more: [begin(s)] };
   }
-  const begin = (s) => ({ text: study.stateOf(s).state === 'idle' ? 'Start it now' : 'Carry on', main: true, run() { if (!s.done && study.stateOf(s).state !== 'run') study.toggle(s); location.hash = '#today'; } });
+  const begin = (s) => ({ text: study.stateOf(s).state === 'idle' ? 'Start it now' : 'Carry on', main: true, run() {
+    if (!s.done && study.stateOf(s).state !== 'run') study.toggle(s);
+    window.Seven.openTodaySession(s);
+    location.hash = '#today';
+  } });
   const PROGRAM = '(?:calendar|schedule|timetable|(?:study )?program(?:me)?|(?:study )?plan)';
   const PROGRAM_DAY = 'today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|weekdays';
   const PROGRAM_ASK = new RegExp(`^(?:please )?(?:(?:(?:can|could) (?:you|i) )?(?:show|view|see|open)(?: me)? (?:my |your |the )?|what(?:s| is)(?: on)? (?:my |your |the )?|my |your |the )(?:${PROGRAM}(?: (?:for |on )?(${PROGRAM_DAY}|this week))?|this week)$|^(?:whats on|what is on|what do i have) (?:on )?(${PROGRAM_DAY}|this week)$|^(?:${PROGRAM}|this week)$`);
@@ -268,11 +272,12 @@
   // planner.js finds the places; nothing goes in until you press OK
   function planReply() {
     if (!PLAN.subjects.length) return { say: 'Add a subject first, then I can plan for it.', more: [open('settings', 'Add a subject')] };
-    const work = () => window.SevenPlanner.plan(SevenData.state, { perDay: 2, days: 7 - weekday(), ends: (s) => Boolean(window.SevenCatalog.find(s.name)?.item.exam), need: (s) => (s.gap ?? 1) / 2 }).map(({ session }) => session);
+    const work = () => SevenPlanner.plan(SevenData.state, { days: 7 - weekday(), ends: (s) => Boolean(window.SevenCatalog.find(s.name)?.item.exam), need: (s) => (s.gap ?? 1) / 2 }).map(({ session }) => session);
     const list = work();
     if (!list.length) return { say: 'There’s no free study time left this week.', mood: 'no', more: ['When am I free?'] };
     const spot = (s) => ({ s, day: s.day, from: minutes(s.start) });
-    return { say: `I found room for ${some(list.length)}, two a day, with the subjects that need you most first.`, card: { title: 'Plan the rest of this week', lines: list.slice(0, 5).map((s) => [`${subjectOf(s.subject).short}, ${s.title}`, upper(at(spot(s)))]).concat(list.length > 5 ? [['And more', some(list.length - 5)]] : []), picture: picture([], list.map(spot)),
+    const perDay = SevenPlanner.sessionsPerDay(SevenData.state);
+    return { say: `I found room for ${some(list.length)}, up to ${perDay} per day with your study program.`, card: { title: 'Plan the rest of this week', lines: list.slice(0, 5).map((s) => [`${subjectOf(s.subject).short}, ${s.title}`, upper(at(spot(s)))]).concat(list.length > 5 ? [['And more', some(list.length - 5)]] : []), picture: picture([], list.map(spot)),
       ok() { const made = work().map((s) => study.add(s)); return made.length ? did(`${some(made.length)} added`, () => made.forEach((s) => study.remove(s))) : null; } } };
   }
   const HELP = ['What should I do now?', 'When am I free?', 'How am I doing?', 'What are my weak topics?'];
@@ -351,7 +356,7 @@
       return {
         say: `Your ${nameOf(t)} is ${inDays(ahead(t.date))}. ${mine.length ? `You have ${some(mine.length)} on earlier days this week, ${total(mine)}.` : 'There are no sessions on earlier days this week.'}${ready ? ` ${practice}` : ''}`,
         show: daysTo(t),
-        more: [...(ready ? [studySkills.tap(`Quiz me on ${check ?? subjectOf(t.subject).name}`)] : []), viewProgram, `Add ${estimateMinutes()} min ${subjectOf(t.subject).short}`, open('tests', 'Open Tests')],
+        more: [...(ready ? [studySkills.tap(`Quiz me on ${check ?? subjectOf(t.subject).name}`)] : []), viewProgram, `Add ${estimateMinutes(t.subject)} min ${subjectOf(t.subject).short}`, open('tests', 'Open Tests')],
       };
     }
 
@@ -403,9 +408,9 @@
 
     /* changing the plan */
     if (verb === 'free' || is(/\bwhen can i\b/)) {
-      const open = gaps(f).filter((g) => g.to - g.from >= 20);
-      if (!open.length) return { say: `There’s no free study time ${f.days || f.at != null || f.from != null || f.to != null ? 'then' : 'left this week'}.`, mood: 'no', more: [viewProgram] };
-      return { say: `${hours(open.reduce((n, g) => n + g.to - g.from, 0))} of study time is still free${f.days ? '' : ' this week'}. The longest is ${at([...open].sort((a, b) => b.to - b.from - a.to + a.from)[0])}.`, show: [rows(open.map((g) => [upper(dayWord(g.day)), `${clock(g.from)} to ${clock(g.to)}`, hours(g.to - g.from)]))], more: [viewProgram, ranked.length ? `Add ${estimateMinutes()} min ${ranked[0].short}` : open('settings', 'Add a subject')] };
+      const free = gaps(f).filter((g) => g.to - g.from >= 20);
+      if (!free.length) return { say: `There’s no free study time ${f.days || f.at != null || f.from != null || f.to != null ? 'then' : 'left this week'}.`, mood: 'no', more: [viewProgram] };
+      return { say: `${hours(free.reduce((n, g) => n + g.to - g.from, 0))} of study time is still free${f.days ? '' : ' this week'}. The longest is ${at([...free].sort((a, b) => b.to - b.from - a.to + a.from)[0])}.`, show: [rows(free.map((g) => [upper(dayWord(g.day)), `${clock(g.from)} to ${clock(g.to)}`, hours(g.to - g.from)]))], more: [viewProgram, ranked.length ? `Add ${estimateMinutes(ranked[0].id)} min ${ranked[0].short}` : open('settings', 'Add a subject')] };
     }
     if (verb === 'clear') return clearReply(f);
     if (verb === 'fit' || (f?.states.has('missed') && !verb) || is(/\bcatch up\b/)) {
@@ -418,8 +423,8 @@
       return home.length ? { say: 'I’d put these back where they started:', card: moveCard(home) } : { say: away.length ? 'Their old times have gone, so they’re better where they are.' : 'You haven’t moved anything this week.', mood: 'no' };
     }
     if (verb === 'add' || verb === 'fill') {
-      if (!subject) return { say: 'Sure. Which subject?', more: ranked.map((s) => `Add ${f.minutes ?? estimateMinutes()} min ${s.short}${f.days ? ` ${[...f.days].filter((d) => d < 7).map((d) => week.dayName(d, 'long')).join(' ')}` : ''}`) };
-      const length = clamp(f.minutes ?? estimateMinutes(), 10, 120), spare = new Set('some more extra another practice revision bit little thing slot block give put'.split(' '));
+      if (!subject) return { say: 'Sure. Which subject?', more: ranked.map((s) => `Add ${f.minutes ?? estimateMinutes(s.id)} min ${s.short}${f.days ? ` ${[...f.days].filter((d) => d < 7).map((d) => week.dayName(d, 'long')).join(' ')}` : ''}`) };
+      const length = clamp(f.minutes ?? estimateMinutes(subject.id), 10, 120), spare = new Set('some more extra another practice revision bit little thing slot block give put'.split(' '));
       const own = ` ${wordsOf(subject).join(' ')}`, name = [...f.words, ...loose].filter((w) => !own.includes(` ${w}`) && !spare.has(w)), kept = typed.split(/\s+/).map((w) => w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')).filter((w) => name.includes(plain(w))).join(' ');
       const title = kept && name.length < 5 ? upper(kept).slice(0, 60) : 'Extra practice', to = seat({ subject: subject.id, minutes: length, day: -1, from: 0, to: 0 }, f);
       return to ? { say: `${hours(length)} of ${subject.name} fits ${onDay(to.day)} at ${clock(to.from)}.`, card: addCard(subject, title, to, length) } : { say: `There’s no room for ${hours(length)} ${f.days ? 'then' : 'this week'}.`, mood: 'no', more: ['When am I free?'] };
@@ -449,12 +454,12 @@
     }
 
     /* just looking */
-    if (is(/\b(explain|teach|solve|homework|essay|translate|write me|answer this)\b/)) return { say: `I can’t help with the work itself yet, only with when to do it.${subject ? ` I can find you time for ${subject.name}.` : ''}`, mood: 'no', more: subject ? [`Add ${estimateMinutes()} min ${subject.short}`] : HELP.slice(0, 2) };
+    if (is(/\b(explain|teach|solve|homework|essay|translate|write me|answer this)\b/)) return { say: `I can’t help with the work itself yet, only with when to do it.${subject ? ` I can find you time for ${subject.name}.` : ''}`, mood: 'no', more: subject ? [`Add ${estimateMinutes(subject.id)} min ${subject.short}`] : HELP.slice(0, 2) };
     if (f?.days && !f.words.length) return programReply(f.days);
     if (f?.words.length || f?.states.size || f?.topic || f?.from != null) {
       const hits = match(f);
       if (hits.length) return { say: `${hits.length === 1 ? `That’s ${at(hits[0])}.` : `${some(hits.length)}${f.days ? ' on those days' : ' this week'}${left(hits).length ? `. The next is ${at(left(hits)[0])}` : ', all behind you'}.`}`, show: [listOf(hits)], more: subject ? [`How am I doing in ${subject.short}?`] : [] };
-      if (subject) return { say: `No ${subject.name} like that this week.`, more: [`Add ${estimateMinutes()} min ${subject.short}`] };
+      if (subject) return { say: `No ${subject.name} like that this week.`, more: [`Add ${estimateMinutes(subject.id)} min ${subject.short}`] };
     }
     if (is(/\b(week|plan|schedule)\b/)) return trackReply();
     return { say: 'I didn’t get that one. I’m good with your plan, grades and tests, so try something like this:', mood: 'puzzled', more: HELP };
@@ -508,6 +513,7 @@
   async function smart(typed) {
     const raw = plain(tag(typed)).replace(/\s+/g, ' ').trim();
     if (waiting || programRequest(raw) || LOCAL.test(raw) || (CONFIRM.test(raw) && $('.dk__card:not(.is-ok, .is-old)', log))) return answer(typed);
+    if (/^(?:what should i (?:do|study)(?: now)?|what should i start with|what now)[?.!]*$/.test(raw)) return nowReply();
     if (/^practi[cs]e by course[?.!]*$/.test(raw)) return courses.reply();
     const courseList = courseSubjects();
     const profile = curriculum.breakdown(typed, courseList);

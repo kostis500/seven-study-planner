@@ -219,7 +219,7 @@
     set(next.firstElementChild, s ? 'Next session' : 'Nothing planned for it this week');
     set(next.lastElementChild, s ? `${dayName(s.day)}, ${clock(s.from)} to ${clock(s.to)}` : '');
     const { state, left: ms } = s ? study.stateOf(s) : { state: 'none' }, secs = Math.ceil((ms ?? 0) / 1000);
-    const length = SevenData.estimateMinutes();
+    const length = SevenData.estimateMinutes(subject.id);
     const spot = s ? null : week.openings({ subject: subject.id, minutes: length })[0];
     act = !s ? spot && (() => {
       const added = study.add({ subject: subject.id, title: t.name, topic: Object.keys(RANK)[t.rank - 1], day: spot.day, start: clock(spot.from), minutes: length });
@@ -258,6 +258,9 @@
   /* ================================================================ the words around it */
   function write() {
     if (!subject) return;
+    const pickup = $('.sj__pickup'), previous = SevenData.resumeNote(subject.id);
+    pickup.hidden = !previous;
+    set(pickup, previous ? `Pick up here: ${previous}` : '');
     topics.forEach((t) => {
       t.rank = standing(t);
       set(t.state, NAME[t.rank]);
@@ -290,11 +293,85 @@
   function writeGrades() {
     const grades = PLAN.grades.all.filter((g) => g.subject === subject.id).reverse();
     $('.sj__grades').replaceChildren(...grades.map((g) => make('li', {}, make('b', { textContent: SevenScales.of(subject).show(g.grade) }),
-      make('span', { className: 'sj__what' }, make('span', { textContent: g.what }), g.topics?.length ? make('span', { textContent: `Lost marks on ${and(g.topics)}` }) : ''),
+      make('span', { className: 'sj__what' }, make('span', {}, make('small', { className: 'sj__kind', textContent: gradeKind(g) }), g.what), g.topics?.length ? make('span', { textContent: `Lost marks on ${and(g.topics)}` }) : ''),
       make('span', { className: 'sj__day', textContent: dayOf(g.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) }))));
     $('.sj__grades').classList.toggle('is-wide', SevenScales.of(subject).max > 9);
     $('.sj__none').hidden = grades.length > 0;
   }
+
+  /* ================================================================ your goal: set it here, change it any time
+     The same goal as in Setup and Settings (subject.target); sidebar.js works out how far you are from it. */
+  const goalFact = $('.sj__goal-fact'), goalBox = $('.sj__goal'), aimRow = $('.sj__aims'), goalHow = $('.sj__goal-how');
+  const otherForm = $('.sj__other'), otherInput = $('input', otherForm), unsetGoal = $('.sj__clear');
+  let aimsKey = '';
+  function writeGoal() {
+    const scale = SevenScales.of(subject), target = subject.target, aimed = target != null;
+    set(goalFact.firstElementChild, aimed ? scale.show(target) : '–');
+    set(goalFact.lastElementChild, aimed ? 'your goal' : 'Set a goal');
+    goalFact.setAttribute('aria-label', aimed ? `Your goal is ${scale.show(target)}. Change it` : 'Set a goal');
+
+    // the usual goals for this scale, and yours if it's another one
+    const list = [...new Set([...scale.aims, ...(aimed ? [target] : [])])].sort((a, b) => a - b);
+    const key = JSON.stringify([subject.id, scale.id, list]);
+    if (key !== aimsKey) {
+      const held = aimRow.contains(document.activeElement);
+      aimsKey = key;
+      aimRow.replaceChildren(...list.map((value) => {
+        const b = make('button', { type: 'button', textContent: scale.show(value) });
+        b.dataset.aim = String(value);
+        b.addEventListener('click', () => setGoal(subject.target === value ? null : value));
+        return b;
+      }));
+      aimRow.style.setProperty('--n', String(list.length));
+      if (held) (aimRow.querySelector('[aria-pressed="true"]') ?? aimRow.querySelector(`[data-aim="${target}"]`) ?? aimRow.firstElementChild)?.focus();
+    }
+    // what Seven suggests for your dream university, marked under its square
+    const dream = SevenData.state.profile?.dream, dreamAim = dream ? SevenUniversities.aimFor(subject, dream.tier) : null;
+    [...aimRow.children].forEach((b) => {
+      const value = Number(b.dataset.aim);
+      b.setAttribute('aria-pressed', String(value === target));
+      b.classList.toggle('is-under', aimed && value < target);
+      b.classList.toggle('is-dream', value === dreamAim);
+      b.title = value === dreamAim ? `Suggested for ${dream.name}` : '';
+    });
+
+    // a goal between the usual ones, where the scale has any
+    otherForm.hidden = Boolean(scale.letters) || Math.round((scale.max - scale.min) / scale.step) + 1 <= list.length;
+    otherInput.placeholder = scale.range;
+    unsetGoal.hidden = !aimed;
+    const fits = !dream ? '' : ` ${aimed && target >= dreamAim ? `That fits ${dream.name}.` : `For ${dream.name}, Seven suggests ${scale.a(dreamAim)}.`}`;
+    set(goalHow, (!aimed ? `Pick the grade you’re aiming for in ${subject.name}. You can change it here any time.`
+      : subject.mean == null ? `You’re aiming for ${scale.a(target)}. Your first grade will show how close you are.`
+      : subject.mean >= target ? `You’re averaging ${subject.shown}, right at your goal.`
+      : `You’re averaging ${subject.shown}. ${subject.gap <= .75 ? 'Nearly there.' : subject.gap <= 1.75 ? 'Getting there.' : 'A way to go, one grade at a time.'}`) + fits);
+  }
+  function setGoal(value) {
+    const scale = SevenScales.of(subject);
+    if (value == null) delete subject.target; else subject.target = value;
+    document.dispatchEvent(new Event('seven:grades'));           // the averages, the gradebook and this page catch up
+    SevenData.save();
+    study.announce(value == null ? `Goal removed for ${subject.name}` : `Your goal for ${subject.name} is now ${scale.show(value)}`);
+  }
+  goalFact.addEventListener('click', () => {
+    goalBox.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+    (aimRow.querySelector('[aria-pressed="true"]') ?? aimRow.firstElementChild)?.focus({ preventScroll: true });
+  });
+  otherForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const scale = SevenScales.of(subject), value = scale.read(otherInput.value);
+    if (value == null) {
+      otherInput.setCustomValidity(`Enter a grade from ${scale.range}${scale.step !== 1 ? `, in steps of ${scale.step}` : ''}.`);
+      otherInput.reportValidity();
+      return;
+    }
+    otherInput.value = '';
+    setGoal(value);
+  });
+  otherInput.addEventListener('input', () => otherInput.setCustomValidity(''));
+  unsetGoal.addEventListener('click', () => {
+    setGoal(null);
+    aimRow.firstElementChild?.focus();
+  });
 
   /* ================================================================ start */
   function open() {
@@ -302,12 +379,14 @@
     const to = location.hash.startsWith('#subject/') ? subjectOf(location.hash.slice(9)) : null;
     if (!to) { subject = null; return; }
     subject = to; page.setAttribute('aria-label', subject.name);
-    build(); writeGrades(); write(); size(); arrive();
+    otherInput.value = ''; otherInput.setCustomValidity('');
+    build(); writeGrades(); writeGoal(); write(); size(); arrive();
   }
-  document.addEventListener('seven:grades', () => { if (subject) { writeGrades(); write(); } });
+  document.addEventListener('seven:grades', () => { if (subject) { writeGrades(); writeGoal(); write(); } });
   readTheme();
   addEventListener('hashchange', open);
   document.addEventListener('seven:study', write);                 // twice a second while a session runs; only changes are written
+  document.addEventListener('seven:preferences', write);
   document.addEventListener('seven:theme', () => { readTheme(); paint(); });
   document.addEventListener('visibilitychange', play);
   still.addEventListener('change', play);

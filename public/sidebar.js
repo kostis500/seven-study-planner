@@ -11,6 +11,10 @@ const PLAN = {
   upcoming: [],
 };
 
+// what a grade was for; grades saved before there was a choice were tests
+const GRADE_KINDS = { test: 'Test', exam: 'Exam', term: 'Term' };
+const gradeKind = (g) => GRADE_KINDS[g.kind] ?? GRADE_KINDS.test;
+
 // each older grade counts 30% less than the one after it; grades are oldest first
 const KEEP = .7;
 const averageOf = (grades) => {

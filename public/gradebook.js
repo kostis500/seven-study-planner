@@ -71,7 +71,7 @@
         make('div', {}, make('h3', { textContent: 'Your grades' }),
           grades.length ? make('ul', { className: `gb__grades${scale.max > 9 ? ' is-wide' : ''}` }, ...[...grades].reverse().map((g) => make('li', {},
             make('b', { textContent: scale.show(g.grade) }),
-            make('span', { className: 'gb__what' }, make('span', { textContent: g.what }), g.topics?.length ? make('span', { textContent: `Lost marks on ${and(g.topics)}` }) : ''),
+            make('span', { className: 'gb__what' }, make('span', {}, make('small', { className: 'gb__kind', textContent: gradeKind(g) }), g.what), g.topics?.length ? make('span', { textContent: `Lost marks on ${and(g.topics)}` }) : ''),
             make('span', { className: 'gb__day' }, day(g.date), editActions(g))))) : make('p', { textContent: 'Your first grade will show up here.' }),
           grades.length > 1 ? make('p', { className: 'gb__newer', textContent: 'Newer grades count a bit more in your average.' }) : ''),
         make('div', {}, make('h3', { textContent: 'What if your next grade is…', id: `gb-if-${id}` }),
