@@ -29,6 +29,14 @@ export default function CommunityView() {
           <figcaption>One square is five minutes you studied.</figcaption>
         </figure>
       </section>
+      <div className="cm__next cm__adjust" hidden>
+        <p />
+        <div className="cm__acts">
+          <button type="button" className="cm__save-length" />
+          <button type="button" className="cm__skip-length">Dismiss</button>
+        </div>
+      </div>
+      <p className="cm__adjust-status" role="status" hidden />
       <div className="cm__next" hidden>
         <p>
           <b /> <span>Want to give it 25 minutes next week?</span>

@@ -162,6 +162,26 @@
 
   /* ================================================================ one thing to try next week */
   let idea = null, added = null;
+  const adjustment = $('.cm__adjust'), adjustmentStatus = $('.cm__adjust-status');
+  const saveLength = $('.cm__save-length'), skippedLengths = new Set();
+  let lengthIdea;
+  const lengthKey = () => `${weekKey()}:${lengthIdea.subject.id}:${lengthIdea.length}`;
+  saveLength.addEventListener('click', async () => {
+    if (!lengthIdea || adjustment.hidden) return;
+    const { subject, length } = lengthIdea;
+    skippedLengths.add(lengthKey());
+    subject.preferredMinutes = length;
+    document.dispatchEvent(new Event('seven:preferences'));
+    if (await SevenData.save()) {
+      adjustmentStatus.hidden = false;
+      set(adjustmentStatus, `New ${subject.name} sessions will default to ${length} minutes. You can change this in Study profile.`);
+    }
+  });
+  $('.cm__skip-length').addEventListener('click', () => {
+    if (!lengthIdea || adjustment.hidden) return;
+    skippedLengths.add(lengthKey());
+    drawIdea();
+  });
   function ideaOf() {
     const RANK = { weak: 0, undefined: 1, improving: 2 }, next = iso(after(dateOf(SevenData.monday()), 7));
     const planned = new Set(sessionsOf(next).map((s) => `${s.subject} ${s.title}`));
@@ -180,12 +200,23 @@
     return s ? { subject: s, topic: `Practise ${s.short || s.name}`, strength: 'subject' } : null;
   }
   function drawIdea() {
-    const box = $('.cm__next');
+    const box = $('.cm__next:not(.cm__adjust)');
+    lengthIdea = SevenPlanner.durationSuggestion(state, weekKey());
+    adjustment.hidden = !lengthIdea || skippedLengths.has(lengthKey());
+    if (!adjustment.hidden) {
+      const { subject, count, choice, length } = lengthIdea;
+      set($('p', adjustment), `You rated ${count} ${subject.name} sessions as too ${choice === 'shorter' ? 'long' : 'short'}. Try ${length} minutes for future sessions?`);
+      set(saveLength, `Use ${length} min for ${subject.name}`);
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
     if (added) return;
     idea = ideaOf();
     box.hidden = !idea;
     if (!idea) return;
     const { subject, topic, strength } = idea;
+    set($('p > span', box), `Want to give it ${subject.preferredMinutes ?? LENGTH} minutes next week?`);
     set($('b', box), strength === 'weak' ? `${topic} is still marked weak.` : strength === 'improving' ? `${topic} is getting there.`
       : strength === 'subject' ? `${subject.name} is the furthest from ${farFrom(subject)}.` : `You haven’t started ${topic} in ${subject.short || subject.name} yet.`);
   }
@@ -193,10 +224,11 @@
   const note = $('.cm__note'), RANKED = new Set(['weak', 'improving']);
   $('.cm__add').addEventListener('click', () => {
     if (!idea) return;
-    const slot = freeSlot(nextWeek(), 7, LENGTH);
+    const length = idea.subject.preferredMinutes ?? LENGTH;
+    const slot = freeSlot(nextWeek(), 7, length);
     note.hidden = false;
-    if (!slot) { set($('span', note), 'Next week has no free 25 minutes in your study hours. Make room in Settings.'); $('button', note).hidden = true; return; }
-    const id = put(slot.date, { subject: idea.subject.id, title: idea.topic, start: slot.start, minutes: LENGTH, ...(RANKED.has(idea.strength) ? { topic: idea.strength } : {}) });
+    if (!slot) { set($('span', note), `There’s no free ${length}-minute slot next week. Make room in Settings.`); $('button', note).hidden = true; return; }
+    const id = put(slot.date, { subject: idea.subject.id, title: idea.topic, start: slot.start, minutes: length, ...(RANKED.has(idea.strength) ? { topic: idea.strength } : {}) });
     added = { id, at: `${DAYS[weekday(slot.date)]} at ${slot.start.replace(/^0/, '')}` };
     set($('span', note), `Added: ${idea.topic}, ${added.at}.`);
     $('button', note).hidden = false;
@@ -530,11 +562,12 @@
       call(null, true);
     }
   }
-  $$('.cm__weeks button').forEach((b) => b.addEventListener('click', () => { which = b.dataset.week; drawWrap(true); }));
+  $$('.cm__weeks button').forEach((b) => b.addEventListener('click', () => { which = b.dataset.week; drawWrap(true); drawIdea(); }));
 
   let wasOpen = !page.hidden;
   addEventListener('hashchange', () => { const open = !page.hidden; show(open && !wasOpen); wasOpen = open; });
-  document.addEventListener('seven:study', () => { drawStreak(); if (!page.hidden) drawWrap(false); });
+  document.addEventListener('seven:study', () => { drawStreak(); if (!page.hidden) { drawWrap(false); drawIdea(); } });
+  document.addEventListener('seven:preferences', () => { if (!page.hidden) drawIdea(); });
   document.addEventListener('seven:tick', () => { drawStreak(); if (!page.hidden) { drawWrap(false); drawIdea(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !page.hidden) call(null, true); });
   setInterval(() => { if (!page.hidden && !room.hidden) tickRoom(roomOf()); }, 1000);
