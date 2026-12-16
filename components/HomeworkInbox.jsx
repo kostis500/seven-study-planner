@@ -145,7 +145,8 @@ export default function HomeworkInbox({ initialSubjects }) {
 
   const today = isoDay(new Date());
   const store = ready ? data() : null;
-  const length = store ? (store.estimateMinutes?.() ?? store.sessionMinutes()) : 35;
+  const lengthFor = (id) => store ? (store.estimateMinutes?.(id) ?? store.sessionMinutes()) : 35;
+  const length = lengthFor(subject);
   const name = (id) => subjects.find((s) => s.id === id)?.name ?? '';
   const short = (id) => subjects.find((s) => s.id === id)?.short ?? name(id);
 
@@ -222,7 +223,7 @@ export default function HomeworkInbox({ initialSubjects }) {
       const date = (dueTouched ? due : task.due ?? due) || null;
       if (state.tasks.some((t) => !t.done && t.subject === subject && plain(t.title) === plain(title))) { skipped.push(title); continue; }
       const saved = seven.tasks.add({ title, subject, date: date && date >= today ? date : null });
-      const minutes = size === 'quick' ? QUICK : task.minutes ?? length;
+      const minutes = size === 'quick' ? QUICK : task.minutes ?? lengthFor(subject);
       const planned = NO_SESSION.test(title) || sessionsFor(state, saved).length ? []
         : plan(store, seven, { subject, title, due: saved.date, parts: size === 'big' ? [minutes, minutes] : [minutes] });
       added.push({ task: saved, planned });
@@ -280,7 +281,7 @@ export default function HomeworkInbox({ initialSubjects }) {
     const seven = window.Seven;
     // late homework gets the first free time there is, today or tomorrow
     const late = task.date && task.date < today;
-    const planned = plan(store, seven, { subject: task.subject, title: task.title, due: late ? addDays(today, 1) : task.date, parts: [length] });
+    const planned = plan(store, seven, { subject: task.subject, title: task.title, due: late ? addDays(today, 1) : task.date, parts: [lengthFor(task.subject)] });
     store.save();
     setNote(planned.length
       ? { text: `Planned “${task.title}” ${whereText(planned)}.`, undo: () => { unplan(store, seven, planned); store.save(); return 'Session removed.'; } }
