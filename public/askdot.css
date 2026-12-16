@@ -75,6 +75,19 @@ main.db__main > section.dk.dk[hidden], .dk [hidden] { display: none; }
 .dk__list b { font-weight: 500; overflow-wrap: anywhere; }
 .dk__list span { color: var(--hx-muted); }
 .dk__list .is-done b { color: var(--hx-muted); }
+.dk__agenda { border: 1px solid var(--hx-edge); background: var(--hx-panel); }
+.dk__agenda header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 20px; border-bottom: 1px solid var(--hx-edge); }
+.dk .dk__agenda h3 { font: 500 22px / 1.25 var(--font-display); }
+.dk__agenda a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; background: var(--hx-blue); color: var(--hx-on-blue); font-size: 15px; font-weight: 500; text-decoration: none; }
+@media (hover: hover) { .dk__agenda a:hover { text-decoration: underline; } }
+.dk__agenda-day { padding: 12px 20px; }
+.dk__agenda-day + .dk__agenda-day { border-top: 1px solid var(--hx-line); }
+.dk__agenda-day > strong { display: block; font-size: 14px; font-weight: 600; }
+.dk__agenda-day li { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 4px 16px; padding-block: 4px; font-size: 16px; line-height: 1.35; }
+.dk__agenda-day li b { display: block; font-weight: 500; overflow-wrap: anywhere; }
+.dk__agenda-day :is(span, p), .dk__agenda-empty { color: var(--hx-muted); font-size: 14px; overflow-wrap: anywhere; }
+.dk__agenda-time { white-space: nowrap; }
+.dk .dk__agenda-empty { padding: 12px 20px; }
 .dk__breakdown { max-width: 62ch; margin: 0; border-top: 1px solid var(--hx-line); padding-top: 12px; font-size: 16px; line-height: 1.5; }
 .dk__breakdown dt { font-weight: 600; }
 .dk__breakdown dd { margin: 0 0 12px; color: var(--hx-muted); }
@@ -125,6 +138,8 @@ main.db__main > section.dk.dk[hidden], .dk [hidden] { display: none; }
   .dk__log { padding: 20px 16px 24px; font-size: 17px; }
   .dk .dk__me { max-width: 88%; font-size: 16px; }
   .dk__list li { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+  .dk__agenda :is(header, .dk__agenda-day, .dk__agenda-empty) { padding-inline: 12px; }
+  .dk__agenda-day li { gap: 4px 8px; }
   .dk__cells { grid-template-columns: repeat(var(--n, 7), minmax(0, 28px)); }
   .dk__card { gap: 16px; padding: 16px; }
   .dk__card li { font-size: 14.5px; }
